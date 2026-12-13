@@ -1,0 +1,248 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Mind Tools — 5 Free Self-Tests &amp; Calculators (No Sign-Up)</title>
+<meta name="description" content="Five free browser tools: a dating red flag score, compound interest &amp; FIRE calculator, sleep cycle calculator, reaction time &amp; brain age test, and an English typing speed test. No sign-up, nothing you type leaves your device.">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta name="theme-color" content="#0b1020">
+<link rel="canonical" href="https://xhakr007-stack.github.io/mind-tools/">
+<meta property="og:site_name" content="Mind Tools">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Mind Tools — 5 free self-tests &amp; calculators">
+<meta property="og:description" content="A red flag score, a FIRE calculator, a sleep cycle planner, a brain age test, and a typing speed test. Free, instant, no sign-up.">
+<meta property="og:url" content="https://xhakr007-stack.github.io/mind-tools/">
+<meta property="og:locale" content="en_US">
+<meta property="og:image" content="https://xhakr007-stack.github.io/mind-tools/assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Mind Tools — 5 free self-tests &amp; calculators">
+<meta name="twitter:description" content="Red flags, FIRE numbers, sleep cycles, brain age, typing speed. Free and instant.">
+<meta name="twitter:image" content="https://xhakr007-stack.github.io/mind-tools/assets/og.png">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%235b4bff'/%3E%3Cpath d='M16 7l2.6 5.6 6.1.8-4.5 4.2 1.2 6-5.4-2.9-5.4 2.9 1.2-6L7.3 13.4l6.1-.8z' fill='%23ffffff' opacity='.95'/%3E%3C/svg%3E">
+<style>
+  :root{
+    --bg:#f6f7fb; --surface:#ffffff; --ink:#101528; --body:#3c4660; --muted:#6d7791;
+    --line:#e4e8f2; --brand:#5b4bff; --brand-dark:#4436e0; --soft:#eef0ff;
+    --pink:#e91e63; --green:#0f9b6c; --gold:#a9822f;
+    --radius:18px; --shadow:0 1px 2px rgba(16,21,40,.05),0 18px 40px -26px rgba(16,21,40,.35);
+    --font:"Inter",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--font);font-size:16px;
+    line-height:1.65;letter-spacing:-.005em;-webkit-text-size-adjust:100%}
+  a{color:var(--brand-dark);text-decoration:none}
+  a:hover{text-decoration:underline}
+  .wrap{width:min(1080px,100% - 40px);margin-inline:auto}
+
+  .top{position:sticky;top:0;z-index:30;background:rgba(255,255,255,.94);backdrop-filter:saturate(160%) blur(8px);
+    border-bottom:1px solid var(--line)}
+  .top-in{display:flex;align-items:center;justify-content:space-between;gap:14px;min-height:64px}
+  .brand{display:inline-flex;align-items:center;gap:10px;color:var(--ink);font-weight:800;font-size:1.05rem;letter-spacing:-.02em}
+  .brand:hover{text-decoration:none}
+  .brand i{width:30px;height:30px;border-radius:9px;background:var(--brand);position:relative;flex:0 0 auto}
+  .brand i::after{content:"";position:absolute;inset:8px;border-radius:3px;background:#fff;opacity:.95}
+  .brand small{display:block;font-size:.6rem;font-weight:600;letter-spacing:.14em;color:var(--muted);text-transform:uppercase;line-height:1.2}
+  .top nav{display:flex;gap:4px;flex-wrap:wrap}
+  .top nav a{color:var(--body);font-size:.88rem;font-weight:600;padding:8px 11px;border-radius:9px}
+  .top nav a:hover{background:var(--soft);text-decoration:none}
+
+  .hero{padding:58px 0 30px;background:linear-gradient(150deg,#0b1020 0%,#1b1a4a 55%,#2b1f6b 100%);color:#eef1fb;
+    border-radius:0 0 28px 28px}
+  .hero .wrap{max-width:1080px}
+  .eyebrow{margin:0 0 12px;font-size:.72rem;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:#a9a7ff}
+  .hero h1{margin:0 0 14px;font-size:clamp(2rem,4.6vw,3.1rem);line-height:1.16;letter-spacing:-.035em;font-weight:800;color:#fff}
+  .hero h1 span{background:linear-gradient(90deg,#8f86ff,#4adeb3);-webkit-background-clip:text;background-clip:text;color:transparent}
+  .hero p{margin:0;max-width:60ch;color:#c9cdf0;font-size:1.03rem}
+  .hero ul{display:flex;flex-wrap:wrap;gap:8px 20px;margin:22px 0 0;padding:0;list-style:none;font-size:.85rem;color:#a9b0d8}
+  .hero li{display:inline-flex;align-items:center;gap:8px}
+  .hero li::before{content:"";width:5px;height:5px;border-radius:50%;background:#4adeb3}
+
+  .tools{padding:34px 0 8px}
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:18px}
+  .card{display:flex;flex-direction:column;gap:10px;background:var(--surface);border:1px solid var(--line);
+    border-radius:var(--radius);padding:24px 22px 20px;box-shadow:var(--shadow);color:inherit}
+  .card:hover{text-decoration:none;border-color:#cfd3e8;transform:translateY(-2px)}
+  .card{transition:transform .18s ease,border-color .18s ease}
+  .chip{display:inline-flex;align-self:flex-start;align-items:center;gap:6px;font-size:.7rem;font-weight:800;
+    letter-spacing:.1em;text-transform:uppercase;padding:4px 10px;border-radius:999px;background:var(--soft);color:var(--brand-dark)}
+  .chip.money{background:#e8f7f0;color:#0b7a55}
+  .chip.sleep{background:#eef0ff;color:#3f3a9e}
+  .chip.brain{background:#fff1e6;color:#a4551b}
+  .chip.skill{background:#eaf4ff;color:#1d5aa8}
+  .chip.love{background:#ffe9f1;color:#b3175a}
+  .card h2{margin:0;font-size:1.16rem;letter-spacing:-.02em;line-height:1.35}
+  .card p{margin:0;color:var(--muted);font-size:.93rem}
+  .card .meta{font-size:.79rem;color:var(--muted)}
+  .card .go{margin-top:auto;padding-top:12px;font-weight:800;color:var(--brand-dark);font-size:.92rem}
+
+  .section{padding:44px 0 0}
+  .section h2{margin:0 0 8px;font-size:clamp(1.3rem,2.6vw,1.6rem);letter-spacing:-.03em}
+  .section > p{color:var(--muted);margin:0 0 16px;max-width:70ch}
+  .mini{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px}
+  .mini a{display:block;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:16px 18px;color:var(--ink)}
+  .mini a:hover{text-decoration:none;border-color:#cfd3e8}
+  .mini strong{display:block;font-size:.98rem;letter-spacing:-.01em}
+  .mini small{color:var(--muted);font-size:.85rem}
+  .note{margin-top:26px;padding:16px 18px;border-left:3px solid var(--gold);background:#fbf7ec;border-radius:0 12px 12px 0;
+    font-size:.9rem;color:var(--body)}
+  .note b{color:var(--ink)}
+
+  footer{margin-top:48px;padding:34px 0 40px;background:#0b1020;color:#9aa3c0;font-size:.86rem}
+  .foot-in{display:flex;flex-wrap:wrap;gap:16px 30px;justify-content:space-between}
+  .foot-in strong{display:block;color:#fff;font-size:1rem;margin-bottom:6px}
+  .foot-in p{margin:0;max-width:44ch;color:#8f98b6}
+  .foot-links{display:flex;flex-wrap:wrap;gap:6px 20px}
+  .foot-links a{color:#dfe4f4}
+  .copy{margin-top:22px;padding-top:16px;border-top:1px solid rgba(255,255,255,.09);color:#77809c;font-size:.76rem}
+
+  @media(max-width:760px){
+    .wrap{width:calc(100% - 30px)}
+    .hero{padding:40px 0 26px;border-radius:0 0 20px 20px}
+    .top-in{flex-wrap:wrap;padding:8px 0 4px;min-height:0;gap:2px}
+    .top{position:static}
+    .brand small{display:none}
+    .top nav{width:100%;gap:0;flex-wrap:wrap}
+    .top nav a{padding:6px 8px;font-size:.82rem}
+  }
+</style>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  "name": "Mind Tools",
+  "url": "https://xhakr007-stack.github.io/mind-tools/",
+  "inLanguage": "en",
+  "description": "Five free browser tools: dating red flag score, compound interest & FIRE calculator, sleep cycle calculator, reaction time & brain age test, and English typing speed test.",
+  "hasPart": [
+    { "@type": "WebApplication", "name": "Dating Red Flag Score Calculator", "url": "https://xhakr007-stack.github.io/mind-tools/red-flag-calculator.html", "applicationCategory": "LifestyleApplication", "operatingSystem": "Web", "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" } },
+    { "@type": "WebApplication", "name": "Compound Interest & FIRE Calculator", "url": "https://xhakr007-stack.github.io/mind-tools/compound-interest-fire-calculator.html", "applicationCategory": "FinanceApplication", "operatingSystem": "Web", "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" } },
+    { "@type": "WebApplication", "name": "Sleep Cycle & Wake-Up Calculator", "url": "https://xhakr007-stack.github.io/mind-tools/sleep-cycle-calculator.html", "applicationCategory": "HealthApplication", "operatingSystem": "Web", "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" } },
+    { "@type": "WebApplication", "name": "Reaction Time & Brain Age Test", "url": "https://xhakr007-stack.github.io/mind-tools/reaction-time-brain-age-test.html", "applicationCategory": "GameApplication", "operatingSystem": "Web", "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" } },
+    { "@type": "WebApplication", "name": "English Typing Speed Test", "url": "https://xhakr007-stack.github.io/mind-tools/english-typing-speed-test.html", "applicationCategory": "EducationalApplication", "operatingSystem": "Web", "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" } }
+  ]
+}
+</script>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap top-in">
+    <a class="brand" href="index.html"><i aria-hidden="true"></i><span>Mind Tools<small>Free self-tests</small></span></a>
+    <nav aria-label="Tools">
+      <a href="red-flag-calculator.html">Red Flags</a>
+      <a href="compound-interest-fire-calculator.html">FIRE</a>
+      <a href="sleep-cycle-calculator.html">Sleep</a>
+      <a href="reaction-time-brain-age-test.html">Brain Age</a>
+      <a href="english-typing-speed-test.html">Typing</a>
+    </nav>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="wrap">
+    <p class="eyebrow">Five free tools · 2026</p>
+    <h1>Understand your <span>head, money, and habits</span><br>in two minutes or less</h1>
+    <p>Honest enough to be useful, quick enough to finish on your phone. Pick one, get a number, decide what to do next.</p>
+    <ul>
+      <li>No sign-up, no app</li>
+      <li>Nothing you type is sent anywhere</li>
+      <li>Works on phone and desktop</li>
+    </ul>
+  </div>
+</section>
+
+<main>
+  <section class="tools">
+    <div class="wrap">
+      <div class="grid">
+        <a class="card" href="red-flag-calculator.html">
+          <span class="chip love">Relationships</span>
+          <h2>Dating Red Flag Score</h2>
+          <p>Ten honest questions about his texting, jealousy, and boundaries turn into a 0–100 red flag score — plus what to watch for next.</p>
+          <span class="meta">2 minutes · scored 0–100</span>
+          <span class="go">Take the quiz →</span>
+        </a>
+        <a class="card" href="compound-interest-fire-calculator.html">
+          <span class="chip money">Money</span>
+          <h2>Compound Interest &amp; FIRE Calculator</h2>
+          <p>See how monthly investing grows over time, and the exact month your portfolio would hit your FIRE number.</p>
+          <span class="meta">Chart · table · CSV export</span>
+          <span class="go">Open calculator →</span>
+        </a>
+        <a class="card" href="sleep-cycle-calculator.html">
+          <span class="chip sleep">Sleep</span>
+          <h2>Sleep Cycle &amp; Wake-Up Calculator</h2>
+          <p>Enter a bedtime or a wake-up time and get the times that land at the end of a 90-minute sleep cycle, not the middle of one.</p>
+          <span class="meta">Bedtime or wake-up mode</span>
+          <span class="go">Plan my sleep →</span>
+        </a>
+        <a class="card" href="reaction-time-brain-age-test.html">
+          <span class="chip brain">Brain</span>
+          <h2>Reaction Time &amp; Brain Age Test</h2>
+          <p>Five rounds of tap-as-fast-as-you-can, then your average reaction time, an estimated brain age, and a rank.</p>
+          <span class="meta">30 seconds · 5 rounds</span>
+          <span class="go">Test my reflexes →</span>
+        </a>
+        <a class="card" href="english-typing-speed-test.html">
+          <span class="chip skill">Skills</span>
+          <h2>English Typing Speed Test</h2>
+          <p>Type a short passage and watch your words per minute and accuracy update live. Thirty seconds, sixty, or the full passage.</p>
+          <span class="meta">WPM · accuracy · rank</span>
+          <span class="go">Measure my WPM →</span>
+        </a>
+      </div>
+
+      <div class="section">
+        <h2>Also free</h2>
+        <p>Same idea, different site: quick tools and guides you can use today.</p>
+        <div class="mini">
+          <a href="https://xhakr007-stack.github.io/love-quiz/" target="_blank" rel="noopener">
+            <strong>Love Survival Quiz →</strong>
+            <small>20 questions on texting, boundaries, and mixed signals — with an affection score.</small>
+          </a>
+          <a href="https://xhakr.gumroad.com" target="_blank" rel="noopener">
+            <strong>Ebooks &amp; guides →</strong>
+            <small>Relationship psychology and money basics, written to be read in one evening.</small>
+          </a>
+          <a href="https://xhakr007-stack.github.io/realestate-calc/" target="_blank" rel="noopener">
+            <strong>Real Estate Calc (Korean) →</strong>
+            <small>Seven Korean property and tax calculators — loans, capital gains tax, insurance, fees.</small>
+          </a>
+        </div>
+      </div>
+
+      <div class="section">
+        <h2>Why these are free</h2>
+        <p>They are small, single-file tools we built for ourselves and left open to anyone. There is no account to create, no email to give, and no server storing your answers — every calculation runs inside your browser.</p>
+        <div class="note">
+          <p><b>Not advice.</b> The financial, sleep, and relationship tools are for education and self-reflection. They are not financial, medical, or psychological advice, and results are estimates based on the numbers you enter. If you ever feel unsafe in a relationship, contact your local support service — the red flag quiz links the US National Domestic Violence Hotline.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap foot-in">
+    <div>
+      <strong>Mind Tools</strong>
+      <p>Five free browser tools for your head, your money, and your habits. No sign-up, no tracking of what you type.</p>
+    </div>
+    <nav class="foot-links" aria-label="Footer">
+      <a href="red-flag-calculator.html">Red Flag Score</a>
+      <a href="compound-interest-fire-calculator.html">FIRE Calculator</a>
+      <a href="sleep-cycle-calculator.html">Sleep Cycle</a>
+      <a href="reaction-time-brain-age-test.html">Brain Age</a>
+      <a href="english-typing-speed-test.html">Typing Speed</a>
+      <a href="https://xhakr007-stack.github.io/love-quiz/" target="_blank" rel="noopener">Love Survival Quiz</a>
+      <a href="https://xhakr.gumroad.com" target="_blank" rel="noopener">Ebooks</a>
+    </nav>
+  </div>
+  <p class="wrap copy">© <span id="y">2026</span> Mind Tools · Free to use, no sign-up, nothing you type leaves your device.</p>
+</footer>
+<script>document.getElementById("y").textContent=new Date().getFullYear();</script>
+</body>
+</html>

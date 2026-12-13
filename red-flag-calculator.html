@@ -1,0 +1,643 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Dating Red Flag Score Calculator — Is He a Red Flag?</title>
+<meta name="description" content="Take this free 2-minute quiz for women: answer 10 honest questions and get your Dating Red Flag Score from 0 to 100, plus clear next steps.">
+<style>
+  :root{
+    --bg:#fff7f8; --card:#ffffff; --ink:#2b1220; --muted:#7a5a68;
+    --pink:#e91e63; --pink-dark:#c2185b; --rose:#ffe3ec; --line:#f3d3de;
+    --green:#1f9d63; --amber:#e69c00; --orange:#ef6c00; --red:#d32f2f;
+    --shadow:0 18px 45px rgba(194,24,91,.14);
+    --radius:22px;
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0; color:var(--ink);
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    background:
+      radial-gradient(700px 420px at 85% -5%, #ffd6e4 0%, transparent 60%),
+      radial-gradient(600px 400px at -10% 25%, #ffe9f1 0%, transparent 55%),
+      var(--bg);
+    min-height:100vh; line-height:1.55;
+  }
+  .wrap{max-width:640px;margin:0 auto;padding:22px 16px 48px}
+  .badge{
+    display:inline-flex;align-items:center;gap:7px;background:#fff;border:1px solid var(--line);
+    color:var(--pink-dark);font-size:12.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;
+    padding:7px 13px;border-radius:999px;box-shadow:0 4px 14px rgba(194,24,91,.08)
+  }
+  .badge .dot{width:8px;height:8px;border-radius:50%;background:var(--pink);animation:pulse 1.8s infinite}
+  @keyframes pulse{0%,100%{opacity:1}50%{opacity:.35}}
+  h1{font-size:clamp(30px,8vw,44px);line-height:1.12;margin:16px 0 10px;letter-spacing:-.02em}
+  h1 .hl{color:var(--pink);white-space:nowrap}
+  .sub{color:var(--muted);font-size:16.5px;margin:0 0 8px}
+  .meta{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 20px}
+  .meta span{background:#fff;border:1px solid var(--line);border-radius:999px;padding:6px 12px;font-size:13px;font-weight:600;color:#5b3547}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:24px 20px}
+  .progress-row{display:flex;justify-content:space-between;align-items:center;font-size:13px;font-weight:700;color:var(--muted);margin-bottom:9px}
+  .progress-row .qnum{color:var(--pink-dark)}
+  .bar{height:10px;background:var(--rose);border-radius:999px;overflow:hidden;margin-bottom:22px}
+  .bar-fill{height:100%;width:0%;border-radius:999px;background:linear-gradient(90deg,#ff5c93,var(--pink));transition:width .45s cubic-bezier(.22,1,.36,1)}
+  .q-kicker{font-size:12px;font-weight:800;letter-spacing:.09em;text-transform:uppercase;color:var(--pink);margin:0 0 6px}
+  .q-text{font-size:clamp(20px,5.6vw,25px);font-weight:800;line-height:1.3;margin:0 0 6px;letter-spacing:-.01em}
+  .q-hint{color:var(--muted);font-size:14.5px;margin:0 0 18px}
+  .options{display:grid;gap:11px}
+  .option{
+    appearance:none;width:100%;text-align:left;cursor:pointer;background:#fff;
+    border:2px solid var(--line);border-radius:16px;padding:15px 16px;
+    font:inherit;font-size:15.5px;font-weight:600;color:var(--ink);
+    display:flex;align-items:center;gap:12px;transition:border-color .18s,background .18s,transform .12s;
+  }
+  .option:hover{border-color:#f48fb1;background:#fff9fb}
+  .option:active{transform:scale(.985)}
+  .option:focus-visible{outline:3px solid rgba(233,30,99,.35);outline-offset:2px}
+  .option .letter{
+    flex:0 0 auto;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;
+    background:var(--rose);color:var(--pink-dark);font-size:13px;font-weight:800
+  }
+  .option.selected{border-color:var(--pink);background:#fff0f5}
+  .option.selected .letter{background:var(--pink);color:#fff}
+  .nav{display:flex;justify-content:space-between;align-items:center;margin-top:20px;gap:12px}
+  .btn-back{
+    appearance:none;border:none;background:none;cursor:pointer;font:inherit;font-weight:700;
+    color:var(--muted);padding:10px 6px;font-size:14.5px;visibility:hidden
+  }
+  .btn-back.show{visibility:visible}
+  .honesty{font-size:13px;color:var(--muted);text-align:center;margin:16px 4px 0}
+  .fade-in{animation:fadeUp .38s ease both}
+  @keyframes fadeUp{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+
+  /* Result */
+  #result{display:none}
+  .result-kicker{text-align:center;font-size:12px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--pink);margin:0 0 4px}
+  .result-title{text-align:center;font-size:clamp(24px,6.5vw,32px);font-weight:900;line-height:1.2;margin:0 0 18px;letter-spacing:-.02em}
+  .gauge-wrap{display:flex;justify-content:center;margin:6px 0 4px}
+  .gauge{position:relative;width:min(260px,72vw);aspect-ratio:1}
+  .gauge svg{width:100%;height:100%;transform:rotate(-90deg)}
+  .gauge .track{fill:none;stroke:var(--rose);stroke-width:15}
+  .gauge .fill{fill:none;stroke:var(--pink);stroke-width:15;stroke-linecap:round;transition:stroke-dashoffset 1.6s cubic-bezier(.22,1,.36,1),stroke .4s}
+  .gauge-center{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center}
+  .score-num{font-size:clamp(56px,16vw,76px);font-weight:900;line-height:1;letter-spacing:-.03em}
+  .score-of{color:var(--muted);font-weight:700;font-size:14px;margin-top:4px}
+  .verdict{
+    text-align:center;font-size:19px;font-weight:900;margin:14px auto 8px;padding:10px 18px;
+    border-radius:999px;width:fit-content;max-width:100%
+  }
+  .verdict.v-green{background:#e6f6ee;color:var(--green)}
+  .verdict.v-amber{background:#fff6e0;color:#a86e00}
+  .verdict.v-orange{background:#fff0e2;color:var(--orange)}
+  .verdict.v-red{background:#fdecec;color:var(--red)}
+  .verdict.v-darkred{background:var(--red);color:#fff}
+  .result-desc{color:#4c2a3a;font-size:16px;margin:10px 0 0;text-align:center}
+  .section{margin-top:26px;border-top:1px dashed var(--line);padding-top:20px}
+  .section h2{font-size:18px;margin:0 0 12px;letter-spacing:-.01em}
+  .steps{margin:0;padding:0;list-style:none;display:grid;gap:11px}
+  .steps li{display:flex;gap:12px;background:#fff9fb;border:1px solid var(--line);border-radius:14px;padding:13px 15px;font-size:15px}
+  .steps .n{flex:0 0 auto;width:26px;height:26px;border-radius:50%;background:var(--pink);color:#fff;font-weight:800;font-size:13px;display:grid;place-items:center;margin-top:1px}
+  .watch{margin:0;padding-left:20px;color:#4c2a3a;font-size:15px;display:grid;gap:7px}
+  .cta-box{
+    margin-top:28px;background:linear-gradient(145deg,#2b1220,#571636);color:#fff;
+    border-radius:20px;padding:26px 22px;text-align:center
+  }
+  .cta-box .cta-kicker{font-size:12px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:#ff9ec2;margin:0 0 8px}
+  .cta-box h2{margin:0 0 9px;font-size:clamp(21px,6vw,26px);line-height:1.25}
+  .cta-box p{margin:0 auto 18px;color:#f5d7e3;font-size:15px;max-width:440px}
+  .cta-btn{
+    display:block;background:linear-gradient(90deg,#ff5c93,var(--pink));color:#fff;text-decoration:none;
+    font-weight:900;font-size:17px;padding:16px 20px;border-radius:999px;
+    box-shadow:0 12px 28px rgba(233,30,99,.45);transition:transform .15s,box-shadow .15s
+  }
+  .cta-btn:hover{transform:translateY(-2px);box-shadow:0 16px 34px rgba(233,30,99,.55)}
+  .cta-btn:active{transform:scale(.985)}
+  .cta-note{font-size:12.5px;color:#d8a9bc;margin:12px 0 0}
+  .result-actions{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:20px}
+  .btn-ghost{
+    appearance:none;cursor:pointer;font:inherit;font-weight:800;font-size:14.5px;
+    background:#fff;border:2px solid var(--line);color:var(--pink-dark);
+    padding:12px 20px;border-radius:999px;transition:border-color .18s
+  }
+  .btn-ghost:hover{border-color:#f48fb1}
+  .disclaimer{color:var(--muted);font-size:12.5px;text-align:center;margin:22px 6px 0;line-height:1.6}
+  .disclaimer a{color:var(--pink-dark);font-weight:700}
+  footer{text-align:center;color:var(--muted);font-size:12.5px;margin-top:26px}
+  @media (max-width:420px){.card{padding:20px 16px}.wrap{padding-top:16px}}
+  @media (prefers-reduced-motion:reduce){
+    *{animation:none!important;transition:none!important}
+  }
+
+  .xlink{margin:16px 0 0;font-size:14px;line-height:1.7;color:var(--muted);text-align:center}
+  .xlink a{color:var(--pink-dark);font-weight:700;text-decoration:underline;text-underline-offset:2px}
+</style>
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta name="theme-color" content="#0b1020">
+<link rel="canonical" href="https://xhakr007-stack.github.io/mind-tools/red-flag-calculator.html">
+<meta property="og:site_name" content="Mind Tools">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Dating Red Flag Score Calculator">
+<meta property="og:description" content="Take this free 2-minute quiz for women: answer 10 honest questions and get your Dating Red Flag Score from 0 to 100, plus clear next steps.">
+<meta property="og:url" content="https://xhakr007-stack.github.io/mind-tools/red-flag-calculator.html">
+<meta property="og:locale" content="en_US">
+<meta property="og:image" content="https://xhakr007-stack.github.io/mind-tools/assets/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%235b4bff'/%3E%3Cpath d='M16 7l2.6 5.6 6.1.8-4.5 4.2 1.2 6-5.4-2.9-5.4 2.9 1.2-6L7.3 13.4l6.1-.8z' fill='%23ffffff' opacity='.95'/%3E%3C/svg%3E">
+
+<style>
+  /* Mind Tools hub navigation — wrapped so it stays put with the tool's own CSS */
+  .mt-bar{display:flex;align-items:center;justify-content:space-between;gap:12px;
+    padding:10px max(16px, env(safe-area-inset-left)) 10px max(16px, env(safe-area-inset-right));
+    background:#0b1020;color:#eef1fb;
+    font:600 13px/1.4 "Inter",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    letter-spacing:.01em}
+  .mt-bar a{color:#eef1fb;text-decoration:none;opacity:.92}
+  .mt-bar a:hover{text-decoration:underline;opacity:1}
+  .mt-bar .mt-brand{display:inline-flex;align-items:center;gap:8px;font-weight:800;letter-spacing:-.01em}
+  .mt-bar .mt-brand i{width:20px;height:20px;border-radius:6px;background:#5b4bff;display:inline-block;
+    position:relative;flex:0 0 auto}
+  .mt-bar .mt-brand i::after{content:"";position:absolute;inset:5px;border-radius:2px;background:#fff;opacity:.9}
+  .mt-bar .mt-all{font-weight:600;opacity:.72;white-space:nowrap}
+  .mt-links{margin:18px auto 0;padding:18px 16px 26px;max-width:900px;text-align:center;
+    font:500 13px/1.7 "Inter",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    color:inherit;opacity:.72}
+  .mt-links a{color:inherit;text-decoration:underline;text-underline-offset:2px}
+  .mt-links span{opacity:.45;margin:0 8px}
+  @media(max-width:420px){.mt-bar{font-size:12px}.mt-bar .mt-all{font-size:12px}}
+</style>
+</head>
+<body>
+<div class="mt-bar"><a class="mt-brand" href="index.html"><i aria-hidden="true"></i>Mind Tools</a><a class="mt-all" href="index.html">All free tools →</a></div>
+
+<main class="wrap">
+  <span class="badge"><span class="dot"></span> Free 2-Minute Quiz</span>
+  <h1>Dating <span class="hl">Red Flag</span><br>Score Calculator</h1>
+  <p class="sub">Is it butterflies — or a warning sign? Answer 10 honest questions about the guy you&rsquo;re dating and get your Red Flag Score from <strong>0 to 100</strong>, plus exactly what to do next.</p>
+  <div class="meta">
+    <span>🚩 10 questions</span>
+    <span>⏱️ About 2 minutes</span>
+    <span>🔒 100% private — nothing is saved</span>
+  </div>
+
+  <!-- QUIZ -->
+  <section class="card" id="quiz" aria-live="polite">
+    <div class="progress-row">
+      <span class="qnum" id="qNum">Question 1 of 10</span>
+      <span id="qPct">0% done</span>
+    </div>
+    <div class="bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="progressBar">
+      <div class="bar-fill" id="barFill"></div>
+    </div>
+    <div id="questionBox"></div>
+    <div class="nav">
+      <button type="button" class="btn-back" id="backBtn">← Back</button>
+      <span style="font-size:13px;color:var(--muted);font-weight:600">Tap an answer to continue</span>
+    </div>
+  </section>
+  <p class="honesty" id="honestyNote">Be honest — go with your gut, not his potential. 💗</p>
+
+  <!-- RESULT -->
+  <section class="card" id="result" aria-live="polite">
+    <p class="result-kicker">Your Result</p>
+    <h2 class="result-title" id="resultTitle">Your Red Flag Score</h2>
+
+    <div class="gauge-wrap">
+      <div class="gauge">
+        <svg viewBox="0 0 200 200" aria-hidden="true">
+          <circle class="track" cx="100" cy="100" r="84"></circle>
+          <circle class="fill" id="gaugeFill" cx="100" cy="100" r="84"></circle>
+        </svg>
+        <div class="gauge-center">
+          <div class="score-num" id="scoreNum">0</div>
+          <div class="score-of">out of 100</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="verdict" id="verdict"></div>
+    <p class="result-desc" id="resultDesc"></p>
+
+    <div class="section">
+      <h2>✅ Your Next Steps</h2>
+      <ol class="steps" id="stepsList"></ol>
+    </div>
+
+    <div class="section">
+      <h2>👀 Watch For This</h2>
+      <ul class="watch" id="watchList"></ul>
+    </div>
+
+    <div class="cta-box">
+      <p class="cta-kicker">Want the full playbook?</p>
+      <h2>Decode his behavior before you catch real feelings</h2>
+      <p>Our relationship ebooks break down male psychology, texting patterns, and the red flags most women miss — so you can date with clarity, not confusion.</p>
+      <a class="cta-btn" href="https://xhakr.gumroad.com" target="_blank" rel="noopener">Get the Ebook &amp; Protect Your Heart →</a>
+      <p class="cta-note">Instant download · Read it on your phone tonight</p>
+    </div>
+
+    <p class="xlink">Not sure what to text him next? Try the <a href="https://xhakr007-stack.github.io/love-quiz/" target="_blank" rel="noopener">Love Survival Quiz</a> — 20 free questions on texting, boundaries, and mixed signals.</p>
+
+    <div class="result-actions">
+      <button type="button" class="btn-ghost" id="copyBtn">📋 Copy My Result</button>
+      <button type="button" class="btn-ghost" id="restartBtn">↺ Retake the Quiz</button>
+    </div>
+
+    <p class="disclaimer">
+      This quiz is for self-reflection and entertainment — it is not a diagnosis of any person or relationship.
+      If you ever feel unsafe, controlled, or afraid, please reach out to the
+      <a href="https://www.thehotline.org" target="_blank" rel="noopener">National Domestic Violence Hotline</a>
+      (1-800-799-7233, free &amp; confidential, 24/7 in the US).
+    </p>
+  </section>
+
+  <footer>Made for women who trust their gut. 🚩💗</footer>
+</main>
+
+<script>
+"use strict";
+
+/* Each question is worth a maximum of 10 points.
+   10 questions x 10 points = maximum score of 100. */
+var QUESTIONS = [
+  {
+    kicker: "Communication",
+    text: "How consistent is he with texting and making plans?",
+    hint: "Think about the last few weeks, not the first few days.",
+    options: [
+      { label: "Consistent — he replies and follows through", points: 0 },
+      { label: "Mostly fine, with the occasional slow day", points: 3 },
+      { label: "Hot and cold — intense one day, distant the next", points: 7 },
+      { label: "He disappears for days, then acts like nothing happened", points: 10 }
+    ]
+  },
+  {
+    kicker: "Jealousy & Control",
+    text: "How does he react to your male friends, coworkers, or your outfit?",
+    hint: "A little jealousy can feel flattering. Control is different.",
+    options: [
+      { label: "He trusts me and never tries to control who I see", points: 0 },
+      { label: "Slightly jealous sometimes, but he respects my choices", points: 3 },
+      { label: "He questions me, checks up on me, or comments on my clothes", points: 7 },
+      { label: "He tries to stop me from seeing people or going places", points: 10 }
+    ]
+  },
+  {
+    kicker: "Love Bombing",
+    text: "How fast did things get intense at the beginning?",
+    hint: "\"You're my soulmate\" in week one is a classic warning sign.",
+    options: [
+      { label: "A normal, comfortable pace — no pressure", points: 0 },
+      { label: "Pretty romantic early on, but it felt genuine", points: 3 },
+      { label: "Big declarations, constant texting, future plans within days", points: 7 },
+      { label: "Overwhelming intensity, gifts, and pressure to commit fast", points: 10 }
+    ]
+  },
+  {
+    kicker: "Boundaries",
+    text: "What happens when you say \"no\" or set a boundary?",
+    hint: "This includes small things — your time, your body, your space.",
+    options: [
+      { label: "He accepts it calmly and respects it every time", points: 0 },
+      { label: "He's a little disappointed but doesn't push", points: 3 },
+      { label: "He guilt-trips me, sulks, or keeps negotiating", points: 7 },
+      { label: "He gets angry, punishes me with silence, or ignores my no", points: 10 }
+    ]
+  },
+  {
+    kicker: "Honesty",
+    text: "How open is he about his life — his past, his phone, his plans?",
+    hint: "Privacy is healthy. Secrecy is not.",
+    options: [
+      { label: "Open and transparent — no weird secrecy", points: 0 },
+      { label: "Private in a normal way, but nothing feels hidden", points: 3 },
+      { label: "Vague answers, guarded phone, stories that don't add up", points: 7 },
+      { label: "I've caught him lying, or he hides major things from me", points: 10 }
+    ]
+  },
+  {
+    kicker: "His Exes",
+    text: "How does he talk about his exes?",
+    hint: "Listen closely — one day, you could be the ex he's describing.",
+    options: [
+      { label: "Respectfully, and he owns his part in past breakups", points: 0 },
+      { label: "Mostly neutral, maybe a little bitter about one ex", points: 3 },
+      { label: "Every ex was \"crazy\" and nothing was ever his fault", points: 7 },
+      { label: "He trash-talks exes constantly — or still keeps them close", points: 10 }
+    ]
+  },
+  {
+    kicker: "Anger",
+    text: "How does he handle anger or disagreement?",
+    hint: "Watch what he does when he doesn't get his way.",
+    options: [
+      { label: "He stays calm and talks it through like an adult", points: 0 },
+      { label: "He gets frustrated sometimes but never scary", points: 3 },
+      { label: "Raised voice, insults, slamming things, or stonewalling", points: 7 },
+      { label: "Explosive temper — I've felt scared or unsafe around him", points: 10 }
+    ]
+  },
+  {
+    kicker: "Respect",
+    text: "How does he treat you in front of other people — and service staff?",
+    hint: "Character shows up in how someone treats people who can't do anything for them.",
+    options: [
+      { label: "Kind and respectful to me and everyone else", points: 0 },
+      { label: "Generally polite, with rare rude moments", points: 3 },
+      { label: "He teases or puts me down \"as a joke\" in front of others", points: 7 },
+      { label: "He's rude to staff and dismissive or mocking toward me", points: 10 }
+    ]
+  },
+  {
+    kicker: "Your World",
+    text: "Since dating him, what has happened to your friendships and your life?",
+    hint: "The right person adds to your life. He doesn't shrink it.",
+    options: [
+      { label: "My life feels fuller — friends, hobbies, and goals intact", points: 0 },
+      { label: "I see friends a bit less, but that's my choice", points: 3 },
+      { label: "I'm pulling away from people to keep the peace with him", points: 7 },
+      { label: "I feel isolated, and he's becoming my whole world", points: 10 }
+    ]
+  },
+  {
+    kicker: "Your Gut",
+    text: "Deep down, how do you feel most of the time with him?",
+    hint: "Your nervous system keeps the score. Be honest here.",
+    options: [
+      { label: "Calm, safe, and like myself", points: 0 },
+      { label: "Happy overall, with normal ups and downs", points: 3 },
+      { label: "Anxious a lot — overthinking texts and walking on eggshells", points: 7 },
+      { label: "Drained, confused, and doubting myself constantly", points: 10 }
+    ]
+  }
+];
+
+var BANDS = [
+  {
+    min: 0, max: 19, cls: "v-green", color: "#1f9d63",
+    verdict: "🟢 Green Flags — He Looks Healthy",
+    title: "Your Red Flag Score",
+    desc: "This is what a healthy dynamic looks like: consistent, respectful, and calm. No relationship is perfect, but based on your answers, he's showing the patterns of a man who is emotionally available and safe to build with.",
+    steps: [
+      "Keep communicating openly — healthy couples talk before small things grow.",
+      "Maintain your own friendships, hobbies, and goals. A full life keeps love balanced.",
+      "Notice and appreciate the green flags so you never settle for less in the future.",
+      "Check in with yourself every few months: do you still feel calm and like yourself?"
+    ],
+    watch: [
+      "Any sudden shift in consistency, respect, or honesty as things get more serious.",
+      "How he handles stress, conflict, and disappointment over time — that's the real test."
+    ]
+  },
+  {
+    min: 20, max: 39, cls: "v-amber", color: "#e69c00",
+    verdict: "🟡 Mild Concerns — Keep Your Eyes Open",
+    title: "Your Red Flag Score",
+    desc: "Nothing here screams danger, but a few patterns deserve attention. This is the stage where honest conversation matters most — small issues either get resolved, or they quietly become the relationship.",
+    steps: [
+      "Name the specific behaviors that bother you, calmly and directly — then watch his response, not his promises.",
+      "Set one clear boundary and see whether he respects it without guilt-tripping you.",
+      "Slow down emotional investment until his actions stay consistent for at least a few weeks.",
+      "Tell a trusted friend what you've noticed. An outside perspective keeps you grounded."
+    ],
+    watch: [
+      "Whether the same issue repeats after you've clearly communicated it once.",
+      "Excuses that sound good but never turn into changed behavior."
+    ]
+  },
+  {
+    min: 40, max: 59, cls: "v-orange", color: "#ef6c00",
+    verdict: "🟠 Yellow-Orange Zone — Proceed With Caution",
+    title: "Your Red Flag Score",
+    desc: "Your answers show a real pattern, not just a bad week. Inconsistency, boundary-pushing, or anxiety in a relationship rarely fixes itself — it usually escalates once you're more attached. Trust what you've been feeling.",
+    steps: [
+      "Stop explaining away the pattern. Write down the facts of his behavior, without his excuses attached.",
+      "Have one direct conversation about what needs to change — with a deadline in your own mind.",
+      "Pull back your availability and see if he steps up with actions, not words.",
+      "Reconnect with friends and your own life now, while it's still easy to do.",
+      "Decide in advance what your walk-away line is — and honor it."
+    ],
+    watch: [
+      "Love bombing after every conflict, followed by the same behavior again.",
+      "Feeling more anxious than happy, more confused than clear."
+    ]
+  },
+  {
+    min: 60, max: 79, cls: "v-red", color: "#d32f2f",
+    verdict: "🔴 High Risk — Serious Red Flags",
+    title: "Your Red Flag Score",
+    desc: "This score reflects patterns strongly linked to unhealthy and controlling relationships. The confusion and anxiety you're feeling are information, not weakness. Men rarely change these patterns because a partner loved them harder.",
+    steps: [
+      "Take the pattern seriously. Screenshot or journal specific incidents so you can't gaslight yourself later.",
+      "Tell at least one trusted person exactly what's been happening — secrecy protects the pattern.",
+      "Start creating distance: less access to you, more time with people who make you feel like yourself.",
+      "Make a quiet exit plan — your documents, money, and a safe place to go — even if you hope you won't need it.",
+      "Consider talking to a therapist or a support hotline for perspective and a safe plan."
+    ],
+    watch: [
+      "Escalation when you pull back: more jealousy, monitoring, or emotional punishment.",
+      "Apologies that blame you (\"I'm only like this because you...\")."
+    ]
+  },
+  {
+    min: 80, max: 100, cls: "v-darkred", color: "#b71c1c",
+    verdict: "🚨 Danger Zone — Please Take This Seriously",
+    title: "Your Red Flag Score",
+    desc: "Your answers describe a dynamic that can seriously harm your safety, confidence, and wellbeing. This is not your fault, and it is not something you can fix by being more patient or more lovable. You deserve to feel safe — full stop.",
+    steps: [
+      "Prioritize your safety. If you ever feel unsafe, contact the National Domestic Violence Hotline: 1-800-799-7233 (free, confidential, 24/7).",
+      "Reach out to a trusted friend or family member today and tell them the truth about what's happening.",
+      "Quietly gather essentials: ID, money, medications, and a bag you can grab if you need to leave quickly.",
+      "Avoid announcing a breakup alone in person if he has shown anger or control — plan it with support.",
+      "You do not need his permission or closure to leave. Your safety is reason enough."
+    ],
+    watch: [
+      "Any threats, stalking, showing up uninvited, or monitoring your phone and location.",
+      "Isolation from everyone who could help you — reconnecting is a safety step, not a betrayal."
+    ]
+  }
+];
+
+var answers = new Array(QUESTIONS.length).fill(null);
+var current = 0;
+var finalScore = 0;
+var finalBand = null;
+
+var quizEl = document.getElementById("quiz");
+var resultEl = document.getElementById("result");
+var questionBox = document.getElementById("questionBox");
+var qNumEl = document.getElementById("qNum");
+var qPctEl = document.getElementById("qPct");
+var barFill = document.getElementById("barFill");
+var progressBar = document.getElementById("progressBar");
+var backBtn = document.getElementById("backBtn");
+var honestyNote = document.getElementById("honestyNote");
+
+function answeredCount() {
+  return answers.filter(function (a) { return a !== null; }).length;
+}
+
+function renderQuestion() {
+  var q = QUESTIONS[current];
+  var pct = Math.round((answeredCount() / QUESTIONS.length) * 100);
+  qNumEl.textContent = "Question " + (current + 1) + " of " + QUESTIONS.length;
+  qPctEl.textContent = pct + "% done";
+  barFill.style.width = pct + "%";
+  progressBar.setAttribute("aria-valuenow", String(pct));
+  backBtn.className = "btn-back" + (current > 0 ? " show" : "");
+
+  var letters = ["A", "B", "C", "D"];
+  var html = '<div class="fade-in">';
+  html += '<p class="q-kicker">' + q.kicker + "</p>";
+  html += '<p class="q-text">' + q.text + "</p>";
+  html += '<p class="q-hint">' + q.hint + "</p>";
+  html += '<div class="options" role="group" aria-label="Answer choices">';
+  q.options.forEach(function (opt, i) {
+    var sel = answers[current] === opt.points && answers[current] !== null ? " selected" : "";
+    html += '<button type="button" class="option' + sel + '" data-points="' + opt.points + '">' +
+      '<span class="letter">' + letters[i] + "</span><span>" + opt.label + "</span></button>";
+  });
+  html += "</div></div>";
+  questionBox.innerHTML = html;
+
+  var buttons = questionBox.querySelectorAll(".option");
+  buttons.forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      answers[current] = parseInt(btn.getAttribute("data-points"), 10);
+      buttons.forEach(function (b) { b.classList.remove("selected"); });
+      btn.classList.add("selected");
+      window.setTimeout(function () {
+        if (current < QUESTIONS.length - 1) {
+          current += 1;
+          renderQuestion();
+        } else {
+          showResult();
+        }
+      }, 260);
+    });
+  });
+}
+
+backBtn.addEventListener("click", function () {
+  if (current > 0) {
+    current -= 1;
+    renderQuestion();
+  }
+});
+
+function computeScore() {
+  var total = answers.reduce(function (sum, a) { return sum + (a || 0); }, 0);
+  return Math.max(0, Math.min(100, total));
+}
+
+function bandFor(score) {
+  for (var i = 0; i < BANDS.length; i++) {
+    if (score >= BANDS[i].min && score <= BANDS[i].max) return BANDS[i];
+  }
+  return BANDS[BANDS.length - 1];
+}
+
+function animateScore(target, color) {
+  var numEl = document.getElementById("scoreNum");
+  var fillEl = document.getElementById("gaugeFill");
+  var circumference = 2 * Math.PI * 84;
+  fillEl.style.strokeDasharray = String(circumference);
+  fillEl.style.strokeDashoffset = String(circumference);
+  fillEl.style.stroke = color;
+  numEl.style.color = color;
+
+  var reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if (reduceMotion) {
+    numEl.textContent = String(target);
+    fillEl.style.transition = "none";
+    fillEl.style.strokeDashoffset = String(circumference * (1 - target / 100));
+    return;
+  }
+
+  /* Force reflow so the transition runs from the empty state. */
+  void fillEl.getBoundingClientRect();
+  fillEl.style.strokeDashoffset = String(circumference * (1 - target / 100));
+
+  var duration = 1600;
+  var start = null;
+  function tick(ts) {
+    if (!start) start = ts;
+    var progress = Math.min((ts - start) / duration, 1);
+    var eased = 1 - Math.pow(1 - progress, 3);
+    numEl.textContent = String(Math.round(target * eased));
+    if (progress < 1) window.requestAnimationFrame(tick);
+    else numEl.textContent = String(target);
+  }
+  window.requestAnimationFrame(tick);
+}
+
+function showResult() {
+  finalScore = computeScore();
+  finalBand = bandFor(finalScore);
+
+  quizEl.style.display = "none";
+  honestyNote.style.display = "none";
+  resultEl.style.display = "block";
+  resultEl.classList.add("fade-in");
+
+  document.getElementById("resultTitle").textContent = finalBand.title;
+  var verdictEl = document.getElementById("verdict");
+  verdictEl.textContent = finalBand.verdict;
+  verdictEl.className = "verdict " + finalBand.cls;
+  document.getElementById("resultDesc").textContent = finalBand.desc;
+
+  document.getElementById("stepsList").innerHTML = finalBand.steps.map(function (s, i) {
+    return '<li><span class="n">' + (i + 1) + "</span><span>" + s + "</span></li>";
+  }).join("");
+
+  document.getElementById("watchList").innerHTML = finalBand.watch.map(function (w) {
+    return "<li>" + w + "</li>";
+  }).join("");
+
+  window.scrollTo({ top: 0, behavior: "smooth" });
+  animateScore(finalScore, finalBand.color);
+}
+
+document.getElementById("restartBtn").addEventListener("click", function () {
+  answers = new Array(QUESTIONS.length).fill(null);
+  current = 0;
+  resultEl.style.display = "none";
+  quizEl.style.display = "block";
+  honestyNote.style.display = "block";
+  renderQuestion();
+  window.scrollTo({ top: 0, behavior: "smooth" });
+});
+
+document.getElementById("copyBtn").addEventListener("click", function () {
+  var btn = this;
+  var text = "🚩 My Dating Red Flag Score: " + finalScore + "/100 — " +
+    finalBand.verdict.replace(/^[^A-Za-z]+/, "") +
+    ". Take the free quiz and check your score too!";
+  function done() {
+    btn.textContent = "✅ Copied!";
+    window.setTimeout(function () { btn.textContent = "📋 Copy My Result"; }, 2200);
+  }
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(text).then(done).catch(function () { fallbackCopy(text); done(); });
+  } else {
+    fallbackCopy(text);
+    done();
+  }
+});
+
+function fallbackCopy(text) {
+  var ta = document.createElement("textarea");
+  ta.value = text;
+  ta.style.position = "fixed";
+  ta.style.opacity = "0";
+  document.body.appendChild(ta);
+  ta.select();
+  try { document.execCommand("copy"); } catch (e) { /* clipboard unavailable */ }
+  document.body.removeChild(ta);
+}
+
+renderQuestion();
+</script>
+<div class="mt-links">More from Mind Tools: <a href="index.html">all free tools</a><span>·</span><a href="https://xhakr007-stack.github.io/love-quiz/" target="_blank" rel="noopener">Love Survival Quiz</a><span>·</span><a href="https://xhakr.gumroad.com" target="_blank" rel="noopener">Ebooks &amp; guides</a><br>Free to use, no sign-up, nothing you type leaves your device.</div>
+</body>
+</html>

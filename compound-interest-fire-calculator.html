@@ -1,0 +1,664 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Compound Interest &amp; FIRE Calculator</title>
+<meta name="description" content="See how your money grows with compound interest, and find the exact month you could reach your FIRE number.">
+<style>
+  :root{
+    --bg:#0b1020; --bg2:#111936; --card:#ffffff; --ink:#141a2e; --muted:#64708c;
+    --line:#e6eaf4; --accent:#6d5cff; --accent2:#00b894; --gold:#f5a623;
+    --soft:#f3f5fc; --radius:20px; --shadow:0 18px 45px rgba(8,12,35,.22);
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html{scroll-behavior:smooth}
+  body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    background:linear-gradient(160deg,var(--bg) 0%,var(--bg2) 55%,#173a4d 130%);color:var(--ink);
+    min-height:100vh;padding:0 14px 44px}
+  .wrap{max-width:1060px;margin:0 auto}
+  header{color:#fff;text-align:center;padding:42px 6px 26px}
+  .badge{display:inline-block;font-size:11px;letter-spacing:.18em;font-weight:700;text-transform:uppercase;
+    color:#bcd0ff;border:1px solid rgba(255,255,255,.28);border-radius:999px;padding:6px 14px;margin-bottom:16px}
+  h1{margin:0;font-size:clamp(30px,6vw,52px);line-height:1.08;letter-spacing:-.02em}
+  h1 .grad{background:linear-gradient(90deg,#9d8cff,#37e0b0);-webkit-background-clip:text;background-clip:text;color:transparent}
+  header p{color:#c3cdea;max-width:620px;margin:14px auto 0;font-size:16px;line-height:1.55}
+  .grid{display:grid;grid-template-columns:400px 1fr;gap:18px;align-items:start}
+  @media(max-width:860px){.grid{grid-template-columns:1fr}}
+  .card{background:var(--card);border-radius:var(--radius);box-shadow:var(--shadow);padding:22px}
+  .card h2{margin:0 0 4px;font-size:17px;letter-spacing:-.01em}
+  .card .sub{color:var(--muted);font-size:13px;margin:0 0 18px;line-height:1.5}
+  .field{margin-bottom:18px}
+  .field:last-child{margin-bottom:4px}
+  .field label{display:flex;justify-content:space-between;align-items:baseline;font-size:13px;font-weight:600;color:#333d5c;margin-bottom:8px}
+  .field label span{color:var(--muted);font-weight:500;font-size:12px}
+  .inputrow{display:flex;align-items:center;gap:10px}
+  .numwrap{position:relative;flex:0 0 148px}
+  .numwrap .pre{position:absolute;left:12px;top:50%;transform:translateY(-50%);color:var(--muted);font-weight:600;font-size:14px;pointer-events:none}
+  .numwrap .suf{position:absolute;right:12px;top:50%;transform:translateY(-50%);color:var(--muted);font-weight:600;font-size:14px;pointer-events:none}
+  input[type=number]{width:100%;padding:12px 12px 12px 26px;border:1.5px solid var(--line);border-radius:12px;
+    font-size:16px;font-weight:700;color:var(--ink);background:var(--soft);outline:none;transition:border-color .15s,background .15s}
+  input[type=number].plain{padding-left:12px}
+  input[type=number].hassuf{padding-right:30px}
+  input[type=number]:focus{border-color:var(--accent);background:#fff}
+  input[type=range]{flex:1;appearance:none;-webkit-appearance:none;height:6px;border-radius:99px;
+    background:linear-gradient(90deg,var(--accent) var(--fill,50%),#e2e7f5 var(--fill,50%));outline:none;cursor:pointer;min-width:0}
+  input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:24px;height:24px;border-radius:50%;
+    background:#fff;border:3px solid var(--accent);box-shadow:0 3px 10px rgba(60,50,180,.35);cursor:grab}
+  input[type=range]::-moz-range-thumb{width:20px;height:20px;border-radius:50%;background:#fff;border:3px solid var(--accent);cursor:grab}
+  .divider{border:none;border-top:1px dashed var(--line);margin:20px 0}
+  .presets{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+  .presets button{border:1.5px solid var(--line);background:#fff;border-radius:999px;padding:8px 14px;
+    font-size:13px;font-weight:600;color:#333d5c;cursor:pointer;transition:all .15s}
+  .presets button:hover,.presets button.active{border-color:var(--accent);color:var(--accent);background:#f0eeff}
+  .hero{background:linear-gradient(135deg,#241b5e,#4a3aff 60%,#0077b6);color:#fff;border-radius:var(--radius);
+    box-shadow:var(--shadow);padding:26px 24px;position:relative;overflow:hidden}
+  .hero::after{content:"";position:absolute;right:-70px;top:-70px;width:230px;height:230px;border-radius:50%;
+    background:radial-gradient(circle,rgba(55,224,176,.45),transparent 70%)}
+  .hero .k{font-size:12px;letter-spacing:.16em;text-transform:uppercase;font-weight:700;color:#c9c2ff;position:relative;z-index:1}
+  .hero .big{font-size:clamp(38px,7vw,58px);font-weight:800;letter-spacing:-.03em;margin:6px 0 4px;position:relative;z-index:1;font-variant-numeric:tabular-nums}
+  .hero .note{color:#d8dcff;font-size:14px;position:relative;z-index:1;line-height:1.5}
+  .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:14px}
+  @media(max-width:560px){.stats{grid-template-columns:1fr 1fr}.stats .stat:last-child{grid-column:span 2}}
+  .stat{background:#fff;border-radius:16px;padding:16px;box-shadow:0 8px 24px rgba(8,12,35,.14)}
+  .stat .k{font-size:11px;letter-spacing:.1em;text-transform:uppercase;font-weight:700;color:var(--muted)}
+  .stat .v{font-size:22px;font-weight:800;margin-top:5px;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+  .stat .d{font-size:12px;color:var(--muted);margin-top:3px;line-height:1.45}
+  .stat.green .v{color:var(--accent2)} .stat.purple .v{color:var(--accent)} .stat.gold .v{color:#c47f06}
+  .fire{margin-top:14px;background:linear-gradient(135deg,#fff8ea,#fff);border:1.5px solid #f3ddae;border-radius:var(--radius);padding:22px;box-shadow:0 8px 24px rgba(8,12,35,.12)}
+  .fire h2{margin:0;font-size:17px}
+  .fire .headline{font-size:clamp(20px,4.5vw,28px);font-weight:800;letter-spacing:-.02em;margin:10px 0 6px;line-height:1.25}
+  .fire .headline em{font-style:normal;color:#c47f06}
+  .fire p{color:#5c6478;font-size:14px;line-height:1.6;margin:0}
+  .bar{height:12px;background:#efe6cf;border-radius:99px;overflow:hidden;margin:16px 0 8px}
+  .bar>i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,var(--gold),#ff7a59);transition:width .5s ease;width:0}
+  .barlabels{display:flex;justify-content:space-between;font-size:12px;color:var(--muted);font-variant-numeric:tabular-nums}
+  .section{margin-top:18px}
+  .legend{display:flex;gap:18px;flex-wrap:wrap;font-size:12.5px;color:var(--muted);margin:4px 0 10px}
+  .legend i{display:inline-block;width:12px;height:12px;border-radius:4px;margin-right:6px;vertical-align:-1px}
+  .chartbox{position:relative}
+  canvas{width:100%;display:block}
+  .tip{position:absolute;pointer-events:none;background:#141a2e;color:#fff;border-radius:10px;padding:9px 12px;
+    font-size:12.5px;line-height:1.55;opacity:0;transition:opacity .12s;white-space:nowrap;z-index:3;box-shadow:0 8px 20px rgba(0,0,0,.3);font-variant-numeric:tabular-nums}
+  .tip b{color:#7ef0c9}
+  .tablewrap{overflow:auto;max-height:420px;border:1px solid var(--line);border-radius:14px;-webkit-overflow-scrolling:touch}
+  table{width:100%;border-collapse:collapse;font-size:13.5px;font-variant-numeric:tabular-nums;min-width:520px}
+  th{position:sticky;top:0;background:var(--soft);text-align:right;padding:11px 14px;font-size:11px;
+    letter-spacing:.08em;text-transform:uppercase;color:var(--muted);z-index:1}
+  th:first-child,td:first-child{text-align:left}
+  td{padding:10px 14px;text-align:right;border-top:1px solid var(--line)}
+  tr.fire-row td{background:#fff6e0;font-weight:700}
+  tr:last-child td{font-weight:700;background:#f0eeff}
+  .tag{display:inline-block;background:var(--gold);color:#fff;font-size:10px;font-weight:800;letter-spacing:.06em;
+    border-radius:6px;padding:2px 7px;margin-left:7px;vertical-align:1px}
+  .actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+  .btn{border:none;border-radius:12px;padding:13px 20px;font-size:14px;font-weight:700;cursor:pointer;transition:transform .1s,opacity .15s}
+  .btn:active{transform:scale(.98)}
+  .btn.primary{background:var(--accent);color:#fff}
+  .btn.ghost{background:rgba(255,255,255,.12);color:#fff;border:1.5px solid rgba(255,255,255,.35)}
+  footer{color:#93a2c8;text-align:center;font-size:12.5px;line-height:1.7;margin-top:30px;max-width:680px;margin-left:auto;margin-right:auto}
+  .toast{position:fixed;left:50%;bottom:26px;transform:translate(-50%,80px);background:#141a2e;color:#fff;
+    padding:13px 22px;border-radius:999px;font-size:14px;font-weight:600;box-shadow:0 14px 34px rgba(0,0,0,.4);
+    transition:transform .35s cubic-bezier(.2,.9,.3,1.2);z-index:50;max-width:92vw;text-align:center}
+  .toast.show{transform:translate(-50%,0)}
+</style>
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta name="theme-color" content="#0b1020">
+<link rel="canonical" href="https://xhakr007-stack.github.io/mind-tools/compound-interest-fire-calculator.html">
+<meta property="og:site_name" content="Mind Tools">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Compound Interest &amp; FIRE Calculator">
+<meta property="og:description" content="See how your money grows with compound interest, and find the exact month you could reach your FIRE number.">
+<meta property="og:url" content="https://xhakr007-stack.github.io/mind-tools/compound-interest-fire-calculator.html">
+<meta property="og:locale" content="en_US">
+<meta property="og:image" content="https://xhakr007-stack.github.io/mind-tools/assets/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%235b4bff'/%3E%3Cpath d='M16 7l2.6 5.6 6.1.8-4.5 4.2 1.2 6-5.4-2.9-5.4 2.9 1.2-6L7.3 13.4l6.1-.8z' fill='%23ffffff' opacity='.95'/%3E%3C/svg%3E">
+
+<style>
+  /* Mind Tools hub navigation — wrapped so it stays put with the tool's own CSS */
+  .mt-bar{display:flex;align-items:center;justify-content:space-between;gap:12px;
+    padding:10px max(16px, env(safe-area-inset-left)) 10px max(16px, env(safe-area-inset-right));
+    background:#0b1020;color:#eef1fb;
+    font:600 13px/1.4 "Inter",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    letter-spacing:.01em}
+  .mt-bar a{color:#eef1fb;text-decoration:none;opacity:.92}
+  .mt-bar a:hover{text-decoration:underline;opacity:1}
+  .mt-bar .mt-brand{display:inline-flex;align-items:center;gap:8px;font-weight:800;letter-spacing:-.01em}
+  .mt-bar .mt-brand i{width:20px;height:20px;border-radius:6px;background:#5b4bff;display:inline-block;
+    position:relative;flex:0 0 auto}
+  .mt-bar .mt-brand i::after{content:"";position:absolute;inset:5px;border-radius:2px;background:#fff;opacity:.9}
+  .mt-bar .mt-all{font-weight:600;opacity:.72;white-space:nowrap}
+  .mt-links{margin:18px auto 0;padding:18px 16px 26px;max-width:900px;text-align:center;
+    font:500 13px/1.7 "Inter",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    color:inherit;opacity:.72}
+  .mt-links a{color:inherit;text-decoration:underline;text-underline-offset:2px}
+  .mt-links span{opacity:.45;margin:0 8px}
+  @media(max-width:420px){.mt-bar{font-size:12px}.mt-bar .mt-all{font-size:12px}}
+</style>
+</head>
+<body>
+<div class="mt-bar"><a class="mt-brand" href="index.html"><i aria-hidden="true"></i>Mind Tools</a><a class="mt-all" href="index.html">All free tools →</a></div>
+
+<div class="wrap">
+  <header>
+    <div class="badge">Compound Interest &middot; FIRE</div>
+    <h1>Watch your money<br><span class="grad">work for you.</span></h1>
+    <p>Enter what you have, what you can save each month, and where you want to end up. This calculator shows how compound growth builds your wealth &mdash; and the exact month you could hit your FIRE number.</p>
+  </header>
+
+  <div class="grid">
+    <!-- INPUTS -->
+    <section class="card" aria-label="Calculator inputs">
+      <h2>Your numbers</h2>
+      <p class="sub">Drag a slider or type a value &mdash; everything updates instantly.</p>
+
+      <div class="field">
+        <label for="initialNum">Starting amount <span>what you have today</span></label>
+        <div class="inputrow">
+          <div class="numwrap"><span class="pre">$</span><input type="number" id="initialNum" min="0" step="500" value="10000" inputmode="numeric"></div>
+          <input type="range" id="initialRange" min="0" max="500000" step="1000" value="10000" aria-label="Starting amount slider">
+        </div>
+      </div>
+
+      <div class="field">
+        <label for="monthlyNum">Monthly contribution <span>added every month</span></label>
+        <div class="inputrow">
+          <div class="numwrap"><span class="pre">$</span><input type="number" id="monthlyNum" min="0" step="50" value="1000" inputmode="numeric"></div>
+          <input type="range" id="monthlyRange" min="0" max="10000" step="50" value="1000" aria-label="Monthly contribution slider">
+        </div>
+      </div>
+
+      <div class="field">
+        <label for="returnNum">Expected annual return <span>before inflation &amp; tax</span></label>
+        <div class="inputrow">
+          <div class="numwrap"><input type="number" id="returnNum" class="plain hassuf" min="-20" max="50" step="0.1" value="8" inputmode="decimal"><span class="suf">%</span></div>
+          <input type="range" id="returnRange" min="0" max="15" step="0.1" value="8" aria-label="Annual return slider">
+        </div>
+      </div>
+
+      <div class="field">
+        <label for="yearsNum">Time horizon <span>how long it grows</span></label>
+        <div class="inputrow">
+          <div class="numwrap"><input type="number" id="yearsNum" class="plain hassuf" min="1" max="60" step="1" value="30" inputmode="numeric"><span class="suf">yrs</span></div>
+          <input type="range" id="yearsRange" min="1" max="50" step="1" value="30" aria-label="Time horizon slider">
+        </div>
+      </div>
+
+      <div class="field">
+        <label for="ageNum">Your current age <span>for your FIRE date</span></label>
+        <div class="inputrow">
+          <div class="numwrap"><input type="number" id="ageNum" class="plain" min="0" max="100" step="1" value="30" inputmode="numeric"></div>
+          <input type="range" id="ageRange" min="16" max="75" step="1" value="30" aria-label="Current age slider">
+        </div>
+      </div>
+
+      <hr class="divider">
+      <h2>Your FIRE target</h2>
+      <p class="sub">The classic 4% rule: save <strong>25&times; your annual spending</strong> and work becomes optional. Edit either box &mdash; the other follows.</p>
+
+      <div class="field">
+        <label for="spendNum">Annual spending in retirement <span>per year</span></label>
+        <div class="inputrow">
+          <div class="numwrap"><span class="pre">$</span><input type="number" id="spendNum" min="0" step="1000" value="40000" inputmode="numeric"></div>
+          <input type="range" id="spendRange" min="10000" max="200000" step="1000" value="40000" aria-label="Annual spending slider">
+        </div>
+      </div>
+
+      <div class="field">
+        <label for="targetNum">FIRE number <span>25&times; annual spending</span></label>
+        <div class="inputrow">
+          <div class="numwrap"><span class="pre">$</span><input type="number" id="targetNum" min="0" step="10000" value="1000000" inputmode="numeric"></div>
+          <input type="range" id="targetRange" min="100000" max="5000000" step="25000" value="1000000" aria-label="FIRE number slider">
+        </div>
+      </div>
+
+      <div class="presets" id="presets">
+        <button type="button" data-preset="starter">Just starting</button>
+        <button type="button" data-preset="steady">Steady saver</button>
+        <button type="button" data-preset="aggressive">Aggressive FIRE</button>
+        <button type="button" data-preset="coast">Coast FIRE</button>
+      </div>
+    </section>
+
+    <!-- RESULTS -->
+    <div>
+      <section class="hero" aria-live="polite">
+        <div class="k" id="heroKicker">Future value in 30 years</div>
+        <div class="big" id="futureValue">$0</div>
+        <div class="note" id="heroNote"></div>
+      </section>
+
+      <div class="stats">
+        <div class="stat purple">
+          <div class="k">You put in</div>
+          <div class="v" id="totalIn">$0</div>
+          <div class="d" id="totalInNote"></div>
+        </div>
+        <div class="stat green">
+          <div class="k">Growth earned</div>
+          <div class="v" id="totalGrowth">$0</div>
+          <div class="d" id="growthNote"></div>
+        </div>
+        <div class="stat gold">
+          <div class="k">Money multiplier</div>
+          <div class="v" id="multiplier">0&times;</div>
+          <div class="d">Every $1 you contribute becomes this much.</div>
+        </div>
+      </div>
+
+      <section class="fire" aria-live="polite">
+        <h2>&#128293; Your FIRE date</h2>
+        <div class="headline" id="fireHeadline"></div>
+        <p id="fireDetail"></p>
+        <div class="bar"><i id="fireBar"></i></div>
+        <div class="barlabels"><span id="barLeft"></span><span id="barRight"></span></div>
+      </section>
+    </div>
+  </div>
+
+  <!-- CHART -->
+  <section class="card section">
+    <h2>How your wealth grows, year by year</h2>
+    <p class="sub">The purple area is money you contributed. The green area on top is compound growth doing the heavy lifting. Hover or tap the chart to inspect any year.</p>
+    <div class="legend">
+      <span><i style="background:#6d5cff"></i>Your contributions</span>
+      <span><i style="background:#37e0b0"></i>Compound growth</span>
+      <span><i style="background:repeating-linear-gradient(90deg,#f5a623 0 5px,transparent 5px 9px)"></i>FIRE number</span>
+    </div>
+    <div class="chartbox">
+      <canvas id="chart" height="340" aria-label="Chart of portfolio growth over time"></canvas>
+      <div class="tip" id="tip"></div>
+    </div>
+  </section>
+
+  <!-- TABLE -->
+  <section class="card section">
+    <h2>Year-by-year breakdown</h2>
+    <p class="sub" id="tableSub"></p>
+    <div class="tablewrap">
+      <table>
+        <thead><tr>
+          <th>Year</th><th>Age</th><th>Contributed</th><th>Growth</th><th>Balance</th>
+        </tr></thead>
+        <tbody id="tbody"></tbody>
+      </table>
+    </div>
+    <div class="actions">
+      <button class="btn primary" id="copyBtn" type="button">Copy my summary</button>
+      <button class="btn ghost" id="csvBtn" type="button" style="color:var(--accent);border-color:var(--line);background:#fff">Download CSV</button>
+    </div>
+  </section>
+
+  <footer>
+    Assumptions: contributions are added at the end of each month and compound monthly at your expected annual return.
+    Returns are hypothetical and not guaranteed; real markets fluctuate, and inflation and taxes will reduce purchasing power.
+    The 25&times; rule (4% withdrawal rate) is a rule of thumb, not a promise. This tool is for education only and is not financial advice.
+  </footer>
+</div>
+<div class="toast" id="toast"></div>
+
+<script>
+(function(){
+  "use strict";
+  var $ = function(id){ return document.getElementById(id); };
+  var fmt = function(n){
+    var sign = n < 0 ? "-" : "";
+    return sign + "$" + Math.abs(Math.round(n)).toLocaleString("en-US");
+  };
+  var fmtShort = function(n){
+    var a = Math.abs(n);
+    if (a >= 1e6) return "$" + (n/1e6).toFixed(a >= 1e7 ? 0 : 2).replace(/\.?0+$/,"") + "M";
+    if (a >= 1e3) return "$" + Math.round(n/1e3) + "k";
+    return "$" + Math.round(n);
+  };
+  var MONTHS = ["January","February","March","April","May","June","July","August","September","October","November","December"];
+
+  // ---- state / input wiring ----
+  var fields = {
+    initial:{num:$("initialNum"), range:$("initialRange")},
+    monthly:{num:$("monthlyNum"), range:$("monthlyRange")},
+    ret:    {num:$("returnNum"),  range:$("returnRange")},
+    years:  {num:$("yearsNum"),   range:$("yearsRange")},
+    age:    {num:$("ageNum"),     range:$("ageRange")},
+    spend:  {num:$("spendNum"),   range:$("spendRange")},
+    target: {num:$("targetNum"),  range:$("targetRange")}
+  };
+  function val(key){
+    var v = parseFloat(fields[key].num.value);
+    return isFinite(v) ? v : 0;
+  }
+  function paintRange(r){
+    var min = parseFloat(r.min), max = parseFloat(r.max), v = parseFloat(r.value);
+    var pct = max > min ? ((v - min) / (max - min)) * 100 : 0;
+    r.style.setProperty("--fill", Math.max(0, Math.min(100, pct)) + "%");
+  }
+  function syncRange(key){
+    var f = fields[key], v = val(key);
+    f.range.value = Math.max(parseFloat(f.range.min), Math.min(parseFloat(f.range.max), v));
+    paintRange(f.range);
+  }
+  function setField(key, v){
+    fields[key].num.value = Math.round(v * 10) / 10;
+    syncRange(key);
+  }
+
+  var lastRows = [], lastSummary = "";
+
+  Object.keys(fields).forEach(function(key){
+    var f = fields[key];
+    f.range.addEventListener("input", function(){
+      f.num.value = f.range.value;
+      paintRange(f.range);
+      if (key === "spend") setField("target", val("spend") * 25);
+      if (key === "target") setField("spend", val("target") / 25);
+      clearPresets();
+      update();
+    });
+    f.num.addEventListener("input", function(){
+      syncRange(key);
+      if (key === "spend") setField("target", val("spend") * 25);
+      if (key === "target") setField("spend", val("target") / 25);
+      clearPresets();
+      update();
+    });
+    f.num.addEventListener("blur", function(){
+      if (f.num.value === "" || !isFinite(parseFloat(f.num.value))) f.num.value = 0;
+      syncRange(key); update();
+    });
+  });
+
+  // ---- presets ----
+  var PRESETS = {
+    starter:   {initial:1000,   monthly:300,  ret:8,  years:40, age:25, spend:36000},
+    steady:    {initial:25000,  monthly:1000, ret:7,  years:30, age:35, spend:50000},
+    aggressive:{initial:50000,  monthly:3500, ret:9,  years:20, age:30, spend:40000},
+    coast:     {initial:150000, monthly:0,    ret:8,  years:35, age:32, spend:45000}
+  };
+  function clearPresets(){
+    var btns = $("presets").querySelectorAll("button");
+    for (var i = 0; i < btns.length; i++) btns[i].classList.remove("active");
+  }
+  $("presets").addEventListener("click", function(e){
+    var btn = e.target.closest("button[data-preset]");
+    if (!btn) return;
+    var p = PRESETS[btn.getAttribute("data-preset")];
+    clearPresets(); btn.classList.add("active");
+    setField("initial", p.initial); setField("monthly", p.monthly);
+    setField("ret", p.ret); setField("years", p.years);
+    setField("age", p.age); setField("spend", p.spend);
+    setField("target", p.spend * 25);
+    update();
+  });
+
+  // ---- core math ----
+  function simulate(initial, monthly, annualPct, months){
+    var r = Math.pow(1 + annualPct / 100, 1 / 12) - 1; // effective monthly rate
+    var bal = initial, rows = [{month:0, contributed:initial, balance:initial}];
+    for (var m = 1; m <= months; m++){
+      bal = bal * (1 + r) + monthly;
+      if (m % 12 === 0) rows.push({month:m, contributed:initial + monthly * m, balance:bal});
+    }
+    return rows;
+  }
+  function monthsToTarget(initial, monthly, annualPct, target){
+    if (target <= 0) return 0;
+    if (initial >= target) return 0;
+    var r = Math.pow(1 + annualPct / 100, 1 / 12) - 1;
+    if (monthly <= 0 && r <= 0) return -1;
+    var bal = initial;
+    for (var m = 1; m <= 1200; m++){ // search up to 100 years
+      bal = bal * (1 + r) + monthly;
+      if (bal >= target) return m;
+      if (r < 0 && monthly <= 0) return -1;
+    }
+    return -1;
+  }
+
+  // ---- chart ----
+  var chartRows = [], chartTarget = 0, hoverIdx = -1;
+  function drawChart(){
+    var canvas = $("chart"), dpr = window.devicePixelRatio || 1;
+    var W = canvas.clientWidth, H = canvas.clientHeight || 340;
+    if (canvas.width !== W * dpr){ canvas.width = W * dpr; canvas.height = H * dpr; }
+    var ctx = canvas.getContext("2d");
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    ctx.clearRect(0, 0, W, H);
+    if (!chartRows.length) return;
+
+    var padL = W < 520 ? 52 : 66, padR = 14, padT = 16, padB = 34;
+    var plotW = W - padL - padR, plotH = H - padT - padB;
+    var maxBal = chartRows[chartRows.length - 1].balance;
+    var yMax = Math.max(maxBal, chartTarget) * 1.08;
+    if (yMax <= 0) yMax = 1;
+    var n = chartRows.length - 1;
+    var X = function(i){ return padL + (n === 0 ? 0 : (i / n) * plotW); };
+    var Y = function(v){ return padT + plotH - (v / yMax) * plotH; };
+
+    // gridlines + y labels
+    ctx.font = "11px -apple-system,Segoe UI,Roboto,sans-serif";
+    ctx.textAlign = "right"; ctx.textBaseline = "middle";
+    for (var g = 0; g <= 4; g++){
+      var v = yMax * g / 4, y = Y(v);
+      ctx.strokeStyle = "#e8ecf6"; ctx.lineWidth = 1;
+      ctx.beginPath(); ctx.moveTo(padL, y); ctx.lineTo(W - padR, y); ctx.stroke();
+      ctx.fillStyle = "#8a94b0"; ctx.fillText(fmtShort(v), padL - 8, y);
+    }
+    // x labels
+    ctx.textAlign = "center"; ctx.textBaseline = "top";
+    var step = Math.max(1, Math.ceil(n / (W < 520 ? 5 : 8)));
+    for (var i = 0; i <= n; i += step){
+      ctx.fillStyle = "#8a94b0";
+      ctx.fillText("Yr " + i, X(i), padT + plotH + 8);
+    }
+    if (n % step !== 0){ ctx.fillStyle = "#8a94b0"; ctx.fillText("Yr " + n, X(n), padT + plotH + 8); }
+
+    function area(getVal, fill){
+      ctx.beginPath();
+      ctx.moveTo(X(0), Y(getVal(chartRows[0])));
+      for (var j = 1; j <= n; j++) ctx.lineTo(X(j), Y(getVal(chartRows[j])));
+      ctx.lineTo(X(n), Y(0)); ctx.lineTo(X(0), Y(0)); ctx.closePath();
+      ctx.fillStyle = fill; ctx.fill();
+    }
+    // growth (full balance) underneath, contributions on top
+    var grad = ctx.createLinearGradient(0, padT, 0, padT + plotH);
+    grad.addColorStop(0, "rgba(55,224,176,.75)"); grad.addColorStop(1, "rgba(55,224,176,.18)");
+    area(function(r){ return r.balance; }, grad);
+    var grad2 = ctx.createLinearGradient(0, padT, 0, padT + plotH);
+    grad2.addColorStop(0, "rgba(109,92,255,.92)"); grad2.addColorStop(1, "rgba(109,92,255,.55)");
+    area(function(r){ return Math.min(r.contributed, r.balance); }, grad2);
+
+    // balance line
+    ctx.beginPath();
+    ctx.moveTo(X(0), Y(chartRows[0].balance));
+    for (var k = 1; k <= n; k++) ctx.lineTo(X(k), Y(chartRows[k].balance));
+    ctx.strokeStyle = "#00a37e"; ctx.lineWidth = 2.5; ctx.lineJoin = "round"; ctx.stroke();
+
+    // FIRE target dashed line
+    if (chartTarget > 0 && chartTarget <= yMax){
+      ctx.beginPath(); ctx.setLineDash([6, 5]);
+      ctx.moveTo(padL, Y(chartTarget)); ctx.lineTo(W - padR, Y(chartTarget));
+      ctx.strokeStyle = "#f5a623"; ctx.lineWidth = 2; ctx.stroke(); ctx.setLineDash([]);
+      ctx.textAlign = "left"; ctx.textBaseline = "bottom"; ctx.fillStyle = "#c47f06";
+      ctx.font = "bold 11px -apple-system,Segoe UI,Roboto,sans-serif";
+      ctx.fillText("FIRE " + fmtShort(chartTarget), padL + 4, Y(chartTarget) - 4);
+    }
+
+    // hover marker
+    if (hoverIdx >= 0 && hoverIdx <= n){
+      var row = chartRows[hoverIdx];
+      ctx.beginPath(); ctx.setLineDash([3, 4]);
+      ctx.moveTo(X(hoverIdx), padT); ctx.lineTo(X(hoverIdx), padT + plotH);
+      ctx.strokeStyle = "rgba(20,26,46,.35)"; ctx.lineWidth = 1; ctx.stroke(); ctx.setLineDash([]);
+      ctx.beginPath(); ctx.arc(X(hoverIdx), Y(row.balance), 5.5, 0, Math.PI * 2);
+      ctx.fillStyle = "#fff"; ctx.fill(); ctx.strokeStyle = "#00a37e"; ctx.lineWidth = 3; ctx.stroke();
+    }
+    canvas._geom = {padL:padL, plotW:plotW, n:n};
+  }
+
+  var tip = $("tip");
+  function onHover(e){
+    var canvas = $("chart"), g = canvas._geom;
+    if (!g || g.n === 0) return;
+    var rect = canvas.getBoundingClientRect();
+    var cx = (e.touches ? e.touches[0].clientX : e.clientX) - rect.left;
+    var idx = Math.round(((cx - g.padL) / g.plotW) * g.n);
+    idx = Math.max(0, Math.min(g.n, idx));
+    hoverIdx = idx;
+    var row = chartRows[idx], age = val("age") + idx;
+    tip.innerHTML = "<b>Year " + idx + "</b> &middot; age " + Math.round(age) + "<br>Balance <b>" + fmt(row.balance) +
+      "</b><br>Contributed " + fmt(row.contributed) + "<br>Growth " + fmt(row.balance - row.contributed);
+    tip.style.opacity = "1";
+    var tw = tip.offsetWidth, x = (g.padL + (idx / g.n) * g.plotW);
+    tip.style.left = Math.max(2, Math.min(rect.width - tw - 2, x - tw / 2)) + "px";
+    tip.style.top = "8px";
+    drawChart();
+  }
+  $("chart").addEventListener("mousemove", onHover);
+  $("chart").addEventListener("touchstart", onHover, {passive:true});
+  $("chart").addEventListener("touchmove", onHover, {passive:true});
+  $("chart").addEventListener("mouseleave", function(){ hoverIdx = -1; tip.style.opacity = "0"; drawChart(); });
+
+  // ---- main update ----
+  function update(){
+    var initial = Math.max(0, val("initial"));
+    var monthly = Math.max(0, val("monthly"));
+    var ret = val("ret");
+    var years = Math.max(1, Math.min(60, Math.round(val("years") || 1)));
+    var age = val("age");
+    var spend = Math.max(0, val("spend"));
+    var target = Math.max(0, val("target"));
+    var now = new Date();
+
+    var rows = simulate(initial, monthly, ret, years * 12);
+    lastRows = rows;
+    var end = rows[rows.length - 1];
+    var contributed = end.contributed, growth = end.balance - contributed;
+
+    $("heroKicker").textContent = "Future value in " + years + (years === 1 ? " year" : " years") +
+      "  ·  " + (now.getFullYear() + years) + "  ·  age " + Math.round(age + years);
+    $("futureValue").textContent = fmt(end.balance);
+    $("heroNote").textContent = "Starting with " + fmt(initial) + ", adding " + fmt(monthly) +
+      "/month at " + ret + "% average annual return, compounded monthly.";
+    $("totalIn").textContent = fmt(contributed);
+    $("totalInNote").textContent = fmt(initial) + " upfront + " + fmt(monthly) + " × " + (years * 12) + " months.";
+    $("totalGrowth").textContent = fmt(growth);
+    $("growthNote").textContent = end.balance > 0
+      ? Math.round((growth / end.balance) * 100) + "% of your final balance came from growth, not saving."
+      : "Add a contribution or a positive return to see growth.";
+    $("multiplier").textContent = contributed > 0 ? (end.balance / contributed).toFixed(2) + "×" : "—";
+
+    // FIRE
+    var m = monthsToTarget(initial, monthly, ret, target);
+    var headline = $("fireHeadline"), detail = $("fireDetail");
+    var pctNow = target > 0 ? Math.min(100, (initial / target) * 100) : 100;
+    $("fireBar").style.width = pctNow + "%";
+    $("barLeft").textContent = "Today: " + fmt(initial) + " (" + pctNow.toFixed(1) + "%)";
+    $("barRight").textContent = "Goal: " + fmt(target);
+
+    var fireLine;
+    if (target <= 0){
+      headline.innerHTML = "Set a FIRE number to see your date";
+      detail.textContent = "Enter your expected annual spending and we will apply the 25× rule automatically.";
+      fireLine = "No FIRE target set.";
+    } else if (m === 0){
+      headline.innerHTML = "You have already hit your FIRE number &#127881;";
+      detail.textContent = "Your starting amount of " + fmt(initial) + " already covers " + fmt(spend) +
+        " a year at a 4% withdrawal rate. Work is, mathematically, optional.";
+      fireLine = "Already at the FIRE number of " + fmt(target) + ".";
+    } else if (m < 0){
+      headline.innerHTML = "Not reachable on the current path";
+      detail.textContent = "At " + fmt(monthly) + "/month and " + ret + "% return, the balance never reaches " +
+        fmt(target) + " within 100 years. Try raising your monthly contribution, extending the timeline, or lowering annual spending.";
+      fireLine = "FIRE number " + fmt(target) + " is not reachable on the current path.";
+    } else {
+      var yrs = Math.floor(m / 12), mos = m % 12;
+      var when = new Date(now.getFullYear(), now.getMonth() + m, 1);
+      var fireAge = age + m / 12;
+      headline.innerHTML = "FIRE in <em>" + yrs + (yrs === 1 ? " year" : " years") +
+        (mos ? " " + mos + (mos === 1 ? " month" : " months") : "") + "</em> — " +
+        MONTHS[when.getMonth()] + " " + when.getFullYear() + ", at age " + fireAge.toFixed(1);
+      detail.textContent = "That is when your portfolio first reaches " + fmt(target) + " — enough to cover " +
+        fmt(spend) + " a year at the 4% rule. " +
+        (m <= years * 12
+          ? "It happens inside your " + years + "-year horizon, with " + fmt(end.balance - target) + " to spare by the end."
+          : "It falls beyond your " + years + "-year horizon; extend the timeline or save more to pull it in.");
+      fireLine = "FIRE number " + fmt(target) + " reached in " + yrs + " years " + mos + " months (" +
+        MONTHS[when.getMonth()] + " " + when.getFullYear() + ", age " + fireAge.toFixed(1) + ").";
+    }
+
+    // chart + table
+    chartRows = rows; chartTarget = target;
+    drawChart();
+
+    var fireYear = m > 0 ? Math.ceil(m / 12) : -1;
+    var html = "";
+    rows.forEach(function(row, i){
+      var isFire = i === fireYear && i > 0;
+      html += "<tr" + (isFire ? ' class="fire-row"' : "") + "><td>" +
+        (i === 0 ? "Today" : "Year " + i) + (isFire ? '<span class="tag">FIRE</span>' : "") +
+        "</td><td>" + Math.round(age + i) + "</td><td>" + fmt(row.contributed) +
+        "</td><td>" + fmt(row.balance - row.contributed) + "</td><td>" + fmt(row.balance) + "</td></tr>";
+    });
+    $("tbody").innerHTML = html;
+    $("tableSub").textContent = "Contributions land at the end of each month; growth compounds monthly at " + ret + "% per year.";
+
+    lastSummary = "My compound interest & FIRE plan\n" +
+      "• Starting amount: " + fmt(initial) + "\n" +
+      "• Monthly contribution: " + fmt(monthly) + "\n" +
+      "• Expected return: " + ret + "%/year for " + years + " years\n" +
+      "• Future value: " + fmt(end.balance) + " (I put in " + fmt(contributed) +
+      ", growth adds " + fmt(growth) + ")\n" +
+      "• " + fireLine;
+  }
+
+  // ---- actions ----
+  var toastTimer;
+  function toast(msg){
+    var t = $("toast"); t.textContent = msg; t.classList.add("show");
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ t.classList.remove("show"); }, 2600);
+  }
+  $("copyBtn").addEventListener("click", function(){
+    function done(){ toast("Summary copied to clipboard ✓"); }
+    if (navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(lastSummary).then(done, function(){ fallback(); });
+    } else fallback();
+    function fallback(){
+      var ta = document.createElement("textarea");
+      ta.value = lastSummary; ta.style.position = "fixed"; ta.style.opacity = "0";
+      document.body.appendChild(ta); ta.select();
+      try { document.execCommand("copy"); done(); }
+      catch(e){ toast("Copy failed — your browser blocked it."); }
+      document.body.removeChild(ta);
+    }
+  });
+  $("csvBtn").addEventListener("click", function(){
+    var age = val("age");
+    var lines = ["Year,Age,Contributed,Growth,Balance"];
+    lastRows.forEach(function(row, i){
+      lines.push([i, Math.round(age + i), Math.round(row.contributed),
+        Math.round(row.balance - row.contributed), Math.round(row.balance)].join(","));
+    });
+    var blob = new Blob([lines.join("\n")], {type:"text/csv"});
+    var a = document.createElement("a");
+    a.href = URL.createObjectURL(blob);
+    a.download = "compound-interest-fire-plan.csv";
+    document.body.appendChild(a); a.click(); document.body.removeChild(a);
+    setTimeout(function(){ URL.revokeObjectURL(a.href); }, 1000);
+    toast("CSV downloaded ✓");
+  });
+
+  var resizeTimer;
+  window.addEventListener("resize", function(){
+    clearTimeout(resizeTimer);
+    resizeTimer = setTimeout(drawChart, 120);
+  });
+
+  Object.keys(fields).forEach(syncRange);
+  update();
+})();
+</script>
+<div class="mt-links">More from Mind Tools: <a href="index.html">all free tools</a><span>·</span><a href="https://xhakr007-stack.github.io/love-quiz/" target="_blank" rel="noopener">Love Survival Quiz</a><span>·</span><a href="https://xhakr.gumroad.com" target="_blank" rel="noopener">Ebooks &amp; guides</a><br>Free to use, no sign-up, nothing you type leaves your device.</div>
+</body>
+</html>

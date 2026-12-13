@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="description" content="Calculate the best times to wake up or go to bed based on 90-minute sleep cycles.">
+<meta name="theme-color" content="#0b1026">
+<title>Sleep Cycle &amp; Wake-Up Calculator</title>
+<style>
+  :root{
+    --bg:#070b1d;
+    --panel:rgba(255,255,255,.07);
+    --panel-strong:rgba(255,255,255,.11);
+    --border:rgba(255,255,255,.14);
+    --text:#f4f6ff;
+    --muted:#aab3d6;
+    --faint:#7f89b3;
+    --accent:#8b7cff;
+    --accent-2:#4fd8c4;
+    --gold:#ffd166;
+    --radius:20px;
+    --shadow:0 24px 60px rgba(0,0,0,.45);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{-webkit-text-size-adjust:100%}
+  body{
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+    background:
+      radial-gradient(900px 500px at 85% -10%,rgba(139,124,255,.35),transparent 60%),
+      radial-gradient(700px 450px at -10% 25%,rgba(79,216,196,.18),transparent 60%),
+      linear-gradient(180deg,#0b1026 0%,var(--bg) 55%,#05070f 100%);
+    color:var(--text);
+    min-height:100vh;
+    padding:28px 16px calc(40px + env(safe-area-inset-bottom));
+    line-height:1.5;
+  }
+  .wrap{max-width:640px;margin:0 auto}
+  header{text-align:center;padding:18px 4px 24px}
+  .moon{
+    width:64px;height:64px;margin:0 auto 16px;border-radius:50%;
+    background:radial-gradient(circle at 35% 35%,#fff7d6,#ffd166 55%,#f4a950);
+    box-shadow:0 0 0 10px rgba(255,209,102,.10),0 0 44px rgba(255,209,102,.45);
+    position:relative;
+  }
+  .moon::after{
+    content:"";position:absolute;inset:6px -4px auto auto;width:46px;height:46px;border-radius:50%;
+    background:#141a3a;opacity:.92;
+  }
+  h1{font-size:clamp(26px,6vw,36px);line-height:1.15;letter-spacing:-.02em;font-weight:800}
+  .subtitle{color:var(--muted);margin-top:10px;font-size:15px;max-width:480px;margin-left:auto;margin-right:auto}
+  .card{
+    background:var(--panel);
+    border:1px solid var(--border);
+    border-radius:var(--radius);
+    box-shadow:var(--shadow);
+    backdrop-filter:blur(14px);
+    -webkit-backdrop-filter:blur(14px);
+    padding:20px;
+  }
+  .tabs{
+    display:grid;grid-template-columns:1fr 1fr;gap:6px;
+    background:rgba(0,0,0,.28);border:1px solid var(--border);
+    border-radius:14px;padding:5px;margin-bottom:20px;
+  }
+  .tab{
+    appearance:none;border:0;cursor:pointer;background:transparent;color:var(--muted);
+    font:inherit;font-weight:700;font-size:14px;line-height:1.25;
+    padding:11px 8px;border-radius:10px;transition:background .2s,color .2s;
+  }
+  .tab small{display:block;font-weight:500;font-size:12px;opacity:.85;margin-top:2px}
+  .tab[aria-selected="true"]{
+    background:linear-gradient(135deg,var(--accent),#6a5cff);
+    color:#fff;box-shadow:0 8px 20px rgba(108,92,255,.4);
+  }
+  .tab:focus-visible,.chip:focus-visible,button:focus-visible,input:focus-visible{
+    outline:2px solid var(--accent-2);outline-offset:2px;
+  }
+  label.field-label{display:block;font-weight:700;font-size:14px;margin-bottom:8px}
+  .time-row{display:flex;gap:10px;align-items:stretch}
+  input[type="time"]{
+    flex:1;min-width:0;
+    font:inherit;font-size:26px;font-weight:800;letter-spacing:.02em;
+    color:var(--text);background:rgba(0,0,0,.3);
+    border:1px solid var(--border);border-radius:14px;
+    padding:12px 14px;color-scheme:dark;
+  }
+  .now-btn{
+    appearance:none;cursor:pointer;font:inherit;font-weight:700;font-size:14px;
+    color:var(--accent-2);background:rgba(79,216,196,.1);
+    border:1px solid rgba(79,216,196,.35);border-radius:14px;padding:0 16px;
+    transition:background .2s;
+  }
+  .now-btn:hover{background:rgba(79,216,196,.18)}
+  .latency{margin-top:20px}
+  .latency-head{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin-bottom:10px}
+  .latency-head .value{color:var(--gold);font-weight:800;white-space:nowrap}
+  .chips{display:flex;flex-wrap:wrap;gap:8px}
+  .chip{
+    appearance:none;cursor:pointer;font:inherit;font-size:13px;font-weight:600;
+    color:var(--muted);background:rgba(255,255,255,.05);
+    border:1px solid var(--border);border-radius:999px;padding:7px 13px;
+    transition:all .15s;
+  }
+  .chip[aria-pressed="true"]{
+    color:#1a1405;background:var(--gold);border-color:var(--gold);font-weight:800;
+  }
+  .hint{color:var(--faint);font-size:13px;margin-top:10px}
+  .results{margin-top:22px}
+  .results h2{font-size:18px;letter-spacing:-.01em;margin-bottom:4px}
+  .results .summary{color:var(--muted);font-size:14px;margin-bottom:14px}
+  .options{display:grid;gap:10px}
+  .option{
+    display:flex;align-items:center;gap:14px;
+    background:var(--panel);border:1px solid var(--border);
+    border-radius:16px;padding:14px 16px;position:relative;
+  }
+  .option .clock{
+    font-size:24px;font-weight:800;letter-spacing:.01em;white-space:nowrap;min-width:118px;
+  }
+  .option .clock .ampm{font-size:13px;font-weight:700;color:var(--muted);margin-left:3px}
+  .option .meta{flex:1;min-width:0}
+  .option .meta .cycles{font-weight:700;font-size:14px}
+  .option .meta .duration{color:var(--muted);font-size:13px}
+  .dots{display:flex;gap:4px;margin-top:6px}
+  .dots i{width:16px;height:5px;border-radius:3px;background:rgba(255,255,255,.16)}
+  .dots i.on{background:linear-gradient(90deg,var(--accent),var(--accent-2))}
+  .badge{
+    font-size:11px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;
+    padding:5px 9px;border-radius:999px;white-space:nowrap;
+  }
+  .badge.best{background:var(--gold);color:#1a1405}
+  .badge.good{background:rgba(79,216,196,.16);color:var(--accent-2);border:1px solid rgba(79,216,196,.4)}
+  .badge.short{background:rgba(255,255,255,.06);color:var(--faint);border:1px solid var(--border)}
+  .option.recommended{
+    background:linear-gradient(135deg,rgba(255,209,102,.16),rgba(139,124,255,.14));
+    border-color:rgba(255,209,102,.55);
+    box-shadow:0 12px 32px rgba(255,209,102,.12);
+  }
+  .option.dim{opacity:.72}
+  .note{
+    margin-top:22px;background:var(--panel);border:1px solid var(--border);
+    border-radius:var(--radius);padding:18px 20px;color:var(--muted);font-size:14px;
+  }
+  .note h3{color:var(--text);font-size:15px;margin-bottom:8px}
+  .note ul{padding-left:18px;display:grid;gap:6px}
+  footer{text-align:center;color:var(--faint);font-size:12.5px;margin-top:24px;padding:0 8px}
+  @media (max-width:420px){
+    .option{gap:10px;padding:13px 14px}
+    .option .clock{font-size:21px;min-width:102px}
+    .badge{position:absolute;top:-9px;right:12px}
+    .option{margin-top:4px}
+    input[type="time"]{font-size:23px}
+  }
+  @media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta name="theme-color" content="#0b1020">
+<link rel="canonical" href="https://xhakr007-stack.github.io/mind-tools/sleep-cycle-calculator.html">
+<meta property="og:site_name" content="Mind Tools">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Sleep Cycle &amp; Wake-Up Calculator">
+<meta property="og:description" content="Calculate the best times to wake up or go to bed based on 90-minute sleep cycles.">
+<meta property="og:url" content="https://xhakr007-stack.github.io/mind-tools/sleep-cycle-calculator.html">
+<meta property="og:locale" content="en_US">
+<meta property="og:image" content="https://xhakr007-stack.github.io/mind-tools/assets/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%235b4bff'/%3E%3Cpath d='M16 7l2.6 5.6 6.1.8-4.5 4.2 1.2 6-5.4-2.9-5.4 2.9 1.2-6L7.3 13.4l6.1-.8z' fill='%23ffffff' opacity='.95'/%3E%3C/svg%3E">
+
+<style>
+  /* Mind Tools hub navigation — wrapped so it stays put with the tool's own CSS */
+  .mt-bar{display:flex;align-items:center;justify-content:space-between;gap:12px;
+    padding:10px max(16px, env(safe-area-inset-left)) 10px max(16px, env(safe-area-inset-right));
+    background:#0b1020;color:#eef1fb;
+    font:600 13px/1.4 "Inter",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    letter-spacing:.01em}
+  .mt-bar a{color:#eef1fb;text-decoration:none;opacity:.92}
+  .mt-bar a:hover{text-decoration:underline;opacity:1}
+  .mt-bar .mt-brand{display:inline-flex;align-items:center;gap:8px;font-weight:800;letter-spacing:-.01em}
+  .mt-bar .mt-brand i{width:20px;height:20px;border-radius:6px;background:#5b4bff;display:inline-block;
+    position:relative;flex:0 0 auto}
+  .mt-bar .mt-brand i::after{content:"";position:absolute;inset:5px;border-radius:2px;background:#fff;opacity:.9}
+  .mt-bar .mt-all{font-weight:600;opacity:.72;white-space:nowrap}
+  .mt-links{margin:18px auto 0;padding:18px 16px 26px;max-width:900px;text-align:center;
+    font:500 13px/1.7 "Inter",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    color:inherit;opacity:.72}
+  .mt-links a{color:inherit;text-decoration:underline;text-underline-offset:2px}
+  .mt-links span{opacity:.45;margin:0 8px}
+  @media(max-width:420px){.mt-bar{font-size:12px}.mt-bar .mt-all{font-size:12px}}
+</style>
+</head>
+<body>
+<div class="mt-bar"><a class="mt-brand" href="index.html"><i aria-hidden="true"></i>Mind Tools</a><a class="mt-all" href="index.html">All free tools →</a></div>
+
+<div class="wrap">
+  <header>
+    <div class="moon" aria-hidden="true"></div>
+    <h1>Sleep Cycle &amp;<br>Wake-Up Calculator</h1>
+    <p class="subtitle">Wake up at the end of a 90-minute sleep cycle — not in the middle of one — and feel noticeably more refreshed.</p>
+  </header>
+
+  <main class="card">
+    <div class="tabs" role="tablist" aria-label="Calculator mode">
+      <button class="tab" id="tab-wake" role="tab" aria-selected="true" type="button">
+        I need to wake up at…<small>Find my bedtime</small>
+      </button>
+      <button class="tab" id="tab-bed" role="tab" aria-selected="false" type="button">
+        I'm going to bed at…<small>Find my wake-up time</small>
+      </button>
+    </div>
+
+    <label class="field-label" id="time-label" for="time-input">Wake-up time</label>
+    <div class="time-row">
+      <input type="time" id="time-input" value="07:00" step="60">
+      <button class="now-btn" id="now-btn" type="button">Now</button>
+    </div>
+
+    <div class="latency">
+      <div class="latency-head">
+        <label class="field-label" style="margin:0" id="latency-label">Time to fall asleep</label>
+        <span class="value" id="latency-value">15 min</span>
+      </div>
+      <div class="chips" role="group" aria-labelledby="latency-label" id="latency-chips"></div>
+      <p class="hint">Most people need about 15 minutes to drift off. This is added on top of your sleep cycles, so your total sleep stays exact.</p>
+    </div>
+
+    <section class="results" aria-live="polite">
+      <h2 id="results-title">Go to bed at one of these times</h2>
+      <p class="summary" id="results-summary"></p>
+      <div class="options" id="options"></div>
+    </section>
+  </main>
+
+  <section class="note">
+    <h3>How it works</h3>
+    <ul>
+      <li>Sleep runs in cycles of roughly <strong>90 minutes</strong>, moving from light sleep to deep sleep and REM.</li>
+      <li>Waking mid-cycle causes grogginess (“sleep inertia”). Waking between cycles feels far easier.</li>
+      <li>Most adults do best with <strong>5–6 cycles (7.5–9 hours)</strong> of sleep per night.</li>
+      <li>Cycle length varies a little from person to person, so treat these times as a smart starting point, not a guarantee.</li>
+    </ul>
+  </section>
+
+  <footer>A simple planning tool — not medical advice. If you regularly struggle with sleep, consider talking to a doctor.</footer>
+</div>
+
+<script>
+"use strict";
+/* __CALC_START__ */
+var CYCLE_MINUTES = 90;
+var CYCLE_OPTIONS = [6, 5, 4, 3, 2, 1];
+
+function toMinutes(hhmm) {
+  var parts = String(hhmm).split(":");
+  return (parseInt(parts[0], 10) * 60 + parseInt(parts[1], 10)) % 1440;
+}
+function wrapDay(minutes) {
+  return ((minutes % 1440) + 1440) % 1440;
+}
+/* mode "wake": input is wake-up time -> bedtime = wake - cycles*90 - latency
+   mode "bed":  input is bedtime     -> wake-up = bed + latency + cycles*90   */
+function calculate(mode, inputHHMM, latencyMinutes) {
+  var input = toMinutes(inputHHMM);
+  return CYCLE_OPTIONS.map(function (cycles) {
+    var sleepMinutes = cycles * CYCLE_MINUTES;
+    var result = mode === "wake"
+      ? wrapDay(input - sleepMinutes - latencyMinutes)
+      : wrapDay(input + latencyMinutes + sleepMinutes);
+    return {
+      cycles: cycles,
+      sleepMinutes: sleepMinutes,
+      resultMinutes: result,
+      recommended: cycles >= 5,
+      best: cycles === 6
+    };
+  });
+}
+function formatTime(minutes) {
+  var h24 = Math.floor(minutes / 60);
+  var m = minutes % 60;
+  var ampm = h24 < 12 ? "AM" : "PM";
+  var h12 = h24 % 12 === 0 ? 12 : h24 % 12;
+  return { time: h12 + ":" + String(m).padStart(2, "0"), ampm: ampm };
+}
+function formatDuration(minutes) {
+  var h = Math.floor(minutes / 60);
+  var m = minutes % 60;
+  if (m === 0) return h + (h === 1 ? " hour" : " hours");
+  return h + "h " + m + "m";
+}
+/* __CALC_END__ */
+
+var LATENCY_CHOICES = [0, 10, 14, 15, 20, 30];
+var state = { mode: "wake", latency: 15 };
+
+var timeInput = document.getElementById("time-input");
+var timeLabel = document.getElementById("time-label");
+var resultsTitle = document.getElementById("results-title");
+var resultsSummary = document.getElementById("results-summary");
+var optionsEl = document.getElementById("options");
+var latencyValue = document.getElementById("latency-value");
+var chipsEl = document.getElementById("latency-chips");
+var tabWake = document.getElementById("tab-wake");
+var tabBed = document.getElementById("tab-bed");
+
+LATENCY_CHOICES.forEach(function (mins) {
+  var btn = document.createElement("button");
+  btn.type = "button";
+  btn.className = "chip";
+  btn.textContent = mins === 0 ? "None" : mins + " min";
+  btn.dataset.minutes = mins;
+  btn.setAttribute("aria-pressed", String(mins === state.latency));
+  btn.addEventListener("click", function () {
+    state.latency = mins;
+    render();
+  });
+  chipsEl.appendChild(btn);
+});
+
+function setMode(mode) {
+  state.mode = mode;
+  tabWake.setAttribute("aria-selected", String(mode === "wake"));
+  tabBed.setAttribute("aria-selected", String(mode === "bed"));
+  timeLabel.textContent = mode === "wake" ? "Wake-up time" : "Bedtime";
+  if (mode === "bed" && timeInput.value === "07:00") timeInput.value = "23:00";
+  if (mode === "wake" && timeInput.value === "23:00") timeInput.value = "07:00";
+  render();
+}
+tabWake.addEventListener("click", function () { setMode("wake"); });
+tabBed.addEventListener("click", function () { setMode("bed"); });
+
+document.getElementById("now-btn").addEventListener("click", function () {
+  var now = new Date();
+  timeInput.value = String(now.getHours()).padStart(2, "0") + ":" + String(now.getMinutes()).padStart(2, "0");
+  render();
+});
+timeInput.addEventListener("input", render);
+timeInput.addEventListener("change", render);
+
+function render() {
+  Array.prototype.forEach.call(chipsEl.children, function (chip) {
+    chip.setAttribute("aria-pressed", String(Number(chip.dataset.minutes) === state.latency));
+  });
+  latencyValue.textContent = state.latency === 0 ? "None" : state.latency + " min";
+
+  if (!timeInput.value) {
+    resultsTitle.textContent = "Pick a time to see your options";
+    resultsSummary.textContent = "";
+    optionsEl.innerHTML = "";
+    return;
+  }
+
+  var inputFmt = formatTime(toMinutes(timeInput.value));
+  var inputLabel = inputFmt.time + " " + inputFmt.ampm;
+  var latencyText = state.latency > 0 ? ", allowing " + state.latency + " min to fall asleep" : "";
+
+  if (state.mode === "wake") {
+    resultsTitle.textContent = "Go to bed at one of these times";
+    resultsSummary.textContent = "To wake up refreshed at " + inputLabel + latencyText + ":";
+  } else {
+    resultsTitle.textContent = "Wake up at one of these times";
+    resultsSummary.textContent = "If you go to bed at " + inputLabel + latencyText + ":";
+  }
+
+  var results = calculate(state.mode, timeInput.value, state.latency);
+  /* In bedtime mode, earliest wake-up first reads more naturally. */
+  if (state.mode === "bed") results = results.slice().reverse();
+
+  optionsEl.innerHTML = results.map(function (r) {
+    var f = formatTime(r.resultMinutes);
+    var badge = r.best
+      ? '<span class="badge best">★ Best</span>'
+      : r.recommended
+        ? '<span class="badge good">Recommended</span>'
+        : r.cycles <= 2
+          ? '<span class="badge short">Too short</span>'
+          : "";
+    var dots = "";
+    for (var i = 1; i <= 6; i++) dots += '<i class="' + (i <= r.cycles ? "on" : "") + '"></i>';
+    return '<div class="option' + (r.recommended ? " recommended" : "") + (r.cycles <= 2 ? " dim" : "") + '">' +
+      '<div class="clock">' + f.time + '<span class="ampm">' + f.ampm + "</span></div>" +
+      '<div class="meta"><div class="cycles">' + r.cycles + (r.cycles === 1 ? " cycle" : " cycles") +
+      ' · ' + formatDuration(r.sleepMinutes) + ' of sleep</div>' +
+      '<div class="dots" aria-hidden="true">' + dots + "</div></div>" +
+      badge +
+      "</div>";
+  }).join("");
+}
+
+render();
+</script>
+<div class="mt-links">More from Mind Tools: <a href="index.html">all free tools</a><span>·</span><a href="https://xhakr007-stack.github.io/love-quiz/" target="_blank" rel="noopener">Love Survival Quiz</a><span>·</span><a href="https://xhakr.gumroad.com" target="_blank" rel="noopener">Ebooks &amp; guides</a><br>Free to use, no sign-up, nothing you type leaves your device.</div>
+</body>
+</html>

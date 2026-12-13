@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Reaction Time &amp; Brain Age Test — How Fast Is Your Brain?</title>
+<meta name="description" content="Free reaction time test. Click as fast as you can for 5 rounds and discover your average speed in milliseconds, your estimated brain age, and your rank.">
+<meta property="og:title" content="Reaction Time & Brain Age Test">
+<meta property="og:description" content="How fast is your brain? Test your reflexes in 30 seconds.">
+<meta property="og:type" content="website">
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+:root{--bg:#0b0f1e;--card:#141a30;--card2:#1b2342;--line:#28315c;--text:#f4f6ff;--muted:#9aa6d6;--accent:#6c7cff;--green:#22c55e;--red:#ef4444;--amber:#f59e0b;--radius:20px}
+body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;background:radial-gradient(900px 500px at 50% -10%,#2a3570 0%,var(--bg) 55%);color:var(--text);min-height:100dvh}
+.wrap{max-width:760px;margin:0 auto;padding:20px 16px 48px}
+.badge{display:inline-block;padding:6px 12px;border:1px solid var(--line);border-radius:999px;color:var(--muted);font-size:12px;letter-spacing:.14em;text-transform:uppercase}
+h1{font-size:clamp(30px,7vw,46px);line-height:1.05;margin:14px 0 10px;letter-spacing:-.02em}
+h1 span{background:linear-gradient(90deg,#8ea2ff,#4ade80);-webkit-background-clip:text;background-clip:text;color:transparent}
+.sub{color:var(--muted);font-size:16px;line-height:1.6;margin:0 0 18px}
+.card{background:linear-gradient(180deg,var(--card2),var(--card));border:1px solid var(--line);border-radius:var(--radius);padding:18px;box-shadow:0 20px 50px rgba(0,0,0,.35)}
+.progress{display:flex;gap:8px;margin-bottom:14px}
+.dot{flex:1;height:8px;border-radius:999px;background:#26305c;overflow:hidden}
+.dot.done{background:var(--green)}
+.dot.now{background:var(--accent)}
+.meta{display:flex;justify-content:space-between;color:var(--muted);font-size:13px;margin-bottom:12px}
+.arena{height:340px;border-radius:16px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:24px;cursor:pointer;user-select:none;touch-action:manipulation;transition:background .12s ease,transform .08s ease;border:1px solid var(--line)}
+.arena:active{transform:scale(.995)}
+.arena.idle{background:linear-gradient(160deg,#232d5f,#151c3a)}
+.arena.waiting{background:linear-gradient(160deg,#7f1d2d,#991b1b)}
+.arena.ready{background:linear-gradient(160deg,#15803d,#22c55e)}
+.arena.toosoon{background:linear-gradient(160deg,#92400e,#b45309)}
+.arena.result{background:linear-gradient(160deg,#1e3a5f,#1d4ed8)}
+.arena .big{font-size:clamp(30px,8vw,48px);font-weight:800;line-height:1.1;margin:0}
+.arena .small{color:rgba(255,255,255,.86);margin:10px 0 0;line-height:1.55;max-width:480px}
+.arena .icon{font-size:46px;margin-bottom:12px;line-height:1}
+.btn{appearance:none;border:0;border-radius:14px;padding:15px 20px;font-size:16px;font-weight:700;cursor:pointer;width:100%}
+.btn-primary{background:linear-gradient(90deg,#6c7cff,#4ade80);color:#08111f}
+.btn-ghost{background:transparent;color:var(--text);border:1px solid var(--line);margin-top:10px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:14px}
+.stat{background:rgba(255,255,255,.04);border:1px solid var(--line);border-radius:14px;padding:14px 10px;text-align:center}
+.stat b{display:block;font-size:clamp(20px,5vw,28px)}
+.stat span{color:var(--muted);font-size:12px;text-transform:uppercase;letter-spacing:.08em}
+.rounds{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.chip{flex:1;min-width:92px;text-align:center;padding:10px 6px;border-radius:12px;background:rgba(255,255,255,.04);border:1px solid var(--line);font-size:13px;color:var(--muted)}
+.chip b{display:block;color:var(--text);font-size:17px;margin-top:2px}
+.hidden{display:none!important}
+.rank{font-size:64px;font-weight:900;line-height:1}
+.verdict{font-size:20px;font-weight:800;margin:6px 0}
+.compare{color:var(--muted);line-height:1.65}
+.bar{height:12px;background:#26305c;border-radius:999px;overflow:hidden;margin:14px 0 6px}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,#4ade80,#facc15,#ef4444);border-radius:999px}
+.scale{display:flex;justify-content:space-between;color:var(--muted);font-size:11px}
+h2{font-size:22px;margin:28px 0 10px}
+.faq{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;margin-top:10px}
+.faq h3{margin:0 0 6px;font-size:16px}
+.faq p{margin:0;color:var(--muted);line-height:1.65;font-size:14px}
+table{width:100%;border-collapse:collapse;font-size:14px}
+td,th{padding:10px 8px;border-bottom:1px solid var(--line);text-align:left}
+th{color:var(--muted);font-weight:600}
+footer{color:var(--muted);font-size:13px;text-align:center;margin-top:28px;line-height:1.6}
+.toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%) translateY(20px);background:#fff;color:#111;padding:12px 16px;border-radius:999px;font-weight:700;opacity:0;pointer-events:none;transition:.25s;z-index:9;max-width:90vw;text-align:center}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+@media(max-width:520px){.arena{height:300px}.grid{grid-template-columns:1fr 1fr 1fr;gap:8px}.stat{padding:12px 4px}}
+</style>
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta name="theme-color" content="#0b1020">
+<link rel="canonical" href="https://xhakr007-stack.github.io/mind-tools/reaction-time-brain-age-test.html">
+<meta property="og:site_name" content="Mind Tools">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Reaction Time &amp; Brain Age Test">
+<meta property="og:description" content="Free reaction time test. Click as fast as you can for 5 rounds and discover your average speed in milliseconds, your estimated brain age, and your rank.">
+<meta property="og:url" content="https://xhakr007-stack.github.io/mind-tools/reaction-time-brain-age-test.html">
+<meta property="og:locale" content="en_US">
+<meta property="og:image" content="https://xhakr007-stack.github.io/mind-tools/assets/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%235b4bff'/%3E%3Cpath d='M16 7l2.6 5.6 6.1.8-4.5 4.2 1.2 6-5.4-2.9-5.4 2.9 1.2-6L7.3 13.4l6.1-.8z' fill='%23ffffff' opacity='.95'/%3E%3C/svg%3E">
+
+<style>
+  /* Mind Tools hub navigation — wrapped so it stays put with the tool's own CSS */
+  .mt-bar{display:flex;align-items:center;justify-content:space-between;gap:12px;
+    padding:10px max(16px, env(safe-area-inset-left)) 10px max(16px, env(safe-area-inset-right));
+    background:#0b1020;color:#eef1fb;
+    font:600 13px/1.4 "Inter",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    letter-spacing:.01em}
+  .mt-bar a{color:#eef1fb;text-decoration:none;opacity:.92}
+  .mt-bar a:hover{text-decoration:underline;opacity:1}
+  .mt-bar .mt-brand{display:inline-flex;align-items:center;gap:8px;font-weight:800;letter-spacing:-.01em}
+  .mt-bar .mt-brand i{width:20px;height:20px;border-radius:6px;background:#5b4bff;display:inline-block;
+    position:relative;flex:0 0 auto}
+  .mt-bar .mt-brand i::after{content:"";position:absolute;inset:5px;border-radius:2px;background:#fff;opacity:.9}
+  .mt-bar .mt-all{font-weight:600;opacity:.72;white-space:nowrap}
+  .mt-links{margin:18px auto 0;padding:18px 16px 26px;max-width:900px;text-align:center;
+    font:500 13px/1.7 "Inter",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    color:inherit;opacity:.72}
+  .mt-links a{color:inherit;text-decoration:underline;text-underline-offset:2px}
+  .mt-links span{opacity:.45;margin:0 8px}
+  @media(max-width:420px){.mt-bar{font-size:12px}.mt-bar .mt-all{font-size:12px}}
+</style>
+</head>
+<body>
+<div class="mt-bar"><a class="mt-brand" href="index.html"><i aria-hidden="true"></i>Mind Tools</a><a class="mt-all" href="index.html">All free tools →</a></div>
+
+<main class="wrap">
+  <span class="badge">⚡ 30-Second Reflex Test</span>
+  <h1>Reaction Time &amp;<br><span>Brain Age Test</span></h1>
+  <p class="sub">Wait for green, then tap as fast as you can. Five rounds reveal your average reaction speed, your estimated brain age, and whether your reflexes belong to a pro gamer — or a sleepy sloth.</p>
+
+  <section class="card" aria-label="Reaction time test">
+    <div class="progress" id="progress" aria-hidden="true"></div>
+    <div class="meta"><span id="roundLabel">Round 0 / 5</span><span id="bestLabel">Best: —</span></div>
+
+    <div class="arena idle" id="arena" role="button" tabindex="0" aria-live="polite">
+      <div class="icon" id="arenaIcon">🧠</div>
+      <p class="big" id="arenaTitle">Tap to start</p>
+      <p class="small" id="arenaText">When the box turns green, tap or click immediately. Do not tap while it is red.</p>
+    </div>
+
+    <div class="rounds" id="rounds"></div>
+
+    <div id="resultPanel" class="hidden">
+      <div class="grid">
+        <div class="stat"><span>Average</span><b id="avgMs">—</b></div>
+        <div class="stat"><span>Brain Age</span><b id="brainAge">—</b></div>
+        <div class="stat"><span>Fastest</span><b id="bestMs">—</b></div>
+      </div>
+      <div style="text-align:center;margin-top:20px">
+        <div class="rank" id="rankLetter">A</div>
+        <div class="verdict" id="verdict"></div>
+        <p class="compare" id="compareText"></p>
+      </div>
+      <div class="bar"><i id="speedBar" style="width:50%"></i></div>
+      <div class="scale"><span>150 ms · Elite</span><span>250 ms · Average</span><span>400 ms+ · Sleepy</span></div>
+      <button class="btn btn-primary" id="shareBtn" type="button" style="margin-top:18px">📋 Copy My Result &amp; Challenge a Friend</button>
+      <button class="btn btn-ghost" id="againBtn" type="button">↻ Play Again</button>
+    </div>
+  </section>
+
+  <h2>What is a good reaction time?</h2>
+  <div class="card">
+    <table>
+      <tr><th>Average</th><th>Rank</th><th>What it means</th></tr>
+      <tr><td>Under 180 ms</td><td><strong>S</strong></td><td>Elite — pro gamer / athlete territory</td></tr>
+      <tr><td>180–220 ms</td><td><strong>A</strong></td><td>Excellent — faster than most people</td></tr>
+      <tr><td>220–270 ms</td><td><strong>B</strong></td><td>Good — around the human average</td></tr>
+      <tr><td>270–340 ms</td><td><strong>C</strong></td><td>Fair — a little warm-up may help</td></tr>
+      <tr><td>340 ms+</td><td><strong>D</strong></td><td>Sleepy — coffee, sleep, then retry</td></tr>
+    </table>
+  </div>
+
+  <h2>Quick answers</h2>
+  <div class="faq"><h3>How is brain age estimated?</h3><p>Reaction speed tends to peak in your twenties and gradually slows with age. We map your 5-round average onto typical age-group reaction times. It is a fun estimate, not a medical diagnosis.</p></div>
+  <div class="faq"><h3>Why 5 rounds?</h3><p>One lucky tap can mislead. Averaging five rounds gives a fairer, more repeatable score — and one bad round will not ruin everything.</p></div>
+  <div class="faq"><h3>How can I get faster?</h3><p>Sleep well, warm up with one practice run, keep your finger or cursor ready, and focus on the color change instead of guessing. Guessing early resets the round.</p></div>
+
+  <footer>Free · No sign-up · Works on phone and desktop<br>Tip: challenge a friend and compare brain ages.</footer>
+</main>
+<div class="toast" id="toast">Copied!</div>
+
+<script>
+(function(){
+  "use strict";
+  var TOTAL = 5;
+  var arena = document.getElementById("arena");
+  var icon = document.getElementById("arenaIcon");
+  var title = document.getElementById("arenaTitle");
+  var text = document.getElementById("arenaText");
+  var progress = document.getElementById("progress");
+  var roundLabel = document.getElementById("roundLabel");
+  var bestLabel = document.getElementById("bestLabel");
+  var roundsEl = document.getElementById("rounds");
+  var resultPanel = document.getElementById("resultPanel");
+  var state = "idle"; // idle | waiting | ready | between | done
+  var results = [];
+  var timer = null;
+  var readyAt = 0;
+
+  for (var i = 0; i < TOTAL; i++) {
+    var d = document.createElement("div"); d.className = "dot"; progress.appendChild(d);
+    var c = document.createElement("div"); c.className = "chip";
+    c.innerHTML = "Round " + (i + 1) + "<b>—</b>"; roundsEl.appendChild(c);
+  }
+
+  function setArena(cls, ic, ti, te){
+    arena.className = "arena " + cls;
+    icon.textContent = ic; title.textContent = ti; text.textContent = te;
+  }
+  function renderProgress(){
+    var dots = progress.children;
+    for (var i = 0; i < TOTAL; i++) {
+      dots[i].className = "dot" + (i < results.length ? " done" : (i === results.length && state !== "done" ? " now" : ""));
+      roundsEl.children[i].innerHTML = "Round " + (i + 1) + "<b>" + (results[i] ? results[i] + " ms" : "—") + "</b>";
+    }
+    roundLabel.textContent = "Round " + Math.min(results.length + (state === "done" ? 0 : 1), TOTAL) + " / " + TOTAL;
+    bestLabel.textContent = results.length ? "Best: " + Math.min.apply(null, results) + " ms" : "Best: —";
+  }
+  function startRound(){
+    state = "waiting";
+    setArena("waiting", "🔴", "Wait for green…", "Do not tap yet. The color will change at a random moment.");
+    renderProgress();
+    var delay = 1200 + Math.random() * 2800;
+    timer = setTimeout(function(){
+      state = "ready";
+      readyAt = performance.now();
+      setArena("ready", "🟢", "TAP!", "Now! Tap as fast as you can.");
+    }, delay);
+  }
+  function brainAgeFor(ms){
+    // Anchor points: [ms, age] based on typical age-group reaction times.
+    var pts = [[150,16],[180,20],[200,24],[220,28],[250,34],[280,42],[310,50],[350,60],[400,70],[500,82]];
+    if (ms <= pts[0][0]) return pts[0][1];
+    for (var i = 1; i < pts.length; i++) {
+      if (ms <= pts[i][0]) {
+        var a = pts[i-1], b = pts[i];
+        return Math.round(a[1] + (b[1]-a[1]) * (ms-a[0]) / (b[0]-a[0]));
+      }
+    }
+    return 85;
+  }
+  function rankFor(ms){
+    if (ms < 180) return ["S", "Elite reflexes!", "You react faster than roughly 97% of people. Pro gamers would be proud."];
+    if (ms < 220) return ["A", "Excellent — lightning fast", "Faster than about 85% of people. Your brain is wide awake."];
+    if (ms < 270) return ["B", "Good — sharp and steady", "Right around the healthy human average. One warm-up run could push you into A territory."];
+    if (ms < 340) return ["C", "Fair — a bit sleepy", "Slightly slower than average. Sleep, caffeine timing, and focus make a real difference — try again."];
+    return ["D", "Sleepy mode detected", "Your reflexes are taking a nap. Rest up and challenge yourself again — most people improve on round two."];
+  }
+  function finish(){
+    state = "done";
+    var sum = results.reduce(function(a,b){ return a+b; }, 0);
+    var avg = Math.round(sum / results.length);
+    var best = Math.min.apply(null, results);
+    var age = brainAgeFor(avg);
+    var r = rankFor(avg);
+    setArena("result", "🏁", avg + " ms average", "Your estimated brain age is " + age + ". See your full result below.");
+    document.getElementById("avgMs").textContent = avg + " ms";
+    document.getElementById("brainAge").textContent = age + " yrs";
+    document.getElementById("bestMs").textContent = best + " ms";
+    document.getElementById("rankLetter").textContent = r[0];
+    document.getElementById("verdict").textContent = r[1];
+    document.getElementById("compareText").textContent = r[2];
+    var pct = Math.max(4, Math.min(100, (avg - 140) / (420 - 140) * 100));
+    document.getElementById("speedBar").style.width = pct + "%";
+    resultPanel.classList.remove("hidden");
+    renderProgress();
+    resultPanel.scrollIntoView({behavior:"smooth", block:"nearest"});
+  }
+  function reset(){
+    clearTimeout(timer); results = []; state = "idle";
+    resultPanel.classList.add("hidden");
+    setArena("idle", "🧠", "Tap to start", "When the box turns green, tap or click immediately. Do not tap while it is red.");
+    renderProgress();
+  }
+  function handleTap(){
+    if (state === "idle") { startRound(); return; }
+    if (state === "waiting") {
+      clearTimeout(timer); state = "between";
+      setArena("toosoon", "⚠️", "Too soon!", "You tapped before green. Tap to retry this round — no penalty to your score.");
+      return;
+    }
+    if (state === "between") { startRound(); return; }
+    if (state === "ready") {
+      var ms = Math.round(performance.now() - readyAt);
+      results.push(ms);
+      if (results.length >= TOTAL) { finish(); return; }
+      state = "between";
+      setArena("result", "⚡", ms + " ms", "Round " + results.length + " done. Tap when you are ready for round " + (results.length + 1) + ".");
+      renderProgress();
+      return;
+    }
+    if (state === "done") { /* use Play Again button */ }
+  }
+  arena.addEventListener("pointerdown", function(e){ e.preventDefault(); handleTap(); });
+  arena.addEventListener("keydown", function(e){
+    if (e.code === "Space" || e.code === "Enter") { e.preventDefault(); handleTap(); }
+  });
+  document.getElementById("againBtn").addEventListener("click", function(){ reset(); startRound(); });
+  document.getElementById("shareBtn").addEventListener("click", function(){
+    var avg = document.getElementById("avgMs").textContent;
+    var age = document.getElementById("brainAge").textContent;
+    var rank = document.getElementById("rankLetter").textContent;
+    var msg = "⚡ My reaction time is " + avg + " (Rank " + rank + ") and my brain age is " + age + "! Can you beat me? Try the Reaction Time & Brain Age Test: " + location.href;
+    function done(){
+      var t = document.getElementById("toast");
+      t.textContent = "Result copied — paste it anywhere to challenge a friend!";
+      t.classList.add("show"); setTimeout(function(){ t.classList.remove("show"); }, 2600);
+    }
+    if (navigator.share) {
+      navigator.share({title:"Reaction Time & Brain Age Test", text:msg, url:location.href}).catch(function(){});
+    } else if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(msg).then(done).catch(done);
+    } else { done(); }
+  });
+  renderProgress();
+})();
+</script>
+<div class="mt-links">More from Mind Tools: <a href="index.html">all free tools</a><span>·</span><a href="https://xhakr007-stack.github.io/love-quiz/" target="_blank" rel="noopener">Love Survival Quiz</a><span>·</span><a href="https://xhakr.gumroad.com" target="_blank" rel="noopener">Ebooks &amp; guides</a><br>Free to use, no sign-up, nothing you type leaves your device.</div>
+</body>
+</html>

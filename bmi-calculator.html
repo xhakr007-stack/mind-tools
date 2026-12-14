@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Free BMI Calculator — Body Mass Index, Healthy Weight Range</title>
+<meta name="description" content="Calculate your BMI instantly in metric or imperial units. See your category, healthy weight range, and how far you are from it. Free, private, no sign-up.">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta name="theme-color" content="#0f2027">
+<link rel="canonical" href="https://xhakr007-stack.github.io/mind-tools/bmi-calculator.html">
+<meta property="og:site_name" content="Mind Tools">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Free BMI Calculator — Body Mass Index &amp; Healthy Weight Range">
+<meta property="og:description" content="Metric or imperial BMI in seconds, plus your category, the healthy weight range for your height, and how far you are from it.">
+<meta property="og:url" content="https://xhakr007-stack.github.io/mind-tools/bmi-calculator.html">
+<meta property="og:locale" content="en_US">
+<meta property="og:image" content="https://xhakr007-stack.github.io/mind-tools/assets/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%235b4bff'/%3E%3Cpath d='M16 7l2.6 5.6 6.1.8-4.5 4.2 1.2 6-5.4-2.9-5.4 2.9 1.2-6L7.3 13.4l6.1-.8z' fill='%23ffffff' opacity='.95'/%3E%3C/svg%3E">
+<!-- GA4 -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-XTN2TZX3ZQ"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-XTN2TZX3ZQ');
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "BMI Calculator",
+  "url": "https://xhakr007-stack.github.io/mind-tools/bmi-calculator.html",
+  "applicationCategory": "HealthApplication",
+  "operatingSystem": "Web",
+  "inLanguage": "en",
+  "description": "Free metric and imperial BMI calculator with category, healthy weight range for your height, and distance from that range.",
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
+}
+</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;background:linear-gradient(160deg,#0f2027,#203a43,#2c5364);color:#1a202c;min-height:100vh;padding:20px 14px 40px}
+.wrap{max-width:560px;margin:0 auto}
+h1{color:#fff;font-size:1.9rem;text-align:center;line-height:1.2}
+.sub{color:#cbd5e0;text-align:center;margin:8px 0 20px;font-size:.95rem}
+.card{background:#fff;border-radius:18px;padding:22px 20px;box-shadow:0 12px 32px rgba(0,0,0,.35)}
+.tabs{display:flex;background:#edf2f7;border-radius:12px;padding:4px;margin-bottom:18px}
+.tabs button{flex:1;border:0;background:transparent;padding:11px;border-radius:9px;font-size:1rem;font-weight:600;cursor:pointer;color:#4a5568}
+.tabs button.on{background:#2c7a7b;color:#fff}
+.row{display:flex;gap:12px}
+.field{flex:1;margin-bottom:14px}
+label{display:block;font-size:.85rem;font-weight:600;color:#4a5568;margin-bottom:6px}
+input{width:100%;padding:13px 12px;font-size:1.1rem;border:2px solid #e2e8f0;border-radius:10px;outline:none}
+input:focus{border-color:#2c7a7b}
+.calc{width:100%;padding:15px;border:0;border-radius:12px;background:#2c7a7b;color:#fff;font-size:1.1rem;font-weight:700;cursor:pointer}
+.calc:active{transform:scale(.99)}
+.err{color:#c53030;font-size:.9rem;margin-top:10px;min-height:1.1em;text-align:center}
+#result{display:none;margin-top:20px;text-align:center}
+.bmi{font-size:3.4rem;font-weight:800;line-height:1}
+.cat{font-size:1.2rem;font-weight:700;margin:6px 0 14px}
+.gauge{position:relative;height:16px;border-radius:8px;background:linear-gradient(90deg,#4299e1 0 18.5%,#48bb78 18.5% 50%,#ecc94b 50% 60%,#e53e3e 60% 100%);margin:8px 0 4px}
+.marker{position:absolute;top:-6px;width:4px;height:28px;background:#1a202c;border-radius:2px;transform:translateX(-50%);transition:left .5s}
+.scale{display:flex;justify-content:space-between;font-size:.72rem;color:#718096;margin-bottom:16px}
+.info{background:#f7fafc;border-radius:12px;padding:14px;font-size:.95rem;line-height:1.65;text-align:left}
+.info b{color:#2c7a7b}
+.note{color:#a0aec0;font-size:.8rem;text-align:center;margin-top:18px;line-height:1.5}
+.note a{color:#81e6d9}
+table{width:100%;border-collapse:collapse;margin-top:18px;font-size:.9rem}
+th,td{padding:8px 6px;border-bottom:1px solid #edf2f7;text-align:left}
+th{color:#4a5568}
+.cta-card{border:2px solid #2c7a7b;background:#f0fbfa}
+.cta-kicker{margin:0 0 6px;font-size:.7rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:#2c7a7b}
+.cta-h{margin:0 0 8px;font-size:1.2rem;color:#234e52;line-height:1.3}
+.cta-p{margin:0;font-size:.94rem;line-height:1.6;color:#2d3748}
+.cta-p b{color:#234e52}
+.cta-btn{display:block;margin-top:14px;background:#2c7a7b;color:#fff;text-align:center;text-decoration:none;font-weight:700;padding:15px 12px;border-radius:12px;font-size:1rem;line-height:1.35}
+.cta-btn:hover{background:#285e61}
+.cta-fine{margin:10px 0 0;font-size:.76rem;color:#718096;text-align:center;line-height:1.5}
+.mt-bar{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 16px;background:#0b1020;color:#eef1fb;font:600 13px/1.4 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;letter-spacing:.01em;border-radius:0 0 10px 10px;margin:-20px -14px 18px}
+.mt-bar a{color:#eef1fb;text-decoration:none;opacity:.92}
+.mt-bar a:hover{text-decoration:underline;opacity:1}
+.mt-bar .mt-brand{display:inline-flex;align-items:center;gap:8px;font-weight:800}
+.mt-bar .mt-brand i{width:20px;height:20px;border-radius:6px;background:#5b4bff;display:inline-block;position:relative;flex:0 0 auto}
+.mt-bar .mt-brand i::after{content:"";position:absolute;inset:5px;border-radius:2px;background:#fff;opacity:.9}
+.mt-bar .mt-all{font-weight:600;opacity:.72;white-space:nowrap}
+.mt-links{margin:22px auto 0;text-align:center;font-size:.8rem;line-height:1.8;color:#a0aec0}
+.mt-links a{color:#81e6d9;text-decoration:underline;text-underline-offset:2px}
+.mt-links span{opacity:.45;margin:0 6px}
+@media(max-width:420px){.mt-bar{font-size:12px}.mt-bar .mt-all{font-size:12px}.cta-h{font-size:1.1rem}}
+</style>
+</head>
+<body>
+<div class="mt-bar"><a class="mt-brand" href="index.html"><i aria-hidden="true"></i>Mind Tools</a><a class="mt-all" href="index.html">All free tools →</a></div>
+<div class="wrap">
+<h1>⚖️ Free BMI Calculator</h1>
+<p class="sub">Your Body Mass Index, category &amp; healthy weight range — in seconds.</p>
+<div class="card">
+  <div class="tabs">
+    <button id="tabMetric" class="on" onclick="setUnit('metric')">Metric (cm / kg)</button>
+    <button id="tabImperial" onclick="setUnit('imperial')">Imperial (ft / lb)</button>
+  </div>
+  <div id="metricInputs">
+    <div class="row">
+      <div class="field"><label for="cm">Height (cm)</label><input id="cm" type="number" inputmode="decimal" placeholder="e.g. 165" min="50" max="280"></div>
+      <div class="field"><label for="kg">Weight (kg)</label><input id="kg" type="number" inputmode="decimal" placeholder="e.g. 60" min="10" max="500"></div>
+    </div>
+  </div>
+  <div id="imperialInputs" style="display:none">
+    <div class="row">
+      <div class="field"><label for="ft">Height (ft)</label><input id="ft" type="number" inputmode="numeric" placeholder="e.g. 5" min="1" max="9"></div>
+      <div class="field"><label for="inch">Height (in)</label><input id="inch" type="number" inputmode="decimal" placeholder="e.g. 5" min="0" max="11.9"></div>
+      <div class="field"><label for="lb">Weight (lb)</label><input id="lb" type="number" inputmode="decimal" placeholder="e.g. 132" min="20" max="1100"></div>
+    </div>
+  </div>
+  <button class="calc" onclick="calc()">Calculate My BMI</button>
+  <p class="err" id="err"></p>
+  <div id="result">
+    <div class="bmi" id="bmiVal">–</div>
+    <div class="cat" id="bmiCat">–</div>
+    <div class="gauge"><div class="marker" id="marker"></div></div>
+    <div class="scale"><span>15</span><span>18.5</span><span>25</span><span>30</span><span>40</span></div>
+    <div class="info" id="info"></div>
+  </div>
+  <table>
+    <tr><th>BMI</th><th>Category</th></tr>
+    <tr><td>Below 18.5</td><td>Underweight</td></tr>
+    <tr><td>18.5 – 24.9</td><td>Healthy weight</td></tr>
+    <tr><td>25.0 – 29.9</td><td>Overweight</td></tr>
+    <tr><td>30.0 and above</td><td>Obesity</td></tr>
+  </table>
+</div>
+<div class="card cta-card">
+  <p class="cta-kicker">Next step</p>
+  <h2 class="cta-h">Your BMI is a starting number, not a plan</h2>
+  <p class="cta-p">The <b>2027 Ultimate Life &amp; Finance Reset Bundle</b> adds the part a calculator can't: a 2027 Goals &amp; Habits Tracker with daily habit grids, monthly focus sheets and 30-day challenges, plus a Budget &amp; Spending Tracker and a Love &amp; Emotions Journal. 3 printable PDFs, 50 pages, instant download.</p>
+  <a class="cta-btn" id="cta" href="https://xhakr.gumroad.com/l/2027-life-reset-bundle" target="_blank" rel="noopener">Get the 2027 Reset Bundle — $14.99</a>
+  <p class="cta-fine">Digital download, nothing ships. Self-guided tracking workbook, not medical advice.</p>
+</div>
+<p class="note">BMI is a screening tool, not a diagnosis. It doesn't account for muscle mass, age, or body composition — talk to a clinician for personal advice.</p>
+<p class="mt-links">More from Mind Tools: <a href="index.html">all free tools</a><span>·</span><a href="https://xhakr007-stack.github.io/love-quiz/" target="_blank" rel="noopener">Love Survival Quiz</a><span>·</span><a href="https://xhakr.gumroad.com" target="_blank" rel="noopener">Ebooks &amp; guides</a><br>Free to use, no sign-up, nothing you type leaves your device.</p>
+</div>
+<script>
+var unit='metric';
+function setUnit(u){
+  unit=u;
+  document.getElementById('tabMetric').className=u==='metric'?'on':'';
+  document.getElementById('tabImperial').className=u==='imperial'?'on':'';
+  document.getElementById('metricInputs').style.display=u==='metric'?'block':'none';
+  document.getElementById('imperialInputs').style.display=u==='imperial'?'block':'none';
+  document.getElementById('err').textContent='';
+}
+function bmiCategory(b){
+  if(b<18.5)return['Underweight','#4299e1'];
+  if(b<25)return['Healthy weight','#38a169'];
+  if(b<30)return['Overweight','#d69e2e'];
+  return['Obesity','#e53e3e'];
+}
+function calcBMI(heightCm,weightKg){var m=heightCm/100;return weightKg/(m*m);}
+function calc(){
+  var err=document.getElementById('err');err.textContent='';
+  var heightCm,weightKg;
+  if(unit==='metric'){
+    heightCm=parseFloat(document.getElementById('cm').value);
+    weightKg=parseFloat(document.getElementById('kg').value);
+  }else{
+    var ft=parseFloat(document.getElementById('ft').value)||0;
+    var inch=parseFloat(document.getElementById('inch').value)||0;
+    var lb=parseFloat(document.getElementById('lb').value);
+    heightCm=(ft*12+inch)*2.54;
+    weightKg=lb*0.45359237;
+  }
+  if(!heightCm||!weightKg||heightCm<50||heightCm>280||weightKg<10||weightKg>500){
+    err.textContent='Please enter a valid height and weight.';
+    document.getElementById('result').style.display='none';
+    return;
+  }
+  var bmi=calcBMI(heightCm,weightKg);
+  var cat=bmiCategory(bmi);
+  var m=heightCm/100;
+  var lo=18.5*m*m,hi=24.9*m*m;
+  function fmt(kg){return unit==='metric'?kg.toFixed(1)+' kg':(kg/0.45359237).toFixed(1)+' lb';}
+  var diff='';
+  if(weightKg<lo)diff='You are <b>'+fmt(lo-weightKg)+'</b> below the healthy range.';
+  else if(weightKg>hi)diff='You are <b>'+fmt(weightKg-hi)+'</b> above the healthy range.';
+  else diff='You are <b>inside</b> the healthy weight range. 🎉';
+  var v=document.getElementById('bmiVal');
+  v.textContent=bmi.toFixed(1);v.style.color=cat[1];
+  var c=document.getElementById('bmiCat');
+  c.textContent=cat[0];c.style.color=cat[1];
+  var pct=Math.max(0,Math.min(100,(bmi-15)/(40-15)*100));
+  document.getElementById('marker').style.left=pct+'%';
+  document.getElementById('info').innerHTML=
+    'Healthy weight range for your height: <b>'+fmt(lo)+' – '+fmt(hi)+'</b><br>'+diff;
+  document.getElementById('result').style.display='block';
+  if(typeof gtag==='function'){gtag('event','calculate_bmi',{unit:unit,category:cat[0]});}
+}
+document.addEventListener('keydown',function(e){if(e.key==='Enter')calc();});
+var ctaEl=document.getElementById('cta');
+if(ctaEl){ctaEl.addEventListener('click',function(){if(typeof gtag==='function'){gtag('event','cta_click',{tool:'bmi_calculator',product:'2027_life_reset_bundle',value:14.99});}});}
+</script>
+</body>
+</html>

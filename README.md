@@ -1,6 +1,6 @@
 # Mind Tools — free self-tests & calculators
 
-Eight small, single-file browser tools with one hub page. Plain HTML/CSS/JS: no build step,
+Ten small, single-file browser tools with one hub page. Plain HTML/CSS/JS: no build step,
 no external libraries, no fonts or images fetched at runtime, no accounts, no server — every
 calculation runs inside the visitor's browser.
 
@@ -10,7 +10,7 @@ calculation runs inside the visitor's browser.
 
 ```
 mind-tools/
-├─ index.html                            Hub — eight tool cards + "also free" links + disclaimer
+├─ index.html                            Hub — ten tool cards + "also free" links + disclaimer
 ├─ red-flag-calculator.html              Dating Red Flag Score (10 questions → 0–100), links to Gumroad + Love Survival Quiz
 ├─ compound-interest-fire-calculator.html Compound interest & FIRE calculator (chart, table, CSV)
 ├─ sleep-cycle-calculator.html           Sleep cycle & wake-up calculator (90-minute cycles)
@@ -19,6 +19,8 @@ mind-tools/
 ├─ subscription-drain-calculator.html    Subscription drain calculator (yearly leak, 5-year, 10-year at 7%)
 ├─ freelance-hourly-rate-calculator.html Freelance hourly rate calculator (rate, day rate, project price)
 ├─ freelance-invoice-profit-os.html      Freelance invoice & profit tool (printable invoice, monthly profit + tax set-aside)
+├─ debt-snowball-calculator.html         Debt snowball vs avalanche payoff (debt-free month, interest, payoff chart)
+├─ bmi-calculator.html                   BMI calculator (metric/imperial, category, healthy weight range)
 ├─ assets/og.png                         Social share image 1200×630
 ├─ 404.html                              Not-found page (inline styles)
 ├─ robots.txt / sitemap.xml
@@ -35,6 +37,8 @@ cannot collide with a tool's own CSS.
 - Red flag result screen → https://xhakr.gumroad.com (ebook CTA) and
   https://xhakr007-stack.github.io/love-quiz/ (Love Survival Quiz)
 - Freelance invoice page → https://xhakr.gumroad.com (2027 Solo Business AI OS bundle CTA)
+- Debt snowball page → https://xhakr.gumroad.com/l/2027-life-reset-bundle (2027 Reset Bundle CTA)
+- BMI page → https://xhakr.gumroad.com/l/2027-life-reset-bundle (2027 Reset Bundle CTA)
 - Hub "Also free" → Love Survival Quiz, Gumroad, and the Korean property calculators
   (https://xhakr007-stack.github.io/realestate-calc/)
 
@@ -54,7 +58,7 @@ Push to `main` of `xhakr007-stack/mind-tools` and keep GitHub Pages on
 
 - The quiz, tests, and calculators are educational / self-reflection tools, not medical,
   financial, or psychological advice. Disclaimers are in each page footer.
-- GA4 (`G-XTN2TZX3ZQ`) is on the subscription drain, freelance rate, and freelance invoice
-  pages only (the three newest tools). The five older pages have no analytics. If you add GA4 or
-  AdSense to the rest, put the snippet in each page's `</head>` and disclose it in an updated
-  disclaimer.
+- GA4 (`G-XTN2TZX3ZQ`) is on the subscription drain, freelance rate, freelance invoice, debt
+  snowball and BMI pages (the five newest tools). The five older pages have no analytics. If you
+  add GA4 or AdSense to the rest, put the snippet in each page's `</head>` and disclose it in an
+  updated disclaimer.

@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Free Freelance Invoice Generator + Monthly Profit &amp; Tax Set-Aside Calculator (2027)</title>
+<meta name="description" content="Create a clean printable freelance invoice and estimate your monthly net profit and tax set-aside in one free tool. Runs in your browser. Nothing is uploaded.">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta name="theme-color" content="#1f3a5f">
+<link rel="canonical" href="https://xhakr007-stack.github.io/mind-tools/freelance-invoice-profit-os.html">
+<meta property="og:site_name" content="Mind Tools">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Free Freelance Invoice Generator + Profit &amp; Tax Set-Aside Tool">
+<meta property="og:description" content="Make a printable invoice, then see your monthly net profit, margin, and suggested tax set-aside. Free, no sign-up, everything runs in your browser.">
+<meta property="og:url" content="https://xhakr007-stack.github.io/mind-tools/freelance-invoice-profit-os.html">
+<meta property="og:locale" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Free Freelance Invoice Generator + Profit &amp; Tax Set-Aside Tool">
+<meta name="twitter:description" content="Printable invoice plus a monthly profit and tax set-aside estimate in one free browser tool.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%235b4bff'/%3E%3Cpath d='M16 7l2.6 5.6 6.1.8-4.5 4.2 1.2 6-5.4-2.9-5.4 2.9 1.2-6L7.3 13.4l6.1-.8z' fill='%23ffffff' opacity='.95'/%3E%3C/svg%3E">
+<!-- Google tag (GA4) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-XTN2TZX3ZQ"></script>
+<script>
+window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());
+gtag('config', 'G-XTN2TZX3ZQ');
+</script>
+<style>
+:root{--navy:#1f3a5f;--ink:#1d2733;--muted:#5b6b7c;--line:#e2e8f0;--bg:#f5f7fa;--card:#fff;--accent:#2f7dd1;--gold:#c9a227;--ok:#1f8a5b;--brand:#5b4bff;}
+*{box-sizing:border-box}
+body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;background:var(--bg);color:var(--ink);line-height:1.5;-webkit-text-size-adjust:100%}
+a{color:var(--navy)}
+.wrap{max-width:1100px;margin:0 auto;padding:20px 16px 48px}
+/* top bar back to the hub */
+.mtbar{background:#fff;border-bottom:1px solid var(--line)}
+.mtbar-in{max-width:1100px;margin:0 auto;padding:11px 16px;display:flex;justify-content:space-between;align-items:center;gap:4px 14px;flex-wrap:wrap;font-size:.84rem}
+.mtbar a{color:var(--brand);font-weight:800;text-decoration:none;letter-spacing:-.01em}
+.mtbar a:hover{text-decoration:underline}
+.mtbar span{color:var(--muted)}
+header h1{font-size:1.6rem;margin:8px 0 4px;color:var(--navy);letter-spacing:-.02em}
+header p{margin:0 0 16px;color:var(--muted)}
+.tabs{display:flex;gap:8px;margin-bottom:16px;flex-wrap:wrap}
+.tab{border:1px solid var(--line);background:#fff;padding:10px 16px;border-radius:999px;font-weight:600;cursor:pointer;color:var(--muted);font-size:1rem}
+.tab.active{background:var(--navy);color:#fff;border-color:var(--navy)}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+@media(max-width:820px){.grid{grid-template-columns:1fr}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px}
+.card h2{font-size:1.05rem;margin:0 0 12px;color:var(--navy)}
+label{display:block;font-size:.8rem;font-weight:600;color:var(--muted);margin:10px 0 4px}
+input,select,textarea{width:100%;min-width:0;padding:10px;border:1px solid var(--line);border-radius:8px;font-size:1rem;font-family:inherit;background:#fff;color:var(--ink)}
+textarea{min-height:64px;resize:vertical}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.item{display:grid;grid-template-columns:3fr 1fr 1.2fr auto;gap:6px;margin-bottom:6px;align-items:center}
+.item button{border:none;background:#fde8e8;color:#b42318;border-radius:8px;padding:10px;cursor:pointer}
+.btn{border:none;border-radius:10px;padding:12px 18px;font-weight:700;font-size:1rem;cursor:pointer}
+.btn.primary{background:var(--accent);color:#fff}
+.btn.ghost{background:#eaf1fb;color:var(--navy)}
+.btns{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+.hidden{display:none}
+/* invoice preview */
+#invoice{background:#fff;border:1px solid var(--line);border-radius:14px;padding:28px;min-height:480px;overflow-wrap:anywhere}
+#invoice h3{margin:0;font-size:1.6rem;letter-spacing:.08em;color:var(--navy)}
+.inv-top{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;border-bottom:3px solid var(--gold);padding-bottom:12px;margin-bottom:14px}
+.inv-meta{font-size:.9rem;text-align:right}
+.inv-party{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:16px;font-size:.92rem}
+.inv-party b{display:block;color:var(--muted);font-size:.75rem;text-transform:uppercase;letter-spacing:.06em}
+.pre{white-space:pre-line;overflow-wrap:anywhere}
+table{width:100%;border-collapse:collapse;font-size:.92rem}
+th{background:var(--navy);color:#fff;text-align:left;padding:8px}
+td{padding:8px;border-bottom:1px solid var(--line)}
+.r{text-align:right}
+.totals{margin-top:12px;margin-left:auto;max-width:280px;font-size:.95rem}
+.totals div{display:flex;justify-content:space-between;padding:4px 0}
+.totals .grand{border-top:2px solid var(--navy);font-weight:800;font-size:1.1rem;margin-top:4px;padding-top:8px}
+.notes{margin-top:18px;font-size:.85rem;color:var(--muted)}
+/* profit */
+.stat{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:1px solid var(--line)}
+.stat b{font-size:1.1rem;text-align:right}
+.big{background:#eef7f2;border:1px solid #cfe8da;border-radius:12px;padding:14px;margin-top:12px}
+.big b{font-size:1.6rem;color:var(--ok)}
+.bar{height:14px;border-radius:7px;background:#e8edf3;overflow:hidden;display:flex;margin-top:10px}
+.bar span{display:block;height:100%}
+.legend{font-size:.8rem;color:var(--muted);margin-top:6px}
+/* bundle CTA (whole block is a link) */
+.cta{display:block;margin-top:20px;background:linear-gradient(135deg,#1f3a5f,#2b4f7e);color:#fff;border-radius:14px;padding:18px;text-decoration:none}
+.cta:hover{text-decoration:none}
+.cta h2{color:#fff;margin:0 0 6px;font-size:1.1rem}
+.cta p{margin:0;color:#d6e2f2;font-size:.92rem}
+.cta .cta-btn{display:inline-block;margin-top:12px;background:#fff;color:var(--navy);font-weight:800;padding:10px 16px;border-radius:10px;font-size:.92rem}
+.cta .cta-note{display:block;margin-top:8px;color:#b9cbe2;font-size:.76rem}
+.disc{margin-top:18px;font-size:.78rem;color:var(--muted);background:#fff;border:1px dashed var(--line);border-radius:10px;padding:12px}
+.mt-links{margin-top:26px;font-size:.82rem;color:var(--muted);line-height:1.7}
+.mt-links a{color:var(--brand);text-decoration:none}
+.mt-links a:hover{text-decoration:underline}
+.mt-links span{margin:0 6px;color:var(--line)}
+@media(max-width:560px){
+  .wrap{padding:16px 12px 40px}
+  header h1{font-size:1.35rem}
+  .tabs{gap:6px}
+  .tab{flex:1 1 auto;text-align:center;padding:9px 10px;font-size:.88rem}
+  .row{grid-template-columns:1fr 1fr;gap:8px}
+  .item{grid-template-columns:1fr 54px 74px 38px;gap:4px}
+  .item input{padding:8px 6px;font-size:.9rem}
+  .item button{padding:8px 0;font-size:.85rem}
+  #invoice{padding:16px}
+  #invoice h3{font-size:1.3rem}
+  .inv-meta{text-align:left}
+  .inv-party{grid-template-columns:1fr;gap:10px}
+  table{font-size:.84rem}
+  th,td{padding:6px 4px}
+  .totals{max-width:none}
+  .stat{font-size:.9rem}
+  .big b{font-size:1.35rem}
+  .cta .cta-btn{display:block;text-align:center}
+}
+@media print{
+  body{background:#fff}
+  .wrap{padding:0;max-width:none}
+  header,.tabs,.noprint,.mtbar,.cta,.disc.noprint,#profitView{display:none!important}
+  .grid{display:block}
+  #invoice{border:none;padding:0;min-height:0}
+  .printdisc{display:block!important}
+}
+.printdisc{display:none;font-size:.72rem;color:#666;margin-top:24px;border-top:1px solid #ccc;padding-top:8px}
+</style>
+</head>
+<body>
+<nav class="mtbar noprint" aria-label="Mind Tools">
+  <div class="mtbar-in">
+    <a href="index.html">← All Mind Tools</a>
+    <span>Free · no sign-up · everything runs in your browser</span>
+  </div>
+</nav>
+<div class="wrap">
+<header class="noprint">
+  <h1>Freelance Invoice &amp; Profit Tool</h1>
+  <p>Create a printable invoice, then estimate your monthly net profit and tax set-aside. Free. Runs in your browser; nothing is uploaded or stored.</p>
+</header>
+
+<div class="tabs noprint">
+  <button class="tab active" id="tabInv" type="button">1. Invoice Generator</button>
+  <button class="tab" id="tabProfit" type="button">2. Profit &amp; Tax Set-Aside</button>
+</div>
+
+<!-- INVOICE VIEW -->
+<div id="invoiceView" class="grid">
+  <div class="card noprint">
+    <h2>Invoice details</h2>
+    <div class="row">
+      <div><label for="invNo">Invoice #</label><input id="invNo" value="INV-2027-001"></div>
+      <div><label for="cur">Currency</label>
+        <select id="cur">
+          <option value="$">USD ($)</option><option value="€">EUR (€)</option><option value="£">GBP (£)</option>
+          <option value="C$">CAD (C$)</option><option value="A$">AUD (A$)</option><option value="">None</option>
+        </select></div>
+    </div>
+    <div class="row">
+      <div><label for="invDate">Issue date</label><input type="date" id="invDate"></div>
+      <div><label for="dueDate">Due date</label><input type="date" id="dueDate"></div>
+    </div>
+    <label for="fromName">Your name / business</label><input id="fromName" placeholder="Jane Doe Design LLC">
+    <label for="fromInfo">Your email &amp; address</label><textarea id="fromInfo" placeholder="jane@example.com&#10;123 Main St, City"></textarea>
+    <label for="toName">Bill to (client)</label><input id="toName" placeholder="Client Company Inc.">
+    <label for="toInfo">Client email &amp; address</label><textarea id="toInfo" placeholder="billing@client.com&#10;456 Market St, City"></textarea>
+
+    <label>Line items</label>
+    <div id="items"></div>
+    <button class="btn ghost" type="button" id="addItem">+ Add line</button>
+
+    <div class="row">
+      <div><label for="taxRate">Tax / VAT rate (%) (optional)</label><input type="number" id="taxRate" value="0" min="0" step="0.01"></div>
+      <div><label for="discount">Discount (amount)</label><input type="number" id="discount" value="0" min="0" step="0.01"></div>
+    </div>
+    <label for="notes">Payment terms / notes</label>
+    <textarea id="notes" placeholder="Payment due within 14 days. Bank transfer details..."></textarea>
+    <div class="btns">
+      <button class="btn primary" type="button" id="printBtn">Print / Save as PDF</button>
+      <button class="btn ghost" type="button" id="toProfit">Send total to Profit tab →</button>
+    </div>
+    <p style="font-size:.78rem;color:var(--muted)">Tip: in the print dialog choose "Save as PDF" as the destination.</p>
+  </div>
+
+  <div id="invoice">
+    <div class="inv-top">
+      <div><h3>INVOICE</h3><div id="pFromName" style="font-weight:700;margin-top:6px"></div></div>
+      <div class="inv-meta">
+        <div><b>No:</b> <span id="pNo"></span></div>
+        <div><b>Issued:</b> <span id="pDate"></span></div>
+        <div><b>Due:</b> <span id="pDue"></span></div>
+      </div>
+    </div>
+    <div class="inv-party">
+      <div><b>From</b><div id="pFromInfo" class="pre"></div></div>
+      <div><b>Bill to</b><div id="pToName" style="font-weight:700"></div><div id="pToInfo" class="pre"></div></div>
+    </div>
+    <table>
+      <thead><tr><th>Description</th><th class="r">Qty</th><th class="r">Rate</th><th class="r">Amount</th></tr></thead>
+      <tbody id="pRows"></tbody>
+    </table>
+    <div class="totals">
+      <div><span>Subtotal</span><span id="pSub"></span></div>
+      <div><span>Discount</span><span id="pDisc"></span></div>
+      <div><span id="pTaxLbl">Tax</span><span id="pTax"></span></div>
+      <div class="grand"><span>Total due</span><span id="pTotal"></span></div>
+    </div>
+    <div class="notes pre" id="pNotes"></div>
+    <div class="printdisc">Generated with a free template tool for business organization only. Not tax, accounting, or legal advice.</div>
+  </div>
+</div>
+
+<!-- PROFIT VIEW -->
+<div id="profitView" class="hidden">
+  <div class="grid">
+    <div class="card">
+      <h2>Your month</h2>
+      <label for="rev">Monthly revenue (money received)</label><input type="number" id="rev" value="6000" min="0" step="0.01">
+      <label for="exp">Business expenses (software, ads, contractors…)</label><input type="number" id="exp" value="1200" min="0" step="0.01">
+      <label for="reserve">Tax set-aside rate (% of net profit)</label><input type="number" id="reserve" value="25" min="0" max="100" step="0.5">
+      <label for="hours">Hours worked this month (optional)</label><input type="number" id="hours" value="120" min="0" step="0.5">
+      <label for="goal">Monthly take-home goal (optional)</label><input type="number" id="goal" value="3500" min="0" step="0.01">
+      <p style="font-size:.8rem;color:var(--muted)">The set-aside rate is <b>your own planning assumption</b>. Rates vary by country, state, and personal situation. Ask a qualified professional for the right number.</p>
+    </div>
+    <div class="card">
+      <h2>Results</h2>
+      <div class="stat"><span>Net profit (before set-aside)</span><b id="oNet"></b></div>
+      <div class="stat"><span>Profit margin</span><b id="oMargin"></b></div>
+      <div class="stat"><span>Suggested tax set-aside / month</span><b id="oTax"></b></div>
+      <div class="stat"><span>Per quarter set-aside</span><b id="oQtr"></b></div>
+      <div class="stat"><span>Effective hourly rate (after set-aside)</span><b id="oHour"></b></div>
+      <div class="big">Estimated take-home<br><b id="oTake"></b><div id="oGoal" style="font-size:.88rem;margin-top:4px"></div></div>
+      <div class="bar"><span id="bExp" style="background:#c0c9d4"></span><span id="bTax" style="background:var(--gold)"></span><span id="bTake" style="background:var(--ok)"></span></div>
+      <div class="legend">Grey = expenses · Gold = tax set-aside · Green = take-home</div>
+    </div>
+  </div>
+</div>
+
+<a class="cta noprint" id="bundle" href="https://xhakr.gumroad.com" target="_blank" rel="noopener">
+  <h2>Want the full 2027 Solo Business AI OS?</h2>
+  <p>Google Sheets finance tracker, this invoice and profit tool, 100 copy-paste AI sales prompts, and a quick-start guide, built for freelancers and solo sellers. One-time purchase, no subscription.</p>
+  <span class="cta-btn">See the bundle →</span>
+  <span class="cta-note">Template for Google Sheets. Not affiliated with or endorsed by any other brand.</span>
+</a>
+
+<div class="disc noprint">
+  <b>Disclaimer:</b> This tool is a business organization template for general informational purposes only. It is <b>not tax, accounting, or legal advice</b>, and results are estimates based on the numbers you enter. For estimation &amp; workflow organization only; not legal, tax, or accounting advice. Tax rules differ by location and situation; consult a qualified professional before making financial decisions. All processing happens locally in your browser. No data is sent or stored. All product and company names mentioned anywhere belong to their respective owners; no affiliation or endorsement is implied.
+</div>
+
+<div class="mt-links noprint">More from Mind Tools: <a href="index.html">all free tools</a><span>·</span><a href="https://xhakr007-stack.github.io/love-quiz/" target="_blank" rel="noopener">Love Survival Quiz</a><span>·</span><a href="https://xhakr.gumroad.com" target="_blank" rel="noopener">Ebooks &amp; guides</a><br>Free to use, no sign-up, nothing you type leaves your device.</div>
+</div>
+
+<script>
+(function(){
+  var $ = function(id){return document.getElementById(id);};
+  var items = [{d:"Website design (hourly)", q:10, r:75}];
+
+  function fmtDate(v){ if(!v) return "—"; var p=v.split("-"); var d=new Date(p[0],p[1]-1,p[2]); return d.toLocaleDateString("en-US",{year:"numeric",month:"short",day:"numeric"}); }
+  function money(n){ var c=$("cur").value; var s=(isFinite(n)?n:0).toLocaleString("en-US",{minimumFractionDigits:2,maximumFractionDigits:2}); return c+s; }
+  function num(id){ var v=parseFloat($(id).value); return isNaN(v)?0:v; }
+
+  function renderItemInputs(){
+    var box=$("items"); box.innerHTML="";
+    items.forEach(function(it,i){
+      var row=document.createElement("div"); row.className="item";
+      var d=document.createElement("input"); d.placeholder="Description"; d.value=it.d;
+      var q=document.createElement("input"); q.type="number"; q.min="0"; q.step="0.01"; q.value=it.q; q.setAttribute("aria-label","Quantity");
+      var r=document.createElement("input"); r.type="number"; r.min="0"; r.step="0.01"; r.value=it.r; r.setAttribute("aria-label","Rate");
+      var x=document.createElement("button"); x.type="button"; x.textContent="✕"; x.setAttribute("aria-label","Remove line");
+      d.addEventListener("input",function(){it.d=d.value;update();});
+      q.addEventListener("input",function(){it.q=parseFloat(q.value)||0;update();});
+      r.addEventListener("input",function(){it.r=parseFloat(r.value)||0;update();});
+      x.addEventListener("click",function(){ if(items.length>1){items.splice(i,1);renderItemInputs();update();} });
+      row.appendChild(d);row.appendChild(q);row.appendChild(r);row.appendChild(x);
+      box.appendChild(row);
+    });
+  }
+
+  var lastTotal=0;
+  function update(){
+    $("pFromName").textContent=$("fromName").value;
+    $("pFromInfo").textContent=$("fromInfo").value;
+    $("pToName").textContent=$("toName").value;
+    $("pToInfo").textContent=$("toInfo").value;
+    $("pNo").textContent=$("invNo").value;
+    $("pDate").textContent=fmtDate($("invDate").value);
+    $("pDue").textContent=fmtDate($("dueDate").value);
+    $("pNotes").textContent=$("notes").value;
+
+    var body=$("pRows"); body.innerHTML="";
+    var sub=0;
+    items.forEach(function(it){
+      var amt=(it.q||0)*(it.r||0); sub+=amt;
+      var tr=document.createElement("tr");
+      var a=document.createElement("td"); a.textContent=it.d;
+      var b=document.createElement("td"); b.className="r"; b.textContent=it.q;
+      var c=document.createElement("td"); c.className="r"; c.textContent=money(it.r||0);
+      var e=document.createElement("td"); e.className="r"; e.textContent=money(amt);
+      tr.appendChild(a);tr.appendChild(b);tr.appendChild(c);tr.appendChild(e); body.appendChild(tr);
+    });
+    var disc=Math.min(num("discount"),sub);
+    var taxRate=num("taxRate");
+    var taxable=sub-disc;
+    var tax=taxable*taxRate/100;
+    var total=taxable+tax;
+    lastTotal=total;
+    $("pSub").textContent=money(sub);
+    $("pDisc").textContent="-"+money(disc);
+    $("pTaxLbl").textContent="Tax ("+taxRate+"%)";
+    $("pTax").textContent=money(tax);
+    $("pTotal").textContent=money(total);
+  }
+
+  function updateProfit(){
+    var rev=num("rev"), exp=num("exp"), rate=Math.min(Math.max(num("reserve"),0),100), hrs=num("hours"), goal=num("goal");
+    var net=rev-exp;
+    var tax=Math.max(net,0)*rate/100;
+    var take=net-tax;
+    var cur=$("cur").value;
+    function m(n){ return (n<0?"-":"")+cur+Math.abs(n).toLocaleString("en-US",{minimumFractionDigits:2,maximumFractionDigits:2}); }
+    $("oNet").textContent=m(net);
+    $("oMargin").textContent=rev>0?(net/rev*100).toFixed(1)+"%":"—";
+    $("oTax").textContent=m(tax);
+    $("oQtr").textContent=m(tax*3);
+    $("oHour").textContent=hrs>0?m(take/hrs)+"/hr":"—";
+    $("oTake").textContent=m(take);
+    if(goal>0){
+      var diff=take-goal;
+      $("oGoal").textContent=diff>=0?("Goal met: "+m(diff)+" above your target."):("Short of goal by "+m(-diff)+". Consider raising rates or trimming expenses.");
+    } else { $("oGoal").textContent=""; }
+    var base=Math.max(rev,0.0001);
+    var pe=Math.min(Math.max(exp/base*100,0),100);
+    var pt=Math.min(Math.max(tax/base*100,0),100-pe);
+    var pk=Math.max(100-pe-pt,0);
+    if(net<=0){pe=100;pt=0;pk=0;}
+    $("bExp").style.width=pe+"%"; $("bTax").style.width=pt+"%"; $("bTake").style.width=pk+"%";
+  }
+
+  function show(which){
+    var inv=which==="inv";
+    $("invoiceView").classList.toggle("hidden",!inv);
+    $("profitView").classList.toggle("hidden",inv);
+    $("tabInv").classList.toggle("active",inv);
+    $("tabProfit").classList.toggle("active",!inv);
+    if(!inv) updateProfit();
+    if(typeof gtag==="function") gtag("event","tool_tab",{tab:which});
+  }
+
+  $("tabInv").addEventListener("click",function(){show("inv");});
+  $("tabProfit").addEventListener("click",function(){show("profit");});
+  $("addItem").addEventListener("click",function(){items.push({d:"",q:1,r:0});renderItemInputs();update();});
+  $("printBtn").addEventListener("click",function(){ if(typeof gtag==="function") gtag("event","invoice_print"); window.print(); });
+  $("toProfit").addEventListener("click",function(){ $("rev").value=lastTotal.toFixed(2); show("profit"); });
+
+  ["invNo","cur","invDate","dueDate","fromName","fromInfo","toName","toInfo","taxRate","discount","notes"].forEach(function(id){
+    $(id).addEventListener("input",function(){update();updateProfit();});
+    $(id).addEventListener("change",function(){update();updateProfit();});
+  });
+  ["rev","exp","reserve","hours","goal"].forEach(function(id){ $(id).addEventListener("input",updateProfit); });
+
+  var today=new Date(), due=new Date(Date.now()+14*86400000);
+  function iso(d){ return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0"); }
+  $("invDate").value=iso(today); $("dueDate").value=iso(due);
+
+  renderItemInputs(); update(); updateProfit();
+})();
+</script>
+</body>
+</html>

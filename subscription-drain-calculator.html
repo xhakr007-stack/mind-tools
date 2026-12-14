@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Subscription Drain Calculator — Find Your Hidden Monthly Leaks</title>
+<meta name="description" content="Free subscription calculator. Add what you pay for, mark what you barely use, and see exactly how much money is quietly draining out of your account each year.">
+<!-- Google tag (GA4) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-XTN2TZX3ZQ"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-XTN2TZX3ZQ');
+</script>
+<style>
+:root{
+  --bg:#fdf8f6; --card:#ffffff; --text:#2b2430; --muted:#6f6577; --line:#eadfe3;
+  --brand:#c2417a; --brand-dark:#9d2f62; --brand-soft:#fbe9f1; --ok:#2f855a; --warn:#c0392b; --warn-soft:#fdecea;
+  --shadow:0 4px 18px rgba(80,40,70,.08);
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --bg:#16121a; --card:#211b27; --text:#f3edf6; --muted:#b2a7bb; --line:#352d3d;
+    --brand:#ee6fa6; --brand-dark:#d9558f; --brand-soft:#33202c; --ok:#68d391; --warn:#ff8a7a; --warn-soft:#3a2121;
+    --shadow:none;
+  }
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;line-height:1.5}
+.wrap{max-width:640px;margin:0 auto;padding:20px 16px 48px}
+h1{font-size:1.65rem;line-height:1.2;margin:8px 0 8px}
+.sub{color:var(--muted);margin:0 0 20px;font-size:1rem}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;margin-bottom:16px;box-shadow:var(--shadow)}
+.card h2{font-size:1.1rem;margin:0 0 4px}
+.hint{color:var(--muted);font-size:.85rem;margin:0 0 12px}
+.row{border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin-bottom:10px;background:var(--bg)}
+.row.off{opacity:.55}
+.row-top{display:flex;align-items:center;gap:10px;margin-bottom:8px}
+.row-top input[type=checkbox]{width:22px;height:22px;accent-color:var(--brand);flex:none}
+.row-name{font-weight:600;flex:1;word-break:break-word}
+.row-bottom{display:grid;grid-template-columns:110px 1fr;gap:8px}
+.money{position:relative}
+.money span{position:absolute;left:10px;top:50%;transform:translateY(-50%);color:var(--muted)}
+input[type=number],input[type=text],select{width:100%;font-size:16px;padding:10px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--text);font-family:inherit}
+.money input{padding-left:22px}
+input:focus,select:focus,button:focus-visible,a:focus-visible{outline:2px solid var(--brand);outline-offset:2px}
+.add{display:grid;grid-template-columns:1fr 100px;gap:8px;margin-top:6px}
+.add button{grid-column:1 / -1}
+button.secondary{background:var(--brand-soft);color:var(--brand-dark);border:1px dashed var(--brand);border-radius:10px;padding:12px;font-size:1rem;font-weight:600;cursor:pointer}
+.big{font-size:2.1rem;font-weight:800;line-height:1.1}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
+.stat{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:12px}
+.stat b{display:block;font-size:1.2rem}
+.stat small{color:var(--muted)}
+.leak{background:var(--warn-soft);border-color:transparent}
+.leak b,.leak-big{color:var(--warn)}
+.save b{color:var(--ok)}
+.msg{margin:12px 0 0;font-size:.98rem}
+.cta-box{text-align:center;border:2px solid var(--brand);background:var(--brand-soft)}
+.cta-box h2{font-size:1.2rem}
+.cta{display:block;margin-top:12px;background:var(--brand);color:#fff;text-decoration:none;font-weight:700;padding:16px 14px;border-radius:12px;font-size:1.05rem}
+.cta:hover{background:var(--brand-dark)}
+.fine{color:var(--muted);font-size:.78rem;margin-top:12px}
+</style>
+</head>
+<body>
+<main class="wrap">
+  <h1>Subscription Drain Calculator</h1>
+  <p class="sub">Tick what you pay for, tell us how often you use it, and see how much is quietly leaking out of your account every year.</p>
+
+  <section class="card" aria-labelledby="s1">
+    <h2 id="s1">1. Your subscriptions</h2>
+    <p class="hint">Prices are common examples. Edit them to match your actual bills.</p>
+    <div id="rows"></div>
+    <div class="add">
+      <input type="text" id="newName" placeholder="Add your own (e.g. Meal kit)" maxlength="40" aria-label="Subscription name">
+      <input type="number" id="newPrice" placeholder="$/mo" inputmode="decimal" min="0" step="0.01" aria-label="Monthly price">
+      <button type="button" class="secondary" id="addBtn">+ Add subscription</button>
+    </div>
+  </section>
+
+  <section class="card" aria-live="polite" aria-labelledby="s2">
+    <h2 id="s2">2. Your results</h2>
+    <div class="hint">Money you pay for things you rarely or never use</div>
+    <div class="big leak-big" id="leakYear">$0</div>
+    <div class="hint" style="margin:2px 0 0">per year going down the drain</div>
+    <p class="msg" id="msg">Tick at least one subscription to see your numbers.</p>
+    <div class="stats">
+      <div class="stat"><small>All subscriptions / month</small><b id="totMonth">$0</b></div>
+      <div class="stat"><small>All subscriptions / year</small><b id="totYear">$0</b></div>
+      <div class="stat leak"><small>Leaking / month</small><b id="leakMonth">$0</b></div>
+      <div class="stat leak"><small>Leaking over 5 years</small><b id="leak5">$0</b></div>
+      <div class="stat save" style="grid-column:1 / -1"><small>If you cancelled the leaks and invested that money for 10 years (illustration at 7%/yr)</small><b id="fv10">$0</b></div>
+    </div>
+    <p class="fine">Estimates only. The 7% return is a hypothetical assumption, not a promise, and this is not financial advice.</p>
+  </section>
+
+  <section class="card cta-box" aria-labelledby="s3">
+    <h2 id="s3">Ready to stop the leaks for good?</h2>
+    <p class="msg" id="ctaMsg">Knowing the number is step one. Tracking every bill and subscription is how it stays fixed.</p>
+    <p class="msg">The <b>2027 Ultimate Life &amp; Finance Reset Bundle</b> gives you 3 printable workbooks (50 pages), including a Bill &amp; Subscription Tracker, a monthly budget planner and a savings goal tracker. Instant PDF download.</p>
+    <a class="cta" id="cta" href="https://xhakr.gumroad.com/l/2027-life-reset-bundle" target="_blank" rel="noopener">Get the 2027 Ultimate Life &amp; Finance Reset Bundle — $14.99</a>
+    <p class="fine">Digital download, no physical item shipped. Self-guided tracking tool, not financial advice.</p>
+  </section>
+</main>
+
+<script>
+(function(){
+  var PRESETS = [
+    ['Netflix',15.49],['Spotify',11.99],['Disney+',13.99],['Max',16.99],['Hulu',17.99],
+    ['Amazon Prime',14.99],['YouTube Premium',13.99],['Apple iCloud+',2.99],['Audible',14.95],
+    ['Gym membership',40],['Meal kit',60],['Software / apps',9.99]
+  ];
+  var USE = [
+    ['often','Weekly or more',false],
+    ['some','A few times a month',false],
+    ['rare','Rarely',true],
+    ['never','Never',true]
+  ];
+  var rows = [], nextId = 1, tracked = false, lastLeak = 0;
+  var $ = function(id){return document.getElementById(id);};
+  var fmt = new Intl.NumberFormat('en-US',{style:'currency',currency:'USD',maximumFractionDigits:0});
+  var fmt2 = new Intl.NumberFormat('en-US',{style:'currency',currency:'USD',minimumFractionDigits:2,maximumFractionDigits:2});
+
+  function track(name, params){ try{ if(typeof gtag==='function'){ gtag('event',name,params||{}); } }catch(e){} }
+  function clean(v){ var n = parseFloat(v); if(!isFinite(n)||n<0) return 0; return Math.min(n,100000); }
+
+  PRESETS.forEach(function(p){ rows.push({id:nextId++,name:p[0],price:p[1],on:false,use:'often'}); });
+
+  function render(){
+    var box = $('rows'); box.textContent = '';
+    rows.forEach(function(r){
+      var row = document.createElement('div'); row.className = 'row' + (r.on ? '' : ' off');
+      var top = document.createElement('div'); top.className = 'row-top';
+      var cb = document.createElement('input'); cb.type = 'checkbox'; cb.checked = r.on; cb.id = 'cb'+r.id;
+      cb.addEventListener('change', function(){ r.on = cb.checked; row.className = 'row' + (r.on ? '' : ' off'); update(true); });
+      var lb = document.createElement('label'); lb.className = 'row-name'; lb.htmlFor = cb.id; lb.textContent = r.name;
+      top.appendChild(cb); top.appendChild(lb);
+      var bot = document.createElement('div'); bot.className = 'row-bottom';
+      var m = document.createElement('div'); m.className = 'money';
+      var s = document.createElement('span'); s.textContent = '$';
+      var pi = document.createElement('input'); pi.type = 'number'; pi.inputMode = 'decimal'; pi.min = '0'; pi.step = '0.01'; pi.value = r.price;
+      pi.setAttribute('aria-label', r.name + ' monthly price');
+      pi.addEventListener('input', function(){ r.price = clean(pi.value); update(true); });
+      m.appendChild(s); m.appendChild(pi);
+      var sel = document.createElement('select'); sel.setAttribute('aria-label', 'How often do you use ' + r.name);
+      USE.forEach(function(u){ var o = document.createElement('option'); o.value = u[0]; o.textContent = u[1]; if(r.use===u[0]) o.selected = true; sel.appendChild(o); });
+      sel.addEventListener('change', function(){ r.use = sel.value; update(true); });
+      bot.appendChild(m); bot.appendChild(sel);
+      row.appendChild(top); row.appendChild(bot); box.appendChild(row);
+    });
+  }
+
+  function isLeak(u){ for(var i=0;i<USE.length;i++){ if(USE[i][0]===u) return USE[i][2]; } return false; }
+
+  function update(fromUser){
+    var tot = 0, leak = 0, count = 0, leakCount = 0;
+    rows.forEach(function(r){
+      if(!r.on) return;
+      count++; tot += r.price;
+      if(isLeak(r.use)){ leak += r.price; leakCount++; }
+    });
+    var leakYear = leak*12;
+    var rm = 0.07/12, n = 120;
+    var fv = leak>0 ? leak * ((Math.pow(1+rm,n)-1)/rm) : 0;
+    $('leakYear').textContent = fmt.format(leakYear);
+    $('totMonth').textContent = fmt2.format(tot);
+    $('totYear').textContent = fmt.format(tot*12);
+    $('leakMonth').textContent = fmt2.format(leak);
+    $('leak5').textContent = fmt.format(leakYear*5);
+    $('fv10').textContent = fmt.format(fv);
+    var msg = $('msg');
+    if(count===0){ msg.textContent = 'Tick at least one subscription to see your numbers.'; }
+    else if(leakCount===0){ msg.textContent = 'Nice. You use everything you pay for. You are spending ' + fmt.format(tot*12) + ' a year on subscriptions, so it is still worth checking for cheaper plans.'; }
+    else { msg.textContent = 'You pay ' + fmt2.format(leak) + ' a month for ' + leakCount + (leakCount===1?' subscription':' subscriptions') + ' you rarely or never use. Cancel them and that is ' + fmt.format(leakYear) + ' back in your pocket every year.'; }
+    if(leakYear>0){ $('ctaMsg').textContent = 'You could take back ' + fmt.format(leakYear) + ' a year. Knowing the number is step one. Tracking every bill and subscription is how it stays fixed.'; }
+    else { $('ctaMsg').textContent = 'Knowing the number is step one. Tracking every bill and subscription is how it stays fixed.'; }
+    lastLeak = leakYear;
+    if(fromUser && !tracked && count>0){ tracked = true; track('calculator_use',{tool:'subscription_drain_calculator'}); }
+  }
+
+  $('addBtn').addEventListener('click', function(){
+    var name = $('newName').value.trim().slice(0,40);
+    var price = clean($('newPrice').value);
+    if(!name){ $('newName').focus(); return; }
+    rows.push({id:nextId++,name:name,price:price,on:true,use:'often'});
+    $('newName').value = ''; $('newPrice').value = '';
+    render(); update(true);
+  });
+
+  $('cta').addEventListener('click', function(){
+    track('cta_click',{tool:'subscription_drain_calculator',product:'2027_life_reset_bundle',value:14.99,leak_year:Math.round(lastLeak)});
+  });
+
+  render(); update(false);
+})();
+</script>
+</body>
+</html>

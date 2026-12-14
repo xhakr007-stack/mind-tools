@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Freelance Hourly Rate Calculator — What Should You Really Charge?</title>
+<meta name="description" content="Free freelance hourly rate calculator. Enter your target take-home pay, expenses, taxes and time off to find the hourly rate you actually need to charge.">
+<!-- Google tag (GA4) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-XTN2TZX3ZQ"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-XTN2TZX3ZQ');
+</script>
+<style>
+:root{
+  --bg:#fdf8f6; --card:#ffffff; --text:#2b2430; --muted:#6f6577; --line:#eadfe3;
+  --brand:#c2417a; --brand-dark:#9d2f62; --brand-soft:#fbe9f1; --ok:#2f855a; --warn:#c0392b; --warn-soft:#fdecea;
+  --shadow:0 4px 18px rgba(80,40,70,.08);
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --bg:#16121a; --card:#211b27; --text:#f3edf6; --muted:#b2a7bb; --line:#352d3d;
+    --brand:#ee6fa6; --brand-dark:#d9558f; --brand-soft:#33202c; --ok:#68d391; --warn:#ff8a7a; --warn-soft:#3a2121;
+    --shadow:none;
+  }
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;line-height:1.5}
+.wrap{max-width:640px;margin:0 auto;padding:20px 16px 48px}
+h1{font-size:1.65rem;line-height:1.2;margin:8px 0 8px}
+.sub{color:var(--muted);margin:0 0 20px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;margin-bottom:16px;box-shadow:var(--shadow)}
+.card h2{font-size:1.1rem;margin:0 0 10px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.f label{display:block;font-size:.82rem;color:var(--muted);margin-bottom:4px}
+.f .in{position:relative}
+.f .pre,.f .suf{position:absolute;top:50%;transform:translateY(-50%);color:var(--muted);font-size:.9rem;pointer-events:none}
+.f .pre{left:10px}.f .suf{right:10px}
+input[type=number]{width:100%;font-size:16px;padding:11px 10px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--text);font-family:inherit}
+input.m{padding-left:22px}
+input.p{padding-right:42px}
+input:focus,a:focus-visible{outline:2px solid var(--brand);outline-offset:2px}
+.full{grid-column:1 / -1}
+.hint{color:var(--muted);font-size:.78rem;margin:4px 0 0}
+.hero{background:var(--brand-soft);border-radius:14px;padding:16px;text-align:center}
+.hero small{color:var(--muted)}
+.hero .big{font-size:2.4rem;font-weight:800;color:var(--brand);line-height:1.1}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+.stat{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:12px}
+.stat small{display:block;color:var(--muted);font-size:.78rem}
+.stat b{font-size:1.15rem}
+.pos{color:var(--ok)}.neg{color:var(--warn)}
+.msg{margin:12px 0 0;font-size:.97rem}
+.cta-box{text-align:center;border:2px solid var(--brand);background:var(--brand-soft)}
+.cta-box h2{font-size:1.2rem}
+.cta{display:block;margin-top:12px;background:var(--brand);color:#fff;text-decoration:none;font-weight:700;padding:16px 14px;border-radius:12px;font-size:1.05rem}
+.cta:hover{background:var(--brand-dark)}
+.fine{color:var(--muted);font-size:.78rem;margin-top:12px}
+</style>
+</head>
+<body>
+<main class="wrap">
+  <h1>Freelance Hourly Rate Calculator</h1>
+  <p class="sub">Work backwards from the income you want. Find the hourly rate that covers your expenses, taxes, time off and unpaid admin hours.</p>
+
+  <section class="card" aria-labelledby="s1">
+    <h2 id="s1">1. Your numbers</h2>
+    <div class="grid">
+      <div class="f full"><label for="target">Target yearly take-home pay (after tax)</label><div class="in"><span class="pre">$</span><input class="m" type="number" id="target" value="80000" min="0" step="1000" inputmode="decimal"></div></div>
+      <div class="f"><label for="exp">Business expenses per year</label><div class="in"><span class="pre">$</span><input class="m" type="number" id="exp" value="6000" min="0" step="100" inputmode="decimal"></div><p class="hint">Software, gear, insurance, health plan, retirement</p></div>
+      <div class="f"><label for="tax">Tax set-aside</label><div class="in"><input class="p" type="number" id="tax" value="25" min="0" max="60" step="1" inputmode="decimal"><span class="suf">%</span></div><p class="hint">Income + self-employment tax. Varies a lot, ask a tax pro.</p></div>
+      <div class="f"><label for="off">Weeks off per year</label><div class="in"><input type="number" id="off" value="5" min="0" max="51" step="1" inputmode="decimal"></div><p class="hint">Vacation, holidays, sick days</p></div>
+      <div class="f"><label for="bill">Billable hours per week</label><div class="in"><input type="number" id="bill" value="25" min="1" max="80" step="1" inputmode="decimal"></div></div>
+      <div class="f"><label for="non">Unpaid hours per week</label><div class="in"><input type="number" id="non" value="10" min="0" max="60" step="1" inputmode="decimal"></div><p class="hint">Admin, pitching, invoicing</p></div>
+      <div class="f"><label for="cur">Your current hourly rate (optional)</label><div class="in"><span class="pre">$</span><input class="m" type="number" id="cur" value="50" min="0" step="1" inputmode="decimal"></div></div>
+    </div>
+  </section>
+
+  <section class="card" aria-live="polite" aria-labelledby="s2">
+    <h2 id="s2">2. Your rate</h2>
+    <div class="hero">
+      <small>Minimum hourly rate to hit your target</small>
+      <div class="big" id="rate">$0</div>
+    </div>
+    <div class="stats">
+      <div class="stat"><small>Day rate (8 billable hours)</small><b id="day">$0</b></div>
+      <div class="stat"><small>40-hour project price</small><b id="proj">$0</b></div>
+      <div class="stat"><small>Revenue you need per year</small><b id="gross">$0</b></div>
+      <div class="stat"><small>Revenue you need per month</small><b id="gm">$0</b></div>
+      <div class="stat"><small>Billable hours per year</small><b id="hrs">0</b></div>
+      <div class="stat"><small>True take-home per hour worked</small><b id="true">$0</b></div>
+    </div>
+    <p class="msg" id="compare"></p>
+    <p class="fine">Estimates only. Taxes and expenses vary by state, business type and year. This is not tax or financial advice.</p>
+  </section>
+
+  <section class="card cta-box" aria-labelledby="s3">
+    <h2 id="s3">Hit the number, then keep more of it</h2>
+    <p class="msg">Freelance income is lumpy. The <b>2027 Ultimate Life &amp; Finance Reset Bundle</b> includes a Budget &amp; Spending Tracker, bill and subscription tracker, savings goal tracker and a Goals &amp; Habits workbook. 3 printable PDFs, 50 pages, instant download.</p>
+    <a class="cta" id="cta" href="https://xhakr.gumroad.com/l/2027-life-reset-bundle" target="_blank" rel="noopener">Get the 2027 Ultimate Life &amp; Finance Reset Bundle — $14.99</a>
+    <p class="fine">Digital download, nothing ships. Self-guided tracking tool, not financial advice.</p>
+  </section>
+</main>
+
+<script>
+(function(){
+  var $ = function(id){ return document.getElementById(id); };
+  var usd = new Intl.NumberFormat('en-US',{style:'currency',currency:'USD',maximumFractionDigits:0});
+  var usd2 = new Intl.NumberFormat('en-US',{style:'currency',currency:'USD',minimumFractionDigits:2,maximumFractionDigits:2});
+  var tracked = false, lastRate = 0;
+  function num(id){ var v = parseFloat($(id).value); return (isFinite(v) && v >= 0) ? v : 0; }
+  function track(n, p){ try{ if(typeof gtag === 'function'){ gtag('event', n, p || {}); } }catch(e){} }
+
+  function calc(fromUser){
+    var target = num('target'), exp = num('exp');
+    var tax = Math.min(num('tax'), 60) / 100;
+    var off = Math.min(num('off'), 51);
+    var bill = Math.max(num('bill'), 1), non = num('non'), cur = num('cur');
+    var weeks = 52 - off;
+    var hours = weeks * bill;
+    var gross = target / (1 - tax) + exp;
+    var rate = hours > 0 ? gross / hours : 0;
+    var worked = weeks * (bill + non);
+    var trueHr = worked > 0 ? target / worked : 0;
+
+    $('rate').textContent = usd2.format(rate) + '/hr';
+    $('day').textContent = usd.format(rate * 8);
+    $('proj').textContent = usd.format(rate * 40);
+    $('gross').textContent = usd.format(gross);
+    $('gm').textContent = usd.format(gross / 12);
+    $('hrs').textContent = Math.round(hours).toLocaleString('en-US');
+    $('true').textContent = usd2.format(trueHr);
+
+    var msg = $('compare');
+    if(cur > 0){
+      var g = cur * hours;
+      var takeHome = (g - exp) * (1 - tax);
+      if(takeHome < 0) takeHome = 0;
+      var diff = takeHome - target;
+      if(diff >= 0){
+        msg.innerHTML = 'At your current rate of <b>' + usd2.format(cur) + '/hr</b> you would take home about <b class="pos">' + usd.format(takeHome) + '</b> a year, ' + usd.format(diff) + ' above your target.';
+      } else {
+        msg.innerHTML = 'At your current rate of <b>' + usd2.format(cur) + '/hr</b> you would take home about <b class="neg">' + usd.format(takeHome) + '</b> a year, ' + usd.format(-diff) + ' short of your target. Raising your rate to ' + usd2.format(rate) + ' closes the gap without working more hours.';
+      }
+    } else { msg.textContent = ''; }
+    lastRate = rate;
+    if(fromUser && !tracked){ tracked = true; track('calculator_use', {tool: 'freelance_hourly_rate_calculator'}); }
+  }
+
+  ['target','exp','tax','off','bill','non','cur'].forEach(function(id){
+    $(id).addEventListener('input', function(){ calc(true); });
+  });
+  $('cta').addEventListener('click', function(){
+    track('cta_click', {tool: 'freelance_hourly_rate_calculator', product: '2027_life_reset_bundle', value: 14.99, rate: Math.round(lastRate)});
+  });
+  calc(false);
+})();
+</script>
+</body>
+</html>

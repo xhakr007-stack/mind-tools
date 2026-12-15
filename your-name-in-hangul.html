@@ -481,7 +481,7 @@ function romanize(hangul){
   return out.join(' ');
 }
 function ucfirst(s){
-  return s.replace(/(^|[\s-])([a-z])/g, function(m,a,b){ return a + b.toUpperCase(); });
+  return s.replace(/(^|\s)([a-z])/g, function(m,a,b){ return a + b.toUpperCase(); });
 }
 
 /* ============================================================
@@ -646,13 +646,6 @@ function bgBrush(){
     ctx.fillStyle = 'rgba(90,80,62,' + (0.01 + r()*0.03).toFixed(3) + ')';
     ctx.fillRect(x, y, 1 + r()*3, 1);
   }
-  /* a few ink specks near the foot of the page */
-  for(var k=0;k<26;k++){
-    var sx = 120 + r()*880, sy = 1080 + r()*230, rad = 1 + r()*7;
-    ctx.beginPath();
-    ctx.fillStyle = 'rgba(30,26,20,' + (0.05 + r()*0.16).toFixed(3) + ')';
-    ctx.arc(sx, sy, rad, 0, Math.PI*2); ctx.fill();
-  }
 }
 function bgModern(){
   ctx.fillStyle = '#0f1219'; ctx.fillRect(0,0,W,H);
@@ -740,6 +733,9 @@ function drawLeftColumn(pal, d){
   ctx.textAlign = 'left'; ctx.textBaseline = 'alphabetic';
   var kFam = FAMS[state.style].name;
   var lFam = FAMS[state.style].latin;
+  var bodyFam = state.style === 'modern' ? FAMS.modern.name : FAMS.seal.name;
+  var wordSize = state.style === 'brush' ? 48 : 42;
+  var penSize = state.style === 'brush' ? 54 : 46;
 
   /* english name */
   var size = fitSize(d.english, '600', lFam, 58, 30, maxW, 0.12);
@@ -757,7 +753,7 @@ function drawLeftColumn(pal, d){
   drawTracked(d.roman, x, 366, 1.2, 'left');
 
   /* theme */
-  setFont('700', 42, kFam);
+  setFont(state.style === 'brush' ? '400' : '700', wordSize, kFam);
   ctx.fillStyle = pal.ink;
   ctx.fillText(d.theme.ko, x, 466);
   setFont('500', 18, lFam);
@@ -765,11 +761,11 @@ function drawLeftColumn(pal, d){
   drawTracked(d.theme.en.toUpperCase(), x, 500, 4.6, 'left');
 
   /* korean phrase */
-  var phSize = 29;
-  setFont('400', phSize, kFam);
+  var phSize = state.style === 'brush' ? 30 : 29;
+  setFont('400', phSize, bodyFam);
   while(phSize > 19 && (ctx.measureText(d.theme.phrase[0]).width > maxW || ctx.measureText(d.theme.phrase[1]).width > maxW)){
     phSize -= 2;
-    setFont('400', phSize, kFam);
+    setFont('400', phSize, bodyFam);
   }
   ctx.fillStyle = pal.ink;
   ctx.fillText(d.theme.phrase[0], x, 568);
@@ -786,7 +782,7 @@ function drawLeftColumn(pal, d){
   ctx.fillStyle = pal.soft;
   drawTracked(d.sealMode === 'pen' ? 'PEN NAME · 호' : 'SEAL · 낙관', x, 856, 3.4, 'left');
 
-  setFont('700', 46, kFam);
+  setFont(state.style === 'brush' ? '400' : '700', penSize, kFam);
   ctx.fillStyle = pal.ink;
   ctx.fillText(d.pen.ko, x, 918);
 
@@ -854,14 +850,6 @@ function drawCard(){
   var nameCx = words.length > 1 ? 800 : (state.style === 'modern' ? 782 : 798);
   var fam = FAMS[state.style].name;
   var info = drawVerticalName(words, nameCx, size, 590, fam, pal.ink, state.style === 'brush' ? 33 : 0);
-
-  /* accent line (modern) */
-  if(state.style === 'modern'){
-    ctx.fillStyle = pal.accent;
-    ctx.fillRect(nameCx + info.totalW/2 + 46, 300, 3, 400);
-    ctx.fillStyle = 'rgba(224,87,74,.35)';
-    ctx.fillRect(nameCx + info.totalW/2 + 46, 720, 3, 90);
-  }
 
   /* seal under the name */
   var sealSize = state.style === 'modern' ? 132 : 158;

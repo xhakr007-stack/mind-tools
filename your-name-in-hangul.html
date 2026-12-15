@@ -264,6 +264,13 @@ var SURNAME_DICT = {
 };
 
 var VOWELS = 'aeiou';
+/* y is a vowel inside a word (Lily, Gwendolyn) and a consonant at the start (Yara) */
+function isVAt(s, i){
+  var c = s.charAt(i);
+  if(VOWELS.indexOf(c) >= 0) return true;
+  if(c !== 'y') return false;
+  return i > 0;
+}
 function isV(c){ return VOWELS.indexOf(c) >= 0; }
 
 var ONSET_MAP = {b:'ㅂ',c:'ㅋ',d:'ㄷ',f:'ㅍ',g:'ㄱ',h:'ㅎ',j:'ㅈ',k:'ㅋ',l:'ㄹ',m:'ㅁ',n:'ㄴ',p:'ㅍ',q:'ㅋ',r:'ㄹ',s:'ㅅ',t:'ㅌ',v:'ㅂ',w:'ㅇ',x:'ㅅ',y:'ㅇ',z:'ㅈ'};
@@ -372,7 +379,7 @@ function translitWord(word){
   if(!s) return '';
 
   var magicIndex = -1, magicLong = null;
-  if(s.length >= 4 && s.charAt(s.length-1) === 'e' && !isV(s.charAt(s.length-2)) && isV(s.charAt(s.length-3)) && !isV(s.charAt(s.length-4))){
+  if(s.length >= 4 && s.charAt(s.length-1) === 'e' && !isVAt(s, s.length-2) && isVAt(s, s.length-3) && !isVAt(s, s.length-4)){
     var mv = s.charAt(s.length-3);
     var longMap = {a:['ㅔ','ㅣ'], i:['ㅏ','ㅣ'], o:['ㅗ','ㅜ'], u:['ㅠ']};
     magicLong = longMap[mv] || null;
@@ -381,9 +388,9 @@ function translitWord(word){
 
   var runs = [];
   for(var i=0;i<s.length;){
-    if(isV(s.charAt(i))){
+    if(isVAt(s, i)){
       var j = i;
-      while(j < s.length && isV(s.charAt(j))) j++;
+      while(j < s.length && isVAt(s, j)) j++;
       runs.push({s:i, e:j-1});
       i = j;
     } else i++;
@@ -404,6 +411,11 @@ function translitWord(word){
       if(liq){
         out.push(compose(ONSET_MAP[liq[1]], 'ㅡ', ''));
         onsetCluster = liq[2];
+      }
+      var wcl = onsetCluster.match(/^([bcdfgkpt])(w)$/);
+      if(wcl){
+        out.push(compose(ONSET_MAP[wcl[1]], 'ㅡ', ''));
+        onsetCluster = 'w';
       }
     } else {
       onsetCluster = splitCluster(s.slice(runs[k-1].e+1, run.s)).onset;
@@ -437,6 +449,11 @@ function translitWord(word){
         out.push(compose(ONSET_MAP[liq2[1]], 'ㅡ', ''));
         onsetCluster = liq2[2];
       }
+    }
+    // s + stop keeps its ㅅ as its own syllable: Anastasia → 아나스타시아
+    if(onsetCluster && /^s[tpkcmnlw]$/.test(onsetCluster)){
+      out.push(compose('ㅅ', 'ㅡ', ''));
+      onsetCluster = onsetCluster.charAt(1);
     }
     pushSyllables(out, onsetFor(onsetCluster, s.charAt(run.s)), units, coda, runStr);
   }

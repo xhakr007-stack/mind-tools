@@ -1,8 +1,9 @@
-# Mind Tools — free self-tests & calculators
+# Mind Tools — free self-tests, calculators & name generators
 
-Fifteen small, single-file browser tools with one hub page. Plain HTML/CSS/JS: no build step,
-no external libraries, no fonts or images fetched at runtime, no accounts, no server — every
-calculation runs inside the visitor's browser.
+Sixteen small, single-file browser tools with one hub page. Plain HTML/CSS/JS: no build step,
+no external libraries, no accounts, no server — every calculation runs inside the visitor's
+browser. One page (the Hangul name card) loads Google Fonts at runtime so the card can be drawn
+with real Korean typefaces; every other page uses system fonts and no remote images.
 
 **Live:** https://xhakr007-stack.github.io/mind-tools/ (GitHub Pages, `main` branch, `/` root)
 
@@ -10,7 +11,8 @@ calculation runs inside the visitor's browser.
 
 ```
 mind-tools/
-├─ index.html                            Hub — fifteen tool cards + "also free" links + disclaimer
+├─ index.html                            Hub — sixteen tool cards + "also free" links + disclaimer
+├─ your-name-in-hangul.html              Your Name in Hangul — English→Hangul name, pen name (호), red seal, canvas calligraphy card + free PNG (Google Fonts, GA4, Ko-fi CTA)
 ├─ red-flag-calculator.html              Dating Red Flag Score (10 questions → 0–100), links to Gumroad + Love Survival Quiz
 ├─ compound-interest-fire-calculator.html Compound interest & FIRE calculator (chart, table, CSV)
 ├─ compound-interest-calculator-es.html / -ja.html   Spanish (USD, es-MX) and Japanese (JPY) versions of the compound interest calculator
@@ -54,6 +56,8 @@ cannot collide with a tool's own CSS.
 - Debt snowball page → https://xhakr.gumroad.com/l/2027-life-reset-bundle (2027 Reset Bundle CTA)
 - Compound interest (ES/JA) and debt snowball (ES/JA) pages → https://xhakr.gumroad.com/l/2027-life-reset-bundle (2027 Reset Bundle CTA)
 - BMI page → https://xhakr.gumroad.com/l/2027-life-reset-bundle (2027 Reset Bundle CTA)
+- Hangul name page → https://ko-fi.com/mindandlovestudio (Hangul Name Pack CTA:
+  print-ready high-res pack, custom calligraphy, Hangul tracing guide)
 - Hub "Also free" → Love Survival Quiz, Gumroad, and the Korean property calculators
   (https://xhakr007-stack.github.io/realestate-calc/)
 
@@ -75,8 +79,9 @@ Push to `main` of `xhakr007-stack/mind-tools` and keep GitHub Pages on
   financial, or psychological advice. Disclaimers are in each page footer.
 - GA4 (`G-XTN2TZX3ZQ`) is on the subscription drain, subscription cost tracker, 50/30/20 budget,
   emergency fund, tip calculator & bill splitter, freelance rate, freelance revenue & tax,
-  freelance invoice, debt snowball and BMI pages (the ten newest tools), plus all eight ES/JA localized
-  pages. The five older pages have no
-  analytics. If you
-  add GA4 or AdSense to the rest, put the snippet in each page's `</head>` and disclose it in an
-  updated disclaimer.
+  freelance invoice, debt snowball, BMI and Hangul name pages (the eleven newest tools), plus all
+  eight ES/JA localized pages. The five older pages have no analytics. If you add GA4 or AdSense
+  to the rest, put the snippet in each page's `</head>` and disclose it in an updated disclaimer.
+- The Hangul name page records `calculator_use`, `style_change`, `theme_change`, `seal_change`,
+  `download_card` and `cta_click` (with `pack: hangul_name_pack`) events. It never sends the name
+  that was typed.

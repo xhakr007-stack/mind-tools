@@ -688,7 +688,7 @@ function drawSeal(x, y, size, chars, mode, pal, seed){
     ctx.fillStyle = pal.sealChar;
   }
   ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
-  setFont('700', Math.round(s*0.38), FAMS.seal.name);
+  setFont('700', Math.round(s*(mode === 'modern' ? 0.44 : 0.38)), FAMS.seal.name);
   if(chars.length === 2){
     ctx.fillText(chars.charAt(0), 0, -s*0.19);
     ctx.fillText(chars.charAt(1), 0, s*0.20);
@@ -705,7 +705,7 @@ function drawVerticalName(words, cx, size, centerY, fam, color, jitterSeed){
   var rightX = cx + (totalW - colW) / 2;
   var longest = 0;
   words.forEach(function(w){ if(w.length > longest) longest = w.length; });
-  var step = size * 1.06;
+  var step = size * (state.style === 'modern' ? 1.16 : (state.style === 'brush' ? 1.11 : 1.09));
   var span = (longest - 1) * step;
   if(span > 740){ step = 740 / Math.max(1, longest - 1); size = step / 1.06; }
   var y0 = centerY - (longest - 1) * step / 2;

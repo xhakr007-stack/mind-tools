@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Calculadora de deuda: bola de nieve vs. avalancha</title>
+<meta name="description" content="Compara los métodos bola de nieve y avalancha para pagar tus deudas. Agrega tus saldos, tasas y pagos mínimos, suma un pago extra mensual y descubre tu fecha libre de deudas y los intereses totales.">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta name="theme-color" content="#5b4bc4">
+<link rel="canonical" href="https://xhakr007-stack.github.io/mind-tools/debt-snowball-calculator-es.html">
+<link rel="alternate" hreflang="en" href="https://xhakr007-stack.github.io/mind-tools/debt-snowball-calculator.html">
+<link rel="alternate" hreflang="es" href="https://xhakr007-stack.github.io/mind-tools/debt-snowball-calculator-es.html">
+<link rel="alternate" hreflang="ja" href="https://xhakr007-stack.github.io/mind-tools/debt-snowball-calculator-ja.html">
+<link rel="alternate" hreflang="x-default" href="https://xhakr007-stack.github.io/mind-tools/debt-snowball-calculator.html">
+<meta property="og:site_name" content="Mind Tools">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Calculadora de deuda: bola de nieve vs. avalancha">
+<meta property="og:description" content="Compara los métodos bola de nieve y avalancha para pagar tus deudas. Agrega tus saldos, tasas y pagos mínimos, suma un pago extra mensual y descubre tu fecha libre de deudas y los intereses totales.">
+<meta property="og:url" content="https://xhakr007-stack.github.io/mind-tools/debt-snowball-calculator-es.html">
+<meta property="og:locale" content="es_ES">
+<meta property="og:image" content="https://xhakr007-stack.github.io/mind-tools/assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Calculadora de deuda: bola de nieve vs. avalancha">
+<meta name="twitter:description" content="Compara los métodos bola de nieve y avalancha para pagar tus deudas. Agrega tus saldos, tasas y pagos mínimos, suma un pago extra mensual y descubre tu fecha libre de deudas y los intereses totales.">
+<meta name="twitter:image" content="https://xhakr007-stack.github.io/mind-tools/assets/og.png">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%235b4bff'/%3E%3Cpath d='M16 7l2.6 5.6 6.1.8-4.5 4.2 1.2 6-5.4-2.9-5.4 2.9 1.2-6L7.3 13.4l6.1-.8z' fill='%23ffffff' opacity='.95'/%3E%3C/svg%3E">
+<!-- Google Analytics 4 -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-XTN2TZX3ZQ"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-XTN2TZX3ZQ');
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Calculadora de deuda: bola de nieve vs. avalancha",
+  "url": "https://xhakr007-stack.github.io/mind-tools/debt-snowball-calculator-es.html",
+  "applicationCategory": "FinanceApplication",
+  "operatingSystem": "Web",
+  "inLanguage": "es",
+  "description": "Calculadora gratuita que compara los métodos bola de nieve y avalancha: fecha libre de deudas, intereses totales y saldo mes a mes.",
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
+}
+</script>
+<style>
+:root{--bg:#f7f5fb;--card:#fff;--text:#262233;--muted:#6f6a7d;--line:#e4e0ee;--brand:#5b4bc4;--brand-dark:#4a3ca8;--brand-soft:#efecfc;--ok:#1f7a4d;--ok-soft:#eaf7f0;--warn-bg:#fff4e5;--warn-line:#f2cf9b;--warn-text:#7a4d00;--shadow:0 4px 18px rgba(60,45,110,.08)}
+@media(prefers-color-scheme:dark){:root{--bg:#15121d;--card:#1f1b2c;--text:#f2eff9;--muted:#aaa3bc;--line:#342e47;--brand:#9d8fff;--brand-dark:#b8adff;--brand-soft:#2a2442;--ok:#5fce96;--ok-soft:#173528;--warn-bg:#3a2c14;--warn-line:#7a5c22;--warn-text:#ffd58a;--shadow:none}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Hiragino Kaku Gothic ProN","Yu Gothic",Meiryo,Helvetica,Arial,sans-serif;line-height:1.55}
+.wrap{max-width:880px;margin:0 auto;padding:24px 16px 48px}header{text-align:center;padding:18px 8px 4px}h1{font-size:clamp(1.65rem,5vw,2.45rem);line-height:1.18;margin:8px 0 10px}.sub{color:var(--muted);max-width:660px;margin:0 auto}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px;margin-top:18px;box-shadow:var(--shadow)}.card h2{font-size:1.12rem;margin:0 0 12px}
+label{display:block;font-weight:600;font-size:.9rem;margin:0 0 5px}.hint{color:var(--muted);font-size:.82rem;font-weight:400}
+input{width:100%;font-size:16px;padding:11px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--text);font-family:inherit}input:focus{outline:2px solid var(--brand);outline-offset:2px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}.money{position:relative}.money span{position:absolute;left:12px;top:50%;transform:translateY(-50%);color:var(--muted)}.money input{padding-left:28px}
+.big{font-size:2.25rem;font-weight:800;line-height:1.1;color:var(--brand);word-break:break-word}.big-label{color:var(--muted);font-size:.92rem;margin-bottom:4px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:16px}.stat{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:12px}.stat b{display:block;font-size:1.18rem;word-break:break-word}.stat small{color:var(--muted)}
+.note{background:var(--brand-soft);border-radius:12px;padding:12px 14px;font-size:.94rem;margin-top:14px}.fine{color:var(--muted);font-size:.8rem;margin-top:16px}
+table{width:100%;border-collapse:collapse;font-size:.9rem;margin-top:10px}th,td{padding:8px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}th:first-child,td:first-child{text-align:left}.scroll{overflow:auto;max-height:420px}
+.debt{display:grid;grid-template-columns:1.4fr 1fr .75fr 1fr auto;gap:8px;margin-bottom:10px;align-items:end}.btn{display:inline-block;border:0;cursor:pointer;border-radius:12px;padding:12px 18px;font-size:15px;font-weight:700;background:var(--brand);color:#fff}.btn.ghost{background:var(--brand-soft);color:var(--brand)}.btn.small{padding:9px 12px;font-size:13px}.remove{background:#fdecec;color:#b3261e;border:0;border-radius:10px;padding:11px 12px;cursor:pointer;font-weight:700}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:end;margin-top:16px}.row>div{flex:1;min-width:190px}.results{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:8px}.method{border:1px solid var(--line);border-radius:14px;padding:16px;background:var(--bg)}.method.winner{border-color:var(--ok);background:var(--ok-soft)}.method h3{margin:2px 0}.tag{font-size:.72rem;font-weight:800;letter-spacing:.04em;text-transform:uppercase;color:var(--ok)}.tag.alt{color:var(--muted)}.muted{color:var(--muted)}.method .big{font-size:1.65rem;color:var(--text);margin:8px 0 2px}.bar{height:12px;background:var(--line);border-radius:99px;overflow:hidden;margin:12px 0 5px}.bar i{display:block;height:100%;background:var(--brand);border-radius:99px}.method.winner .bar i{background:var(--ok)}.warn{background:var(--warn-bg);border:1px solid var(--warn-line);color:var(--warn-text);border-radius:12px;padding:12px 14px;margin-top:14px;display:none}
+@media(max-width:680px){.grid,.stats,.results{grid-template-columns:1fr}.debt{grid-template-columns:1fr 1fr}.remove{grid-column:span 2}.card{padding:16px}}
+/* Mind Tools shared chrome */
+.badge{display:inline-block;background:var(--brand);color:#fff;font-size:11px;font-weight:700;letter-spacing:.08em;padding:4px 12px;border-radius:999px;text-transform:uppercase}
+.lang{font-size:.82rem;color:var(--muted);margin:10px 0 0;text-align:center}
+.lang a{color:var(--brand);text-decoration:underline;text-underline-offset:2px}
+.lang b{color:var(--text)}
+.mt-bar{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 16px;background:#0b1020;color:#eef1fb;font:600 13px/1.4 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;letter-spacing:.01em}
+.mt-bar a{color:#eef1fb;text-decoration:none;opacity:.92}
+.mt-bar a:hover{text-decoration:underline;opacity:1}
+.mt-bar .mt-brand{display:inline-flex;align-items:center;gap:8px;font-weight:800}
+.mt-bar .mt-brand i{width:20px;height:20px;border-radius:6px;background:#5b4bff;display:inline-block;position:relative;flex:0 0 auto}
+.mt-bar .mt-brand i::after{content:"";position:absolute;inset:5px;border-radius:2px;background:#fff;opacity:.9}
+.mt-bar .mt-all{font-weight:600;opacity:.72;white-space:nowrap}
+@media(max-width:420px){.mt-bar{font-size:12px}.mt-bar .mt-all{font-size:12px}}
+.related{font-size:.9rem;color:var(--muted);margin:18px 0 0}
+.related a{color:var(--brand);text-decoration:underline;text-underline-offset:2px}
+.cta-card{border:2px solid var(--brand);background:linear-gradient(180deg,#f1f0fb,var(--card))}
+@media(prefers-color-scheme:dark){.cta-card{background:linear-gradient(180deg,#242038,var(--card))}}
+.cta-link{display:block;margin-top:14px;background:var(--brand);color:#fff;text-align:center;text-decoration:none;font-weight:700;padding:15px 14px;border-radius:12px;font-size:16px;line-height:1.35}
+.cta-link:hover{background:var(--brand-dark)}
+.disc{color:var(--muted);font-size:.78rem;line-height:1.6;margin:18px 0 0;text-align:center}
+.mt-links{margin:22px auto 0;text-align:center;font-size:13px;line-height:1.8;color:var(--muted)}
+.mt-links a{color:var(--brand);text-decoration:underline;text-underline-offset:2px}
+.mt-links span{opacity:.45;margin:0 6px}
+</style>
+</head>
+<body>
+<div class="mt-bar"><a class="mt-brand" href="index.html"><i aria-hidden="true"></i>Mind Tools</a><a class="mt-all" href="index.html">All free tools →</a></div>
+<main class="wrap">
+<header>
+<span class="badge">Mind Tools &middot; Deudas</span>
+<h1>Calculadora de deuda: bola de nieve vs. avalancha</h1>
+<p class="sub">Agrega tus deudas y un pago extra mensual. Comparamos pagar primero el saldo más pequeño (bola de nieve) contra pagar primero la tasa más alta (avalancha): fecha libre de deudas, intereses totales y avance mes a mes.</p>
+<p class="lang">Idioma: <a href="debt-snowball-calculator.html">EN</a> · <b>ES</b> · <a href="debt-snowball-calculator-ja.html">JA</a></p>
+</header>
+
+<section class="card">
+<h2>Tus deudas</h2>
+<div id="debts"></div>
+<button class="btn ghost small" id="addDebt" type="button">+ Agregar una deuda</button>
+<div class="row">
+<div><label for="extra">Pago extra al mes ($)</label><input id="extra" type="number" inputmode="decimal" min="0" step="any" value="200"></div>
+<div><button class="btn" id="calc" type="button" style="width:100%">Calcular mi plan de pago</button></div>
+</div>
+<div class="warn" id="warn"></div>
+</section>
+
+<section class="card" id="output" hidden>
+<h2>Comparación de tu plan</h2>
+<p class="muted" id="summaryLine"></p>
+<div class="results"><div class="method" id="snowCard"></div><div class="method" id="avalCard"></div></div>
+<h2 style="margin-top:22px">Saldo mes a mes</h2>
+<div class="scroll"><table><thead><tr><th>Mes</th><th>Saldo bola de nieve</th><th>Saldo avalancha</th></tr></thead><tbody id="monthly"></tbody></table></div>
+</section>
+
+<section class="card"><p class="fine" style="margin:0">Herramienta gratuita de planificación. Son solo estimaciones: los intereses se calculan mensualmente y se asume que pagas a tiempo. No es asesoría financiera, fiscal ni legal.</p></section>
+
+<p class="related">Para el panorama completo: <a href="50-30-20-budget-rule-calculator-es.html">reparte tu ingreso con la regla 50/30/20</a> o <a href="compound-interest-calculator-es.html">mira cuánto puede crecer el dinero que liberas</a>.</p>
+
+<section class="card cta-card">
+<h2>Convierte el plan en un mes que puedas seguir</h2>
+<p class="note">Es fácil aceptar una fecha de pago y difícil sostenerla. El <b>2027 Ultimate Life &amp; Finance Reset Bundle</b> incluye un presupuesto y registro de gastos de 20 páginas con seguimiento de ahorro y pago de deudas, un registro de facturas y suscripciones, y un registro de metas y hábitos 2027. 3 PDF imprimibles, 50 páginas, descarga inmediata.</p>
+<a class="cta-link" id="cta" href="https://xhakr.gumroad.com/l/2027-life-reset-bundle" target="_blank" rel="noopener">Ver el 2027 Reset Bundle — $14.99</a>
+<p class="fine">Descarga digital, no se envía nada. Cuaderno de seguimiento autoguiado, no es asesoría financiera.</p>
+</section>
+
+<p class="disc">Tus datos se quedan en tu navegador y nunca se envían ni se guardan.</p>
+<p class="mt-links">More from Mind Tools: <a href="index.html">all free tools</a><span>·</span><a href="https://xhakr007-stack.github.io/love-quiz/" target="_blank" rel="noopener">Love Survival Quiz</a><span>·</span><a href="https://xhakr.gumroad.com" target="_blank" rel="noopener">Ebooks &amp; guides</a><br>Free to use, no sign-up, nothing you type leaves your device.</p>
+</main>
+
+<script>
+(function(){
+"use strict";
+var T={"locale": "es-MX", "currency": "USD", "symbol": "$", "name": "Nombre de la deuda", "balance": "Saldo", "apr": "Tasa anual (%)", "min": "Pago mínimo / mes", "remove": "Eliminar deuda", "name_ph": "Ej.: Tarjeta de crédito", "debt_word": "Deuda", "warn_empty": "Agrega al menos una deuda con un saldo mayor que $0.", "warn_interest": "Atención: tu pago mensual ({pay}) no cubre los intereses del primer mes ({interest}), así que estos saldos crecerían en lugar de bajar. Prueba con un pago extra mayor.", "summary": "Deuda total <strong>{total}</strong> · pagos mínimos <strong>{mins}/mes</strong> · extra <strong>{extra}/mes</strong>", "summary_saves": " · El método {method} te ahorra <strong>{saved}</strong> en intereses.", "summary_same": " · Ambos métodos cuestan casi lo mismo aquí: elige el que puedas mantener.", "snow_name": "❄️ Bola de nieve", "snow_blurb": "Primero el saldo más pequeño. Las victorias rápidas te mantienen motivado.", "aval_name": "🏔️ Avalancha", "aval_blurb": "Primero la tasa más alta. La ruta matemáticamente más barata.", "winner": "Te ahorra más", "alternative": "Alternativa", "years50": "Más de 50 años", "free_in": "Libre de deudas en <strong>{months} meses</strong>", "total_interest": "Intereses totales: <strong>{amount}</strong>", "order": "Orden de pago", "cleared": "liquidada en el mes {month}", "month": "Mes", "defaults": [["Tarjeta de crédito A", 1200, 24.99, 35], ["Tarjeta de tienda", 450, 29.99, 25], ["Préstamo personal", 6000, 11.5, 140]]};
+var debtsEl=document.getElementById('debts');
+var fmt=new Intl.NumberFormat(T.locale,{style:'currency',currency:T.currency,maximumFractionDigits:0});
+var fmt2=new Intl.NumberFormat(T.locale,{style:'currency',currency:T.currency,minimumFractionDigits:T.currency==='JPY'?0:2,maximumFractionDigits:T.currency==='JPY'?0:2});
+function money(n){return fmt.format(n);}
+function money2(n){return fmt2.format(n);}
+function fill(s,vals){return s.replace(/\{(\w+)\}/g,function(m,k){return vals[k]!==undefined?vals[k]:m;});}
+function escapeHtml(s){return s.replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
+function addRow(d){
+ d=d||{name:'',balance:'',apr:'',min:''};
+ var row=document.createElement('div');row.className='debt';
+ row.innerHTML='<div><label>'+T.name+'</label><input class="d-name" type="text" placeholder="'+T.name_ph+'"></div>'+
+ '<div><label>'+T.balance+' ('+T.symbol+')</label><input class="d-balance" type="number" inputmode="decimal" min="0" step="any"></div>'+
+ '<div><label>'+T.apr+'</label><input class="d-apr" type="number" inputmode="decimal" min="0" step="any"></div>'+
+ '<div><label>'+T.min+' ('+T.symbol+')</label><input class="d-min" type="number" inputmode="decimal" min="0" step="any"></div>'+
+ '<button class="remove" type="button" aria-label="'+T.remove+'">✕</button>';
+ row.querySelector('.d-name').value=d.name;row.querySelector('.d-balance').value=d.balance;
+ row.querySelector('.d-apr').value=d.apr;row.querySelector('.d-min').value=d.min;
+ row.querySelector('.remove').addEventListener('click',function(){if(debtsEl.children.length>1)row.remove();});
+ debtsEl.appendChild(row);
+}
+T.defaults.forEach(function(d){addRow({name:d[0],balance:d[1],apr:d[2],min:d[3]});});
+document.getElementById('addDebt').addEventListener('click',function(){addRow();});
+function readDebts(){
+ var list=[],rows=debtsEl.querySelectorAll('.debt');
+ for(var i=0;i<rows.length;i++){
+  var name=rows[i].querySelector('.d-name').value.trim()||(T.debt_word+' '+(i+1));
+  var balance=parseFloat(rows[i].querySelector('.d-balance').value)||0;
+  var apr=parseFloat(rows[i].querySelector('.d-apr').value)||0;
+  var min=parseFloat(rows[i].querySelector('.d-min').value)||0;
+  if(balance>0)list.push({name:name,balance:balance,apr:apr,min:min});
+ }
+ return list;
+}
+function simulate(debts,extra,strategy){
+ var ds=debts.map(function(d){return{name:d.name,balance:d.balance,apr:d.apr,min:d.min,paidOffMonth:null};});
+ var budget=ds.reduce(function(s,d){return s+d.min;},0)+extra;
+ var totalInterest=0,monthly=[],month=0,MAX=600;
+ function totalBalance(){return ds.reduce(function(s,d){return s+Math.max(0,d.balance);},0);}
+ while(totalBalance()>0.005&&month<MAX){
+  month++;
+  ds.forEach(function(d){if(d.balance>0){var interest=d.balance*(d.apr/100)/12;d.balance+=interest;totalInterest+=interest;}});
+  var remaining=budget;
+  ds.forEach(function(d){if(d.balance>0&&remaining>0){var pay=Math.min(d.min,d.balance,remaining);d.balance-=pay;remaining-=pay;}});
+  while(remaining>0.005){
+   var open=ds.filter(function(d){return d.balance>0.005;});
+   if(!open.length)break;
+   open.sort(function(a,b){return strategy==='snowball'?a.balance-b.balance:b.apr-a.apr;});
+   var target=open[0],pay2=Math.min(target.balance,remaining);
+   target.balance-=pay2;remaining-=pay2;
+  }
+  ds.forEach(function(d){if(d.balance<=0.005&&d.paidOffMonth===null){d.balance=0;d.paidOffMonth=month;}});
+  monthly.push(totalBalance());
+ }
+ var order=ds.slice().sort(function(a,b){return(a.paidOffMonth||9999)-(b.paidOffMonth||9999);});
+ return{months:month,finished:totalBalance()<=0.005,totalInterest:totalInterest,monthly:monthly,order:order};
+}
+function debtFreeDate(months){
+ var now=new Date(),d=new Date(now.getFullYear(),now.getMonth()+months,1);
+ return d.toLocaleDateString(T.locale,{month:'long',year:'numeric'});
+}
+function renderMethod(el,title,blurb,result,maxInterest,isWinner){
+ var pct=maxInterest>0?Math.max(4,Math.round(result.totalInterest/maxInterest*100)):4;
+ var orderHtml=result.order.map(function(d){return '<li>'+escapeHtml(d.name)+' — '+fill(T.cleared,{month:d.paidOffMonth||'—'})+'</li>';}).join('');
+ el.className='method'+(isWinner?' winner':'');
+ el.innerHTML='<span class="tag'+(isWinner?'':' alt')+'">'+(isWinner?T.winner:T.alternative)+'</span>'+
+ '<h3>'+title+'</h3><p class="muted">'+blurb+'</p>'+
+ '<div class="big">'+(result.finished?debtFreeDate(result.months):T.years50)+'</div>'+
+ '<p class="muted">'+fill(T.free_in,{months:result.months})+'</p>'+
+ '<div class="bar"><i style="width:'+pct+'%"></i></div>'+
+ '<p class="muted">'+fill(T.total_interest,{amount:money2(result.totalInterest)})+'</p>'+
+ '<p class="muted" style="margin-top:10px"><strong>'+T.order+'</strong></p>'+
+ '<ul class="muted" style="margin:4px 0 0 18px;padding:0">'+orderHtml+'</ul>';
+}
+function calculate(){
+ var debts=readDebts();
+ var extra=Math.max(0,parseFloat(document.getElementById('extra').value)||0);
+ var warn=document.getElementById('warn');warn.style.display='none';
+ if(!debts.length){warn.textContent=T.warn_empty;warn.style.display='block';return;}
+ var totalMin=debts.reduce(function(s,d){return s+d.min;},0);
+ var firstInterest=debts.reduce(function(s,d){return s+d.balance*(d.apr/100)/12;},0);
+ if(totalMin+extra<=firstInterest){
+  warn.textContent=fill(T.warn_interest,{pay:money2(totalMin+extra),interest:money2(firstInterest)});
+  warn.style.display='block';
+ }
+ var snow=simulate(debts,extra,'snowball'),aval=simulate(debts,extra,'avalanche');
+ var maxInterest=Math.max(snow.totalInterest,aval.totalInterest);
+ var avalWins=aval.totalInterest<=snow.totalInterest;
+ var saved=Math.abs(snow.totalInterest-aval.totalInterest);
+ var totalDebt=debts.reduce(function(s,d){return s+d.balance;},0);
+ document.getElementById('summaryLine').innerHTML=
+  fill(T.summary,{total:money(totalDebt),mins:money(totalMin),extra:money(extra)})+
+  (saved>=1?fill(T.summary_saves,{method:avalWins?T.aval_name.replace(/^\S+\s/, ''):T.snow_name.replace(/^\S+\s/, ''),saved:money2(saved)}):T.summary_same);
+ renderMethod(document.getElementById('snowCard'),T.snow_name,T.snow_blurb,snow,maxInterest,!avalWins);
+ renderMethod(document.getElementById('avalCard'),T.aval_name,T.aval_blurb,aval,maxInterest,avalWins);
+ var rows='',len=Math.max(snow.monthly.length,aval.monthly.length);
+ for(var m=0;m<len;m++){
+  rows+='<tr><td>'+T.month+' '+(m+1)+'</td><td>'+(m<snow.monthly.length?money2(snow.monthly[m]):'—')+'</td><td>'+(m<aval.monthly.length?money2(aval.monthly[m]):'—')+'</td></tr>';
+ }
+ document.getElementById('monthly').innerHTML=rows;
+ document.getElementById('output').hidden=false;
+}
+document.getElementById('calc').addEventListener('click',calculate);
+calculate();
+})();
+</script>
+<script>
+(function(){
+  var tracked = false;
+  document.addEventListener('input', function(){
+    if(!tracked && typeof gtag === 'function'){
+      tracked = true;
+      gtag('event','calculator_use',{tool:'debt_snowball_calculator_es'});
+    }
+  }, true);
+  var cta = document.getElementById('cta');
+  if(cta) cta.addEventListener('click', function(){
+    if(typeof gtag === 'function'){ gtag('event','cta_click',{tool:'debt_snowball_calculator_es',product:'2027_life_reset_bundle',value:14.99}); }
+  });
+})();
+</script>
+</body>
+</html>

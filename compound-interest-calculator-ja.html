@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>複利計算機 — お金がどう増えるかシミュレーション</title>
+<meta name="description" content="無料の複利計算機です。初期資金、毎月の積立額、年利、運用期間を入力すると、最終残高、積立総額、利息の合計を年ごとに推定できます。">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta name="theme-color" content="#5b4bc4">
+<link rel="canonical" href="https://xhakr007-stack.github.io/mind-tools/compound-interest-calculator-ja.html">
+<link rel="alternate" hreflang="en" href="https://xhakr007-stack.github.io/mind-tools/compound-interest-fire-calculator.html">
+<link rel="alternate" hreflang="es" href="https://xhakr007-stack.github.io/mind-tools/compound-interest-calculator-es.html">
+<link rel="alternate" hreflang="ja" href="https://xhakr007-stack.github.io/mind-tools/compound-interest-calculator-ja.html">
+<link rel="alternate" hreflang="x-default" href="https://xhakr007-stack.github.io/mind-tools/compound-interest-fire-calculator.html">
+<meta property="og:site_name" content="Mind Tools">
+<meta property="og:type" content="article">
+<meta property="og:title" content="複利計算機 — お金がどう増えるかシミュレーション">
+<meta property="og:description" content="無料の複利計算機です。初期資金、毎月の積立額、年利、運用期間を入力すると、最終残高、積立総額、利息の合計を年ごとに推定できます。">
+<meta property="og:url" content="https://xhakr007-stack.github.io/mind-tools/compound-interest-calculator-ja.html">
+<meta property="og:locale" content="ja_JP">
+<meta property="og:image" content="https://xhakr007-stack.github.io/mind-tools/assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="複利計算機 — お金がどう増えるかシミュレーション">
+<meta name="twitter:description" content="無料の複利計算機です。初期資金、毎月の積立額、年利、運用期間を入力すると、最終残高、積立総額、利息の合計を年ごとに推定できます。">
+<meta name="twitter:image" content="https://xhakr007-stack.github.io/mind-tools/assets/og.png">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%235b4bff'/%3E%3Cpath d='M16 7l2.6 5.6 6.1.8-4.5 4.2 1.2 6-5.4-2.9-5.4 2.9 1.2-6L7.3 13.4l6.1-.8z' fill='%23ffffff' opacity='.95'/%3E%3C/svg%3E">
+<!-- Google Analytics 4 -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-XTN2TZX3ZQ"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-XTN2TZX3ZQ');
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "複利計算機",
+  "url": "https://xhakr007-stack.github.io/mind-tools/compound-interest-calculator-ja.html",
+  "applicationCategory": "FinanceApplication",
+  "operatingSystem": "Web",
+  "inLanguage": "ja",
+  "description": "無料の複利計算機：最終残高、積立総額、利息の合計を年ごとに推定します。",
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
+}
+</script>
+<style>
+:root{--bg:#f7f5fb;--card:#fff;--text:#262233;--muted:#6f6a7d;--line:#e4e0ee;--brand:#5b4bc4;--brand-dark:#4a3ca8;--brand-soft:#efecfc;--ok:#1f7a4d;--ok-soft:#eaf7f0;--warn-bg:#fff4e5;--warn-line:#f2cf9b;--warn-text:#7a4d00;--shadow:0 4px 18px rgba(60,45,110,.08)}
+@media(prefers-color-scheme:dark){:root{--bg:#15121d;--card:#1f1b2c;--text:#f2eff9;--muted:#aaa3bc;--line:#342e47;--brand:#9d8fff;--brand-dark:#b8adff;--brand-soft:#2a2442;--ok:#5fce96;--ok-soft:#173528;--warn-bg:#3a2c14;--warn-line:#7a5c22;--warn-text:#ffd58a;--shadow:none}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Hiragino Kaku Gothic ProN","Yu Gothic",Meiryo,Helvetica,Arial,sans-serif;line-height:1.55}
+.wrap{max-width:880px;margin:0 auto;padding:24px 16px 48px}header{text-align:center;padding:18px 8px 4px}h1{font-size:clamp(1.65rem,5vw,2.45rem);line-height:1.18;margin:8px 0 10px}.sub{color:var(--muted);max-width:660px;margin:0 auto}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px;margin-top:18px;box-shadow:var(--shadow)}.card h2{font-size:1.12rem;margin:0 0 12px}
+label{display:block;font-weight:600;font-size:.9rem;margin:0 0 5px}.hint{color:var(--muted);font-size:.82rem;font-weight:400}
+input{width:100%;font-size:16px;padding:11px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--text);font-family:inherit}input:focus{outline:2px solid var(--brand);outline-offset:2px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}.money{position:relative}.money span{position:absolute;left:12px;top:50%;transform:translateY(-50%);color:var(--muted)}.money input{padding-left:28px}
+.big{font-size:2.25rem;font-weight:800;line-height:1.1;color:var(--brand);word-break:break-word}.big-label{color:var(--muted);font-size:.92rem;margin-bottom:4px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:16px}.stat{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:12px}.stat b{display:block;font-size:1.18rem;word-break:break-word}.stat small{color:var(--muted)}
+.note{background:var(--brand-soft);border-radius:12px;padding:12px 14px;font-size:.94rem;margin-top:14px}.fine{color:var(--muted);font-size:.8rem;margin-top:16px}
+table{width:100%;border-collapse:collapse;font-size:.9rem;margin-top:10px}th,td{padding:8px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}th:first-child,td:first-child{text-align:left}.scroll{overflow:auto;max-height:420px}
+.stack{display:flex;height:18px;border-radius:99px;overflow:hidden;background:var(--line);margin:14px 0 6px}.stack i{display:block;height:100%}.stack .principal{background:var(--brand)}.stack .interest{background:var(--ok)}.legend{display:flex;gap:18px;flex-wrap:wrap;color:var(--muted);font-size:.86rem}.dot{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px}
+@media(max-width:680px){.grid,.stats{grid-template-columns:1fr}.card{padding:16px}}
+/* Mind Tools shared chrome */
+.badge{display:inline-block;background:var(--brand);color:#fff;font-size:11px;font-weight:700;letter-spacing:.08em;padding:4px 12px;border-radius:999px;text-transform:uppercase}
+.lang{font-size:.82rem;color:var(--muted);margin:10px 0 0;text-align:center}
+.lang a{color:var(--brand);text-decoration:underline;text-underline-offset:2px}
+.lang b{color:var(--text)}
+.mt-bar{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 16px;background:#0b1020;color:#eef1fb;font:600 13px/1.4 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;letter-spacing:.01em}
+.mt-bar a{color:#eef1fb;text-decoration:none;opacity:.92}
+.mt-bar a:hover{text-decoration:underline;opacity:1}
+.mt-bar .mt-brand{display:inline-flex;align-items:center;gap:8px;font-weight:800}
+.mt-bar .mt-brand i{width:20px;height:20px;border-radius:6px;background:#5b4bff;display:inline-block;position:relative;flex:0 0 auto}
+.mt-bar .mt-brand i::after{content:"";position:absolute;inset:5px;border-radius:2px;background:#fff;opacity:.9}
+.mt-bar .mt-all{font-weight:600;opacity:.72;white-space:nowrap}
+@media(max-width:420px){.mt-bar{font-size:12px}.mt-bar .mt-all{font-size:12px}}
+.related{font-size:.9rem;color:var(--muted);margin:18px 0 0}
+.related a{color:var(--brand);text-decoration:underline;text-underline-offset:2px}
+.cta-card{border:2px solid var(--brand);background:linear-gradient(180deg,#f1f0fb,var(--card))}
+@media(prefers-color-scheme:dark){.cta-card{background:linear-gradient(180deg,#242038,var(--card))}}
+.cta-link{display:block;margin-top:14px;background:var(--brand);color:#fff;text-align:center;text-decoration:none;font-weight:700;padding:15px 14px;border-radius:12px;font-size:16px;line-height:1.35}
+.cta-link:hover{background:var(--brand-dark)}
+.disc{color:var(--muted);font-size:.78rem;line-height:1.6;margin:18px 0 0;text-align:center}
+.mt-links{margin:22px auto 0;text-align:center;font-size:13px;line-height:1.8;color:var(--muted)}
+.mt-links a{color:var(--brand);text-decoration:underline;text-underline-offset:2px}
+.mt-links span{opacity:.45;margin:0 6px}
+</style>
+</head>
+<body>
+<div class="mt-bar"><a class="mt-brand" href="index.html"><i aria-hidden="true"></i>Mind Tools</a><a class="mt-all" href="index.html">All free tools →</a></div>
+<main class="wrap">
+<header>
+<span class="badge">Mind Tools &middot; お金</span>
+<h1>複利計算機</h1>
+<p class="sub">複利では、得た利息にもさらに利息がつきます。金額を調整して、貯蓄や積立が年ごとにどう増えていくかを確認してみましょう。</p>
+<p class="lang">言語: <a href="compound-interest-fire-calculator.html">EN</a> · <a href="compound-interest-calculator-es.html">ES</a> · <b>JA</b></p>
+</header>
+
+<section class="card" aria-labelledby="inputs-h">
+<h2 id="inputs-h">1. 金額を入力</h2>
+<div class="grid">
+<div><label for="principal">初期資金</label><div class="money"><span>¥</span><input id="principal" type="number" inputmode="decimal" min="0" step="any" value="500000"></div></div>
+<div><label for="monthly">毎月の積立額</label><div class="money"><span>¥</span><input id="monthly" type="number" inputmode="decimal" min="0" step="any" value="30000"></div></div>
+<div><label for="rate">年利（%）</label><input id="rate" type="number" inputmode="decimal" min="0" max="50" step="0.1" value="5"></div>
+<div><label for="years">期間（年）</label><input id="years" type="number" inputmode="numeric" min="1" max="60" step="1" value="20"></div>
+</div>
+</section>
+
+<section class="card" aria-live="polite" aria-labelledby="results-h">
+<h2 id="results-h">2. シミュレーション結果</h2>
+<div class="big-label">期間終了時の推定残高</div>
+<div class="big" id="finalBalance">—</div>
+<div class="stack" aria-hidden="true"><i class="principal" id="principalBar"></i><i class="interest" id="interestBar"></i></div>
+<div class="legend"><span><i class="dot" style="background:var(--brand)"></i>あなたの積立</span><span><i class="dot" style="background:var(--ok)"></i>利息</span></div>
+<div class="stats">
+<div class="stat"><small>積立総額（元本）</small><b id="totalContributed">—</b></div>
+<div class="stat"><small>推定利息</small><b id="totalInterest">—</b></div>
+<div class="stat"><small>推定の増え方</small><b id="growthMultiple">—</b></div>
+</div>
+<p class="note" id="note"></p>
+<h2 style="margin-top:22px">年ごとの内訳</h2>
+<div class="scroll"><table><thead><tr><th>年</th><th>残高</th><th>累計積立額</th><th>累計利息</th></tr></thead><tbody id="yearly"></tbody></table></div>
+</section>
+
+<section class="card">
+<h2>計算の仕組み</h2>
+<p>毎月、残高に年利を月割りした利息が加わり、その後で毎月の積立額が加算されます。そのため、最後に少し多く積み立てるよりも、早く始めることが大きな差になる場合があります。最初の積立ほど、利息に利息がつく期間が長くなるからです。</p>
+<p class="fine">この計算機は教育・計画用の参考ツールです。一定の利率を仮定した仮の試算であり、投資・金融・税務・法律に関する助言ではありません。将来の収益や結果を保証するものではなく、投資には元本割れを含むリスクがあります。</p>
+</section>
+
+<p class="related">次に使うなら：<a href="50-30-20-budget-rule-calculator-ja.html">50/30/20の予算ルールで毎月の配分を決める</a>、<a href="debt-snowball-calculator-ja.html">スノーボール法とアバランチ法で借金の返済を比べる</a>。</p>
+
+<section class="card cta-card">
+<h2>複利を「続けられる家計」に変える</h2>
+<p class="note">数字を見るのは簡単でも、毎月の積立を続けるのは難しいものです。<b>2027 Ultimate Life &amp; Finance Reset Bundle</b> には、20ページの家計・支出トラッカー（貯蓄と積立の記録付き）、請求書・サブスク管理表、2027年の目標・習慣トラッカーが入っています。印刷できるPDF 3点、合計50ページ、すぐにダウンロードできます。</p>
+<a class="cta-link" id="cta" href="https://xhakr.gumroad.com/l/2027-life-reset-bundle" target="_blank" rel="noopener">2027 Reset Bundle を見る — $14.99</a>
+<p class="fine">デジタルダウンロード（発送なし）。自分で記入する記録用ワークブックであり、金融助言ではありません。</p>
+</section>
+
+<p class="disc">入力した数字はブラウザ内だけで計算され、送信・保存されません。</p>
+<p class="mt-links">More from Mind Tools: <a href="index.html">all free tools</a><span>·</span><a href="https://xhakr007-stack.github.io/love-quiz/" target="_blank" rel="noopener">Love Survival Quiz</a><span>·</span><a href="https://xhakr.gumroad.com" target="_blank" rel="noopener">Ebooks &amp; guides</a><br>Free to use, no sign-up, nothing you type leaves your device.</p>
+</main>
+
+<script>
+(function(){
+"use strict";
+var L="ja-JP", CUR="JPY", NOTE="推定残高{final}のうち、{contributed}があなたの積立で、{interest}が利息です。これは一定の利率を仮定した仮の試算であり、実際の運用成果は変動します。";
+var $=function(id){return document.getElementById(id);};
+var fmt=new Intl.NumberFormat(L,{style:'currency',currency:CUR,maximumFractionDigits:0});
+function num(id){var v=parseFloat($(id).value);return isFinite(v)&&v>0?v:0;}
+function update(){
+ var principal=num('principal'), monthly=num('monthly');
+ var annualRate=Math.min(num('rate'),50)/100;
+ var years=Math.max(1,Math.min(60,Math.round(num('years')||1)));
+ var monthlyRate=annualRate/12, balance=principal, contributed=principal, rows='';
+ for(var y=1;y<=years;y++){
+  for(var m=0;m<12;m++){balance*=1+monthlyRate;balance+=monthly;contributed+=monthly;}
+  rows+='<tr><td>'+y+'</td><td>'+fmt.format(balance)+'</td><td>'+fmt.format(contributed)+'</td><td>'+fmt.format(Math.max(0,balance-contributed))+'</td></tr>';
+ }
+ var interest=Math.max(0,balance-contributed);
+ $('finalBalance').textContent=fmt.format(balance);
+ $('totalContributed').textContent=fmt.format(contributed);
+ $('totalInterest').textContent=fmt.format(interest);
+ $('growthMultiple').textContent=contributed>0?(balance/contributed).toLocaleString(L,{minimumFractionDigits:2,maximumFractionDigits:2})+'×':'—';
+ var pPct=balance>0?contributed/balance*100:100;
+ $('principalBar').style.width=pPct+'%';$('interestBar').style.width=(100-pPct)+'%';
+ $('note').textContent=NOTE.replace('{final}',fmt.format(balance)).replace('{contributed}',fmt.format(contributed)).replace('{interest}',fmt.format(interest));
+ $('yearly').innerHTML=rows;
+}
+['principal','monthly','rate','years'].forEach(function(id){$(id).addEventListener('input',update);});
+update();
+})();
+</script>
+<script>
+(function(){
+  var tracked = false;
+  document.addEventListener('input', function(){
+    if(!tracked && typeof gtag === 'function'){
+      tracked = true;
+      gtag('event','calculator_use',{tool:'compound_interest_calculator_ja'});
+    }
+  }, true);
+  var cta = document.getElementById('cta');
+  if(cta) cta.addEventListener('click', function(){
+    if(typeof gtag === 'function'){ gtag('event','cta_click',{tool:'compound_interest_calculator_ja',product:'2027_life_reset_bundle',value:14.99}); }
+  });
+})();
+</script>
+</body>
+</html>

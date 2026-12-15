@@ -13,6 +13,7 @@ mind-tools/
 ├─ index.html                            Hub — twelve tool cards + "also free" links + disclaimer
 ├─ red-flag-calculator.html              Dating Red Flag Score (10 questions → 0–100), links to Gumroad + Love Survival Quiz
 ├─ compound-interest-fire-calculator.html Compound interest & FIRE calculator (chart, table, CSV)
+├─ compound-interest-calculator-es.html / -ja.html   Spanish (USD, es-MX) and Japanese (JPY) versions of the compound interest calculator
 ├─ sleep-cycle-calculator.html           Sleep cycle & wake-up calculator (90-minute cycles)
 ├─ reaction-time-brain-age-test.html     Reaction time & brain age test (5 rounds)
 ├─ english-typing-speed-test.html        English typing speed test (WPM + accuracy)
@@ -24,6 +25,7 @@ mind-tools/
 ├─ freelance-rate-revenue-tax-calculator-es.html / -ja.html   Spanish and Japanese versions
 ├─ freelance-invoice-profit-os.html      Freelance invoice & profit tool (printable invoice, monthly profit + tax set-aside)
 ├─ debt-snowball-calculator.html         Debt snowball vs avalanche payoff (debt-free month, interest, payoff chart)
+├─ debt-snowball-calculator-es.html / -ja.html   Spanish and Japanese versions
 ├─ bmi-calculator.html                   BMI calculator (metric/imperial, category, healthy weight range)
 ├─ assets/og.png                         Social share image 1200×630
 ├─ 404.html                              Not-found page (inline styles)
@@ -44,6 +46,7 @@ cannot collide with a tool's own CSS.
 - Freelance revenue & tax page → https://xhakr.gumroad.com/l/2027-solo-business-ai-os (2027 Solo Business AI OS, $49)
 - 50/30/20 budget page → https://xhakr.gumroad.com/l/2027-life-reset-bundle (2027 Reset Bundle CTA)
 - Debt snowball page → https://xhakr.gumroad.com/l/2027-life-reset-bundle (2027 Reset Bundle CTA)
+- Compound interest (ES/JA) and debt snowball (ES/JA) pages → https://xhakr.gumroad.com/l/2027-life-reset-bundle (2027 Reset Bundle CTA)
 - BMI page → https://xhakr.gumroad.com/l/2027-life-reset-bundle (2027 Reset Bundle CTA)
 - Hub "Also free" → Love Survival Quiz, Gumroad, and the Korean property calculators
   (https://xhakr007-stack.github.io/realestate-calc/)

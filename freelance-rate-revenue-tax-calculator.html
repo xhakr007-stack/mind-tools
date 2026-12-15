@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Freelance Rate, Revenue &amp; Tax Set-Aside Calculator</title>
+<meta name="description" content="Free freelance revenue calculator. Turn a target take-home income into the gross revenue you need, the hourly and day rate to charge, and the tax to set aside — plus how it compares to a salary.">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta name="theme-color" content="#5b4bc4">
+<link rel="canonical" href="https://xhakr007-stack.github.io/mind-tools/freelance-rate-revenue-tax-calculator.html">
+<link rel="alternate" hreflang="en" href="https://xhakr007-stack.github.io/mind-tools/freelance-rate-revenue-tax-calculator.html">
+<link rel="alternate" hreflang="es" href="https://xhakr007-stack.github.io/mind-tools/freelance-rate-revenue-tax-calculator-es.html">
+<link rel="alternate" hreflang="ja" href="https://xhakr007-stack.github.io/mind-tools/freelance-rate-revenue-tax-calculator-ja.html">
+<link rel="alternate" hreflang="x-default" href="https://xhakr007-stack.github.io/mind-tools/freelance-rate-revenue-tax-calculator.html">
+<meta property="og:site_name" content="Mind Tools">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Freelance Rate, Revenue &amp; Tax Set-Aside Calculator">
+<meta property="og:description" content="Enter a target take-home income and see the gross revenue you need, your hourly and day rate, weekly and monthly targets, and the tax to set aside.">
+<meta property="og:url" content="https://xhakr007-stack.github.io/mind-tools/freelance-rate-revenue-tax-calculator.html">
+<meta property="og:locale" content="en_US">
+<meta property="og:image" content="https://xhakr007-stack.github.io/mind-tools/assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Freelance Rate, Revenue &amp; Tax Set-Aside Calculator">
+<meta name="twitter:description" content="Target take-home pay → gross revenue needed → hourly, day, week and month targets, plus the tax to set aside.">
+<meta name="twitter:image" content="https://xhakr007-stack.github.io/mind-tools/assets/og.png">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%235b4bff'/%3E%3Cpath d='M16 7l2.6 5.6 6.1.8-4.5 4.2 1.2 6-5.4-2.9-5.4 2.9 1.2-6L7.3 13.4l6.1-.8z' fill='%23ffffff' opacity='.95'/%3E%3C/svg%3E">
+<!-- Google Analytics 4 -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-XTN2TZX3ZQ"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-XTN2TZX3ZQ');
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Freelance Rate, Revenue & Tax Set-Aside Calculator",
+  "url": "https://xhakr007-stack.github.io/mind-tools/freelance-rate-revenue-tax-calculator.html",
+  "applicationCategory": "FinanceApplication",
+  "operatingSystem": "Web",
+  "inLanguage": "en",
+  "description": "Free freelance calculator that turns a target take-home income into required gross revenue, hourly and day rate, weekly and monthly revenue targets, and the tax to set aside.",
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
+}
+</script>
+<style>
+:root{--bg:#f7f5fb;--card:#fff;--text:#262233;--muted:#6f6a7d;--line:#e4e0ee;--brand:#5b4bc4;--brand-dark:#4638a3;--brand-soft:#efecfc;--ok:#1f7a4d;--shadow:0 4px 18px rgba(60,45,110,.08)}
+@media(prefers-color-scheme:dark){:root{--bg:#15121d;--card:#1f1b2c;--text:#f2eff9;--muted:#aaa3bc;--line:#342e47;--brand:#9d8fff;--brand-dark:#b7abff;--brand-soft:#2a2442;--ok:#5fce96;--shadow:none}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;line-height:1.55}
+.wrap{max-width:680px;margin:0 auto;padding:24px 16px 48px}
+h1{font-size:1.7rem;line-height:1.2;margin:8px 0}
+.sub{color:var(--muted);margin:0 0 20px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px;margin-bottom:16px;box-shadow:var(--shadow)}
+.card h2{font-size:1.1rem;margin:0 0 12px}
+label{display:block;font-weight:600;font-size:.92rem;margin:14px 0 6px}
+label:first-of-type{margin-top:0}
+.hint{color:var(--muted);font-size:.82rem;font-weight:400}
+.money{position:relative}
+.money span{position:absolute;left:12px;top:50%;transform:translateY(-50%);color:var(--muted)}
+input{width:100%;font-size:16px;padding:12px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--text);font-family:inherit}
+.money input{padding-left:26px}
+input:focus{outline:2px solid var(--brand);outline-offset:2px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media(max-width:520px){.grid{grid-template-columns:1fr}}
+.big{font-size:2.2rem;font-weight:800;line-height:1.1;color:var(--brand)}
+.big-label{color:var(--muted);font-size:.9rem;margin-bottom:4px}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:16px}
+@media(max-width:520px){.stats{grid-template-columns:1fr}}
+.stat{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:12px}
+.stat b{display:block;font-size:1.25rem}
+.stat small{color:var(--muted)}
+.note{background:var(--brand-soft);border-radius:12px;padding:12px 14px;font-size:.92rem;margin-top:14px}
+.fine{color:var(--muted);font-size:.78rem;margin-top:16px}
+/* Mind Tools shared chrome */
+.badge{display:inline-block;background:var(--brand);color:#fff;font-size:11px;font-weight:700;letter-spacing:.08em;padding:4px 12px;border-radius:999px;text-transform:uppercase}
+.mt-bar{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 16px;background:#0b1020;color:#eef1fb;font:600 13px/1.4 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;letter-spacing:.01em}
+.mt-bar a{color:#eef1fb;text-decoration:none;opacity:.92}
+.mt-bar a:hover{text-decoration:underline;opacity:1}
+.mt-bar .mt-brand{display:inline-flex;align-items:center;gap:8px;font-weight:800}
+.mt-bar .mt-brand i{width:20px;height:20px;border-radius:6px;background:#5b4bff;display:inline-block;position:relative;flex:0 0 auto}
+.mt-bar .mt-brand i::after{content:"";position:absolute;inset:5px;border-radius:2px;background:#fff;opacity:.9}
+.mt-bar .mt-all{font-weight:600;opacity:.72;white-space:nowrap}
+@media(max-width:420px){.mt-bar{font-size:12px}.mt-bar .mt-all{font-size:12px}}
+.related{font-size:.9rem;color:var(--muted);margin:0 0 16px}
+.related a{color:var(--brand-dark);text-decoration:underline;text-underline-offset:2px}
+.lang{font-size:.82rem;color:var(--muted);margin:10px 0 0}
+.lang a{color:var(--brand-dark);text-decoration:underline;text-underline-offset:2px}
+.lang b{color:var(--text)}
+.cta-card{border:2px solid var(--brand);background:linear-gradient(180deg,var(--brand-soft),var(--card))}
+.cta-link{display:block;margin-top:14px;background:var(--brand);color:#fff;text-align:center;text-decoration:none;font-weight:700;padding:15px 14px;border-radius:12px;font-size:16px;line-height:1.35}
+.cta-link:hover{background:var(--brand-dark)}
+.disc{color:var(--muted);font-size:.78rem;line-height:1.6;margin:18px 0 0}
+.mt-links{margin:22px auto 0;text-align:center;font-size:13px;line-height:1.8;color:var(--muted)}
+.mt-links a{color:var(--brand);text-decoration:underline;text-underline-offset:2px}
+.mt-links span{opacity:.45;margin:0 6px}
+</style>
+</head>
+<body>
+<div class="mt-bar"><a class="mt-brand" href="index.html"><i aria-hidden="true"></i>Mind Tools</a><a class="mt-all" href="index.html">All free tools →</a></div>
+<main class="wrap">
+<span class="badge">Mind Tools &middot; Freelance</span>
+<h1>Freelance Rate, Revenue &amp; Tax Set-Aside Calculator</h1>
+<p class="sub">Most freelancers price from a salary and forget taxes, expenses, and unpaid days. Enter your real numbers and see the revenue you actually need, the rate that produces it, and the tax to put aside.</p>
+<p class="lang">Language: <b>EN</b> · <a href="freelance-rate-revenue-tax-calculator-es.html">ES</a> · <a href="freelance-rate-revenue-tax-calculator-ja.html">JA</a></p>
+
+<section class="card" aria-labelledby="inputs-h">
+<h2 id="inputs-h">1. Your numbers</h2>
+
+<label for="takeHome">Target annual take-home pay <span class="hint">(what you want to keep, after tax)</span></label>
+<div class="money"><span>$</span><input id="takeHome" type="number" inputmode="decimal" min="0" step="1000" value="60000"></div>
+
+<div class="grid">
+<div>
+<label for="taxRate">Expected tax rate (%)</label>
+<input id="taxRate" type="number" inputmode="decimal" min="0" max="90" step="1" value="25">
+</div>
+<div>
+<label for="expenses">Annual business expenses</label>
+<div class="money"><span>$</span><input id="expenses" type="number" inputmode="decimal" min="0" step="100" value="6000"></div>
+</div>
+<div>
+<label for="workDays">Working days per year <span class="hint">(after weekends, holidays &amp; time off)</span></label>
+<input id="workDays" type="number" inputmode="numeric" min="1" max="365" step="1" value="220">
+</div>
+<div>
+<label for="billableHours">Billable hours per day <span class="hint">(client work only, not admin)</span></label>
+<input id="billableHours" type="number" inputmode="decimal" min="0.5" max="16" step="0.5" value="5">
+</div>
+</div>
+</section>
+
+<section class="card" aria-live="polite" aria-labelledby="results-h">
+<h2 id="results-h">2. Your rate</h2>
+<div class="big-label">You need to charge at least</div>
+<div class="big" id="hourlyRate">$0<span style="font-size:1rem;font-weight:600"> / hour</span></div>
+
+<div class="stats">
+<div class="stat"><small>Day rate (billable hours only)</small><b id="dayRate">$0</b></div>
+<div class="stat"><small>Weekly revenue needed (5 days)</small><b id="weekRate">$0</b></div>
+<div class="stat"><small>Monthly revenue needed</small><b id="monthRate">$0</b></div>
+<div class="stat"><small>Gross revenue needed per year</small><b id="grossNeeded">$0</b></div>
+<div class="stat"><small>Estimated tax set-aside per year</small><b id="taxSetAside">$0</b></div>
+<div class="stat"><small>Total billable hours per year</small><b id="totalHours">0</b></div>
+</div>
+
+<p class="note" id="note"></p>
+</section>
+
+<section class="card">
+<h2>How the math works</h2>
+<p>Your gross revenue has to cover three things: your take-home pay, your taxes, and your business expenses. So the calculator works backwards:</p>
+<p><strong>Gross needed = (Take-home pay + Expenses) ÷ (1 − Tax rate)</strong></p>
+<p>Then it divides that gross by your real billable hours — working days × billable hours per day. That is why cutting billable hours from 8 to 5 raises your rate so much: admin, marketing, and email time still have to be paid for by the hours clients actually buy.</p>
+<p>The tax figure is the share of the gross you should be moving out of your spending account. It is a planning number, not a filing number — your actual bill depends on your country, deductions, and business structure.</p>
+<p class="fine">This calculator is for planning and education only. It is not tax, accounting, legal, or financial advice. Tax rules vary by country and situation — check your rate and obligations with a qualified professional.</p>
+</section>
+
+<p class="related">Already working from take-home pay, weeks off and unpaid hours instead? Use the <a href="freelance-hourly-rate-calculator.html">Freelance Hourly Rate Calculator</a> for that version, or turn the revenue into an actual bill with the <a href="freelance-invoice-profit-os.html">Freelance Invoice &amp; Profit Tool</a>.</p>
+
+<section class="card cta-card">
+<h2>Price the work, then run the business</h2>
+<p class="note">Knowing your rate is step one. The <b>2027 Solo Business AI OS</b> adds a Google Sheets finance tracker, a printable invoice &amp; profit tool, 100 copy-paste AI sales prompts, and a quick-start guide — built for freelancers and solo sellers. One-time purchase, no subscription.</p>
+<a class="cta-link" id="cta" href="https://xhakr.gumroad.com/l/2027-solo-business-ai-os" target="_blank" rel="noopener">See the 2027 Solo Business AI OS — $49</a>
+<p class="fine">Digital download, nothing ships. Templates and workflows, not financial or tax advice.</p>
+</section>
+
+<p class="disc">Your numbers stay in your browser and are never sent or stored.</p>
+<p class="mt-links">More from Mind Tools: <a href="index.html">all free tools</a><span>·</span><a href="https://xhakr007-stack.github.io/love-quiz/" target="_blank" rel="noopener">Love Survival Quiz</a><span>·</span><a href="https://xhakr.gumroad.com" target="_blank" rel="noopener">Ebooks &amp; guides</a><br>Free to use, no sign-up, nothing you type leaves your device.</p>
+</main>
+
+<script>
+(function(){
+  var $ = function(id){ return document.getElementById(id); };
+  var fmt = new Intl.NumberFormat('en-US',{style:'currency',currency:'USD',maximumFractionDigits:0});
+  var fmt2 = new Intl.NumberFormat('en-US',{style:'currency',currency:'USD',minimumFractionDigits:2,maximumFractionDigits:2});
+  var tracked = false;
+
+  function num(id, fallback){
+    var v = parseFloat($(id).value);
+    if(!isFinite(v) || v < 0) return fallback;
+    return v;
+  }
+
+  function track(fromUser){
+    if(fromUser && !tracked && typeof gtag === 'function'){
+      tracked = true;
+      gtag('event','calculator_use',{tool:'freelance_rate_revenue_tax_calculator'});
+    }
+  }
+
+  function update(fromUser){
+    var takeHome = num('takeHome', 0);
+    var taxRate = Math.min(num('taxRate', 0), 90) / 100;
+    var expenses = num('expenses', 0);
+    var workDays = Math.max(num('workDays', 1), 1);
+    var billableHours = Math.max(num('billableHours', 0.5), 0.5);
+
+    var gross = (takeHome + expenses) / (1 - taxRate);
+    var taxSetAside = gross * taxRate;
+    var totalHours = workDays * billableHours;
+    var hourly = totalHours > 0 ? gross / totalHours : 0;
+    var day = hourly * billableHours;
+
+    $('hourlyRate').innerHTML = fmt2.format(hourly) + '<span style="font-size:1rem;font-weight:600"> / hour</span>';
+    $('dayRate').textContent = fmt.format(day);
+    $('weekRate').textContent = fmt.format(day * 5);
+    $('monthRate').textContent = fmt.format(gross / 12);
+    $('grossNeeded').textContent = fmt.format(gross);
+    $('taxSetAside').textContent = fmt.format(taxSetAside);
+    $('totalHours').textContent = Math.round(totalHours).toLocaleString('en-US') + ' hrs';
+
+    var salaryHourly = takeHome / 2080;
+    $('note').textContent = 'For comparison, ' + fmt.format(takeHome) + ' as a salary over 2,080 hours is about ' +
+      fmt2.format(salaryHourly) + '/hour. Your freelance rate is higher because it also covers taxes, expenses, unpaid time off, and non-billable hours. ' +
+      'Rounding up to ' + fmt.format(Math.ceil(hourly / 5) * 5) + '/hour gives you a small buffer.';
+
+    track(fromUser);
+  }
+
+  ['takeHome','taxRate','expenses','workDays','billableHours'].forEach(function(id){
+    $(id).addEventListener('input', function(){ update(true); });
+  });
+  var ctaEl = $('cta');
+  if(ctaEl) ctaEl.addEventListener('click', function(){
+    if(typeof gtag === 'function'){ gtag('event','cta_click',{tool:'freelance_rate_revenue_tax_calculator',product:'2027_solo_business_ai_os',value:49}); }
+  });
+  update(false);
+})();
+</script>
+</body>
+</html>

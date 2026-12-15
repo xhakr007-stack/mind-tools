@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>フリーランス時給・税金計算機 — 本当に必要な単価がわかる</title>
+<meta name="description" content="無料のフリーランス単価計算機。目標の手取り年収、税率、経費、稼働日数、請求可能な時間を入力すると、実際に請求すべき時給・日給がわかります。">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta name="theme-color" content="#5b4bc4">
+<link rel="canonical" href="https://xhakr007-stack.github.io/mind-tools/freelance-rate-revenue-tax-calculator-ja.html">
+<link rel="alternate" hreflang="en" href="https://xhakr007-stack.github.io/mind-tools/freelance-rate-revenue-tax-calculator.html">
+<link rel="alternate" hreflang="es" href="https://xhakr007-stack.github.io/mind-tools/freelance-rate-revenue-tax-calculator-es.html">
+<link rel="alternate" hreflang="ja" href="https://xhakr007-stack.github.io/mind-tools/freelance-rate-revenue-tax-calculator-ja.html">
+<link rel="alternate" hreflang="x-default" href="https://xhakr007-stack.github.io/mind-tools/freelance-rate-revenue-tax-calculator.html">
+<meta property="og:site_name" content="Mind Tools">
+<meta property="og:type" content="article">
+<meta property="og:title" content="フリーランス時給・税金計算機 — 本当に必要な単価がわかる">
+<meta property="og:description" content="無料のフリーランス単価計算機。目標の手取り年収、税率、経費、稼働日数、請求可能な時間を入力すると、実際に請求すべき時給・日給がわかります。">
+<meta property="og:url" content="https://xhakr007-stack.github.io/mind-tools/freelance-rate-revenue-tax-calculator-ja.html">
+<meta property="og:locale" content="ja_JP">
+<meta property="og:image" content="https://xhakr007-stack.github.io/mind-tools/assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="フリーランス時給・税金計算機 — 本当に必要な単価がわかる">
+<meta name="twitter:description" content="無料のフリーランス単価計算機。目標の手取り年収、税率、経費、稼働日数、請求可能な時間を入力すると、実際に請求すべき時給・日給がわかります。">
+<meta name="twitter:image" content="https://xhakr007-stack.github.io/mind-tools/assets/og.png">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%235b4bff'/%3E%3Cpath d='M16 7l2.6 5.6 6.1.8-4.5 4.2 1.2 6-5.4-2.9-5.4 2.9 1.2-6L7.3 13.4l6.1-.8z' fill='%23ffffff' opacity='.95'/%3E%3C/svg%3E">
+<!-- Google Analytics 4 -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-XTN2TZX3ZQ"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-XTN2TZX3ZQ');
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "フリーランス料金・売上・税金の取り分 計算機",
+  "url": "https://xhakr007-stack.github.io/mind-tools/freelance-rate-revenue-tax-calculator-ja.html",
+  "applicationCategory": "FinanceApplication",
+  "operatingSystem": "Web",
+  "inLanguage": "ja",
+  "description": "目標の手取り収入から、必要な売上高、時間単価・日額、週・月の売上目標、税金の取り分を計算する無料ツール。",
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
+}
+</script>
+<style>
+:root{--bg:#f7f5fb;--card:#fff;--text:#262233;--muted:#6f6a7d;--line:#e4e0ee;--brand:#5b4bc4;--brand-dark:#4638a3;--brand-soft:#efecfc;--ok:#1f7a4d;--shadow:0 4px 18px rgba(60,45,110,.08)}
+@media(prefers-color-scheme:dark){:root{--bg:#15121d;--card:#1f1b2c;--text:#f2eff9;--muted:#aaa3bc;--line:#342e47;--brand:#9d8fff;--brand-dark:#b7abff;--brand-soft:#2a2442;--ok:#5fce96;--shadow:none}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"Hiragino Kaku Gothic ProN","Hiragino Sans","Noto Sans JP",Meiryo,sans-serif;line-height:1.55}
+.wrap{max-width:680px;margin:0 auto;padding:24px 16px 48px}
+h1{font-size:1.7rem;line-height:1.2;margin:8px 0}
+.sub{color:var(--muted);margin:0 0 20px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px;margin-bottom:16px;box-shadow:var(--shadow)}
+.card h2{font-size:1.1rem;margin:0 0 12px}
+label{display:block;font-weight:600;font-size:.92rem;margin:14px 0 6px}
+label:first-of-type{margin-top:0}
+.hint{color:var(--muted);font-size:.82rem;font-weight:400}
+.money{position:relative}
+.money span{position:absolute;left:12px;top:50%;transform:translateY(-50%);color:var(--muted)}
+input{width:100%;font-size:16px;padding:12px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--text);font-family:inherit}
+.money input{padding-left:26px}
+input:focus{outline:2px solid var(--brand);outline-offset:2px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media(max-width:520px){.grid{grid-template-columns:1fr}}
+.big{font-size:2.2rem;font-weight:800;line-height:1.1;color:var(--brand)}
+.big-label{color:var(--muted);font-size:.9rem;margin-bottom:4px}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:16px}
+@media(max-width:520px){.stats{grid-template-columns:1fr}}
+.stat{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:12px}
+.stat b{display:block;font-size:1.25rem}
+.stat small{color:var(--muted)}
+.note{background:var(--brand-soft);border-radius:12px;padding:12px 14px;font-size:.92rem;margin-top:14px}
+.fine{color:var(--muted);font-size:.78rem;margin-top:16px}
+/* Mind Tools shared chrome */
+.badge{display:inline-block;background:var(--brand);color:#fff;font-size:11px;font-weight:700;letter-spacing:.08em;padding:4px 12px;border-radius:999px;text-transform:uppercase}
+.lang{font-size:.82rem;color:var(--muted);margin:10px 0 0}
+.lang a{color:var(--brand-dark);text-decoration:underline;text-underline-offset:2px}
+.lang b{color:var(--text)}
+.mt-bar{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 16px;background:#0b1020;color:#eef1fb;font:600 13px/1.4 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;letter-spacing:.01em}
+.mt-bar a{color:#eef1fb;text-decoration:none;opacity:.92}
+.mt-bar a:hover{text-decoration:underline;opacity:1}
+.mt-bar .mt-brand{display:inline-flex;align-items:center;gap:8px;font-weight:800}
+.mt-bar .mt-brand i{width:20px;height:20px;border-radius:6px;background:#5b4bff;display:inline-block;position:relative;flex:0 0 auto}
+.mt-bar .mt-brand i::after{content:"";position:absolute;inset:5px;border-radius:2px;background:#fff;opacity:.9}
+.mt-bar .mt-all{font-weight:600;opacity:.72;white-space:nowrap}
+@media(max-width:420px){.mt-bar{font-size:12px}.mt-bar .mt-all{font-size:12px}}
+.related{font-size:.9rem;color:var(--muted);margin:0 0 16px}
+.related a{color:var(--brand-dark);text-decoration:underline;text-underline-offset:2px}
+.cta-card{border:2px solid var(--brand);background:linear-gradient(180deg,#f1f0fb,var(--card))}
+@media(prefers-color-scheme:dark){.cta-card{background:linear-gradient(180deg,#242038,var(--card))}}
+.cta-link{display:block;margin-top:14px;background:var(--brand);color:#fff;text-align:center;text-decoration:none;font-weight:700;padding:15px 14px;border-radius:12px;font-size:16px;line-height:1.35}
+.cta-link:hover{background:var(--brand-dark)}
+.disc{color:var(--muted);font-size:.78rem;line-height:1.6;margin:18px 0 0}
+.mt-links{margin:22px auto 0;text-align:center;font-size:13px;line-height:1.8;color:var(--muted)}
+.mt-links a{color:var(--brand);text-decoration:underline;text-underline-offset:2px}
+.mt-links span{opacity:.45;margin:0 6px}
+</style>
+</head>
+<body>
+<div class="mt-bar"><a class="mt-brand" href="index.html"><i aria-hidden="true"></i>Mind Tools</a><a class="mt-all" href="index.html">All free tools →</a></div>
+<main class="wrap">
+<span class="badge">Mind Tools &middot; フリーランス</span>
+<h1>フリーランス時給・税金計算機</h1>
+<p class="sub">会社員の給与感覚で単価を決めると、税金・経費・休みの日を忘れがちです。実際の数字を入力して、本当に請求すべき単価を確認しましょう。</p>
+<p class="lang">言語: <a href="freelance-rate-revenue-tax-calculator.html">EN</a> · <a href="freelance-rate-revenue-tax-calculator-es.html">ES</a> · <b>JA</b></p>
+
+<section class="card" aria-labelledby="inputs-h">
+<h2 id="inputs-h">1. あなたの数字</h2>
+
+<label for="takeHome">目標の手取り年収 <span class="hint">（税金を引いたあとに残したい金額）</span></label>
+<div class="money"><span>¥</span><input id="takeHome" type="number" inputmode="numeric" min="0" step="100000" value="6000000"></div>
+
+<div class="grid">
+<div>
+<label for="taxRate">想定税率（%）<span class="hint">所得税・住民税・社会保険料など</span></label>
+<input id="taxRate" type="number" inputmode="decimal" min="0" max="90" step="1" value="25">
+</div>
+<div>
+<label for="expenses">年間の事業経費</label>
+<div class="money"><span>¥</span><input id="expenses" type="number" inputmode="numeric" min="0" step="10000" value="600000"></div>
+</div>
+<div>
+<label for="workDays">年間の稼働日数 <span class="hint">（週末・祝日・休暇を除く）</span></label>
+<input id="workDays" type="number" inputmode="numeric" min="1" max="365" step="1" value="220">
+</div>
+<div>
+<label for="billableHours">1日の請求可能時間 <span class="hint">（事務作業を除く、クライアント案件の時間のみ）</span></label>
+<input id="billableHours" type="number" inputmode="decimal" min="0.5" max="16" step="0.5" value="5">
+</div>
+</div>
+</section>
+
+<section class="card" aria-live="polite" aria-labelledby="results-h">
+<h2 id="results-h">2. あなたの単価</h2>
+<div class="big-label">最低でも請求すべき時給</div>
+<div class="big" id="hourlyRate">¥0<span style="font-size:1rem;font-weight:600"> / 時間</span></div>
+
+<div class="stats">
+<div class="stat"><small>日給（請求可能時間のみ）</small><b id="dayRate">¥0</b></div>
+<div class="stat"><small>週に必要な売上（5日分）</small><b id="weekRate">¥0</b></div>
+<div class="stat"><small>月に必要な売上</small><b id="monthRate">¥0</b></div>
+<div class="stat"><small>年間に必要な売上（税引前）</small><b id="grossNeeded">¥0</b></div>
+<div class="stat"><small>年間の税金積立目安</small><b id="taxSetAside">¥0</b></div>
+<div class="stat"><small>年間の請求可能時間の合計</small><b id="totalHours">0</b></div>
+</div>
+
+<p class="note" id="note"></p>
+</section>
+
+<section class="card">
+<h2>計算の仕組み</h2>
+<p>売上は、手取り収入・税金・事業経費の3つをまかなう必要があります。そこで、この計算機は逆算します。</p>
+<p><strong>必要な売上 ＝（手取り年収 ＋ 経費）÷（1 − 税率）</strong></p>
+<p>その売上を、実際の請求可能時間（稼働日数 × 1日の請求可能時間）で割ります。請求可能時間が8時間から5時間に減ると単価が大きく上がるのは、事務・営業・メール対応の時間も、クライアントに請求できる時間でまかなう必要があるからです。</p>
+<p class="fine">この計算機は計画・学習のための参考ツールです。税務・会計・法律・金融に関する助言ではありません。税制や負担は状況により異なるため、税率や申告義務については税理士などの専門家にご確認ください。</p>
+</section>
+
+<p class="related">年収・休暇・非請求時間から出発したい場合は <a href="freelance-hourly-rate-calculator.html">Freelance Hourly Rate Calculator</a> を、売上を実際の請求書にしたい場合は <a href="freelance-invoice-profit-os.html">請求書＆利益管理ツール</a> を使ってください。</p>
+
+<section class="card cta-card">
+<h2>単価を決めたら、そのまま業務を回す</h2>
+<p class="note">単価が分かったら次の一歩です。<b>2027 Solo Business AI OS</b> には、Googleスプレッドシートの財務トラッカー、印刷できる請求書＆利益管理ツール、コピペで使えるAI営業プロンプト100本、クイックスタートガイドが入っています。買い切りで、サブスクはありません。</p>
+<a class="cta-link" id="cta" href="https://xhakr.gumroad.com/l/2027-solo-business-ai-os" target="_blank" rel="noopener">2027 Solo Business AI OS を見る — $49</a>
+<p class="fine">デジタルダウンロード（発送なし）。テンプレートと業務の型であり、税務・金融助言ではありません。</p>
+</section>
+
+<p class="disc">入力した数字はブラウザ内だけで計算され、送信・保存されません。</p>
+<p class="mt-links">More from Mind Tools: <a href="index.html">all free tools</a><span>·</span><a href="https://xhakr007-stack.github.io/love-quiz/" target="_blank" rel="noopener">Love Survival Quiz</a><span>·</span><a href="https://xhakr.gumroad.com" target="_blank" rel="noopener">Ebooks &amp; guides</a><br>Free to use, no sign-up, nothing you type leaves your device.</p>
+</main>
+
+<script>
+(function(){
+  var $ = function(id){ return document.getElementById(id); };
+  var fmt = new Intl.NumberFormat('ja-JP',{style:'currency',currency:'JPY',maximumFractionDigits:0});
+  var fmt2 = new Intl.NumberFormat('ja-JP',{style:'currency',currency:'JPY',maximumFractionDigits:0});
+
+  function num(id, fallback){
+    var v = parseFloat($(id).value);
+    if(!isFinite(v) || v < 0) return fallback;
+    return v;
+  }
+
+  function update(){
+    var takeHome = num('takeHome', 0);
+    var taxRate = Math.min(num('taxRate', 0), 90) / 100;
+    var expenses = num('expenses', 0);
+    var workDays = Math.max(num('workDays', 1), 1);
+    var billableHours = Math.max(num('billableHours', 0.5), 0.5);
+
+    var gross = (takeHome + expenses) / (1 - taxRate);
+    var taxSetAside = gross * taxRate;
+    var totalHours = workDays * billableHours;
+    var hourly = totalHours > 0 ? gross / totalHours : 0;
+    var day = hourly * billableHours;
+
+    $('hourlyRate').innerHTML = fmt2.format(hourly) + '<span style="font-size:1rem;font-weight:600"> / 時間</span>';
+    $('dayRate').textContent = fmt.format(day);
+    $('weekRate').textContent = fmt.format(day * 5);
+    $('monthRate').textContent = fmt.format(gross / 12);
+    $('grossNeeded').textContent = fmt.format(gross);
+    $('taxSetAside').textContent = fmt.format(taxSetAside);
+    $('totalHours').textContent = Math.round(totalHours).toLocaleString('ja-JP') + ' 時間';
+
+    var salaryHourly = takeHome / 2080;
+    $('note').textContent = '参考までに、手取り' + fmt.format(takeHome) + 'を年2,080時間の給与に換算すると時給約' +
+      fmt2.format(salaryHourly) + 'です。フリーランスの単価が高くなるのは、税金・経費・無給の休み・請求できない時間まで含むためです。' +
+      '時給' + fmt.format(Math.ceil(hourly / 500) * 500) + 'に切り上げると、少し余裕ができます。';
+  }
+
+  ['takeHome','taxRate','expenses','workDays','billableHours'].forEach(function(id){
+    $(id).addEventListener('input', update);
+  });
+  update();
+})();
+</script>
+<script>
+(function(){
+  var tracked = false;
+  document.addEventListener('input', function(){
+    if(!tracked && typeof gtag === 'function'){
+      tracked = true;
+      gtag('event','calculator_use',{tool:'freelance_rate_revenue_tax_calculator_ja'});
+    }
+  }, true);
+  var cta = document.getElementById('cta');
+  if(cta) cta.addEventListener('click', function(){
+    if(typeof gtag === 'function'){ gtag('event','cta_click',{tool:'freelance_rate_revenue_tax_calculator_ja',product:'2027_solo_business_ai_os',value:49}); }
+  });
+})();
+</script>
+</body>
+</html>

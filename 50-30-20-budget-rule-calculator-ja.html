@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>50/30/20家計ルール計算機 — 手取りの配分がすぐわかる</title>
+<meta name="description" content="無料の50/30/20家計計算機。手取り月収を入力すると、生活必需費・娯楽費・貯蓄の目標額と実際の支出との差、年間の貯蓄額がわかります。">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta name="theme-color" content="#5b4bc4">
+<link rel="canonical" href="https://xhakr007-stack.github.io/mind-tools/50-30-20-budget-rule-calculator-ja.html">
+<link rel="alternate" hreflang="en" href="https://xhakr007-stack.github.io/mind-tools/50-30-20-budget-rule-calculator.html">
+<link rel="alternate" hreflang="es" href="https://xhakr007-stack.github.io/mind-tools/50-30-20-budget-rule-calculator-es.html">
+<link rel="alternate" hreflang="ja" href="https://xhakr007-stack.github.io/mind-tools/50-30-20-budget-rule-calculator-ja.html">
+<link rel="alternate" hreflang="x-default" href="https://xhakr007-stack.github.io/mind-tools/50-30-20-budget-rule-calculator.html">
+<meta property="og:site_name" content="Mind Tools">
+<meta property="og:type" content="article">
+<meta property="og:title" content="50/30/20家計ルール計算機 — 手取りの配分がすぐわかる">
+<meta property="og:description" content="無料の50/30/20家計計算機。手取り月収を入力すると、生活必需費・娯楽費・貯蓄の目標額と実際の支出との差、年間の貯蓄額がわかります。">
+<meta property="og:url" content="https://xhakr007-stack.github.io/mind-tools/50-30-20-budget-rule-calculator-ja.html">
+<meta property="og:locale" content="ja_JP">
+<meta property="og:image" content="https://xhakr007-stack.github.io/mind-tools/assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="50/30/20家計ルール計算機 — 手取りの配分がすぐわかる">
+<meta name="twitter:description" content="無料の50/30/20家計計算機。手取り月収を入力すると、生活必需費・娯楽費・貯蓄の目標額と実際の支出との差、年間の貯蓄額がわかります。">
+<meta name="twitter:image" content="https://xhakr007-stack.github.io/mind-tools/assets/og.png">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%235b4bff'/%3E%3Cpath d='M16 7l2.6 5.6 6.1.8-4.5 4.2 1.2 6-5.4-2.9-5.4 2.9 1.2-6L7.3 13.4l6.1-.8z' fill='%23ffffff' opacity='.95'/%3E%3C/svg%3E">
+<!-- Google Analytics 4 -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-XTN2TZX3ZQ"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-XTN2TZX3ZQ');
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "50/30/20 予算ルール計算機",
+  "url": "https://xhakr007-stack.github.io/mind-tools/50-30-20-budget-rule-calculator-ja.html",
+  "applicationCategory": "FinanceApplication",
+  "operatingSystem": "Web",
+  "inLanguage": "ja",
+  "description": "手取り月収から50/30/20（生活必需費・娯楽費・貯蓄）の目標額を計算し、実際の支出と比較する無料ツール。",
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
+}
+</script>
+<style>
+:root{--bg:#f6f8f6;--card:#fff;--text:#232b26;--muted:#68736b;--line:#dfe7df;--brand:#1f7a4d;--brand-dark:#17603c;--needs:#3b6ea5;--wants:#c27803;--save:#1f7a4d;--warn:#b3261e;--shadow:0 4px 18px rgba(30,80,50,.08)}
+@media(prefers-color-scheme:dark){:root{--bg:#121713;--card:#1c231e;--text:#eef4ef;--muted:#a7b3a9;--line:#2e3a31;--brand:#5fce96;--brand-dark:#8fe3b6;--needs:#7fb0dd;--wants:#e8b34b;--save:#5fce96;--warn:#ff8a80;--shadow:none}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"Hiragino Kaku Gothic ProN","Hiragino Sans","Noto Sans JP",Meiryo,sans-serif;line-height:1.55}
+.wrap{max-width:680px;margin:0 auto;padding:24px 16px 48px}
+h1{font-size:1.7rem;line-height:1.2;margin:8px 0}
+.sub{color:var(--muted);margin:0 0 20px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px;margin-bottom:16px;box-shadow:var(--shadow)}
+.card h2{font-size:1.1rem;margin:0 0 12px}
+label{display:block;font-weight:600;font-size:.92rem;margin:14px 0 6px}
+label:first-of-type{margin-top:0}
+.hint{color:var(--muted);font-size:.82rem;font-weight:400}
+.money{position:relative}
+.money span{position:absolute;left:12px;top:50%;transform:translateY(-50%);color:var(--muted)}
+input{width:100%;font-size:16px;padding:12px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--text);font-family:inherit}
+.money input{padding-left:26px}
+input:focus{outline:2px solid var(--brand);outline-offset:2px}
+.bucket{border:1px solid var(--line);border-radius:14px;padding:14px;margin-bottom:12px}
+.bucket-head{display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap}
+.bucket-name{font-weight:700}
+.bucket-amount{font-size:1.5rem;font-weight:800}
+.bar{height:10px;border-radius:6px;background:var(--bg);border:1px solid var(--line);overflow:hidden;margin:10px 0 8px}
+.bar-fill{height:100%;border-radius:6px;transition:width .25s ease}
+.diff{font-size:.9rem;color:var(--muted)}
+.diff.over{color:var(--warn);font-weight:600}
+.diff.under{color:var(--brand-dark);font-weight:600}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:6px}
+@media(max-width:520px){.stats{grid-template-columns:1fr}}
+.stat{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:12px}
+.stat b{display:block;font-size:1.25rem}
+.stat small{color:var(--muted)}
+.note{font-size:.95rem;margin-top:12px}
+.fine{color:var(--muted);font-size:.78rem;margin-top:16px}
+/* Mind Tools shared chrome */
+.badge{display:inline-block;background:var(--brand);color:#fff;font-size:11px;font-weight:700;letter-spacing:.08em;padding:4px 12px;border-radius:999px;text-transform:uppercase}
+.lang{font-size:.82rem;color:var(--muted);margin:10px 0 0}
+.lang a{color:var(--brand-dark);text-decoration:underline;text-underline-offset:2px}
+.lang b{color:var(--text)}
+.mt-bar{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 16px;background:#0b1020;color:#eef1fb;font:600 13px/1.4 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;letter-spacing:.01em}
+.mt-bar a{color:#eef1fb;text-decoration:none;opacity:.92}
+.mt-bar a:hover{text-decoration:underline;opacity:1}
+.mt-bar .mt-brand{display:inline-flex;align-items:center;gap:8px;font-weight:800}
+.mt-bar .mt-brand i{width:20px;height:20px;border-radius:6px;background:#5b4bff;display:inline-block;position:relative;flex:0 0 auto}
+.mt-bar .mt-brand i::after{content:"";position:absolute;inset:5px;border-radius:2px;background:#fff;opacity:.9}
+.mt-bar .mt-all{font-weight:600;opacity:.72;white-space:nowrap}
+@media(max-width:420px){.mt-bar{font-size:12px}.mt-bar .mt-all{font-size:12px}}
+.related{font-size:.9rem;color:var(--muted);margin:0 0 16px}
+.related a{color:var(--brand-dark);text-decoration:underline;text-underline-offset:2px}
+.cta-card{border:2px solid var(--brand);background:linear-gradient(180deg,#f1f0fb,var(--card))}
+@media(prefers-color-scheme:dark){.cta-card{background:linear-gradient(180deg,#242038,var(--card))}}
+.cta-link{display:block;margin-top:14px;background:var(--brand);color:#fff;text-align:center;text-decoration:none;font-weight:700;padding:15px 14px;border-radius:12px;font-size:16px;line-height:1.35}
+.cta-link:hover{background:var(--brand-dark)}
+.disc{color:var(--muted);font-size:.78rem;line-height:1.6;margin:18px 0 0}
+.mt-links{margin:22px auto 0;text-align:center;font-size:13px;line-height:1.8;color:var(--muted)}
+.mt-links a{color:var(--brand);text-decoration:underline;text-underline-offset:2px}
+.mt-links span{opacity:.45;margin:0 6px}
+</style>
+</head>
+<body>
+<div class="mt-bar"><a class="mt-brand" href="index.html"><i aria-hidden="true"></i>Mind Tools</a><a class="mt-all" href="index.html">All free tools →</a></div>
+<main class="wrap">
+<span class="badge">Mind Tools &middot; お金</span>
+<h1>50/30/20家計ルール計算機</h1>
+<p class="sub">家計のシンプルな目安です。手取り収入の50%を生活必需費、30%を娯楽・自由費、20%を貯蓄・投資に配分します。収入を入力して、目標と実際の支出を比べてみましょう。</p>
+<p class="lang">言語: <a href="50-30-20-budget-rule-calculator.html">EN</a> · <a href="50-30-20-budget-rule-calculator-es.html">ES</a> · <b>JA</b></p>
+
+<section class="card" aria-labelledby="inputs-h">
+<h2 id="inputs-h">1. 月収と支出</h2>
+
+<label for="income">手取り月収 <span class="hint">（税金・社会保険料を引いたあとの金額）</span></label>
+<div class="money"><span>¥</span><input id="income" type="number" inputmode="numeric" min="0" step="1000" value="300000"></div>
+
+<label for="actualNeeds">実際の生活必需費 <span class="hint">（家賃、食費、光熱費、交通費、最低返済額など）</span></label>
+<div class="money"><span>¥</span><input id="actualNeeds" type="number" inputmode="numeric" min="0" step="1000" value="160000"></div>
+
+<label for="actualWants">実際の娯楽・自由費 <span class="hint">（外食、動画配信、趣味、旅行など）</span></label>
+<div class="money"><span>¥</span><input id="actualWants" type="number" inputmode="numeric" min="0" step="1000" value="80000"></div>
+
+<label for="actualSave">実際の貯蓄・投資額 <span class="hint">（貯金、老後資金、繰上返済など）</span></label>
+<div class="money"><span>¥</span><input id="actualSave" type="number" inputmode="numeric" min="0" step="1000" value="40000"></div>
+</section>
+
+<section class="card" aria-live="polite" aria-labelledby="results-h">
+<h2 id="results-h">2. あなたの50/30/20目標</h2>
+
+<div class="bucket">
+<div class="bucket-head"><span class="bucket-name" style="color:var(--needs)">生活必需費 — 50%</span><span class="bucket-amount" id="needsTarget">¥0</span></div>
+<div class="bar"><div class="bar-fill" id="needsBar" style="background:var(--needs);width:0%"></div></div>
+<div class="diff" id="needsDiff"></div>
+</div>
+
+<div class="bucket">
+<div class="bucket-head"><span class="bucket-name" style="color:var(--wants)">娯楽・自由費 — 30%</span><span class="bucket-amount" id="wantsTarget">¥0</span></div>
+<div class="bar"><div class="bar-fill" id="wantsBar" style="background:var(--wants);width:0%"></div></div>
+<div class="diff" id="wantsDiff"></div>
+</div>
+
+<div class="bucket">
+<div class="bucket-head"><span class="bucket-name" style="color:var(--save)">貯蓄・投資 — 20%</span><span class="bucket-amount" id="saveTarget">¥0</span></div>
+<div class="bar"><div class="bar-fill" id="saveBar" style="background:var(--save);width:0%"></div></div>
+<div class="diff" id="saveDiff"></div>
+</div>
+
+<div class="stats">
+<div class="stat"><small>20%目標の場合の年間貯蓄額</small><b id="yearSaveTarget">¥0</b></div>
+<div class="stat"><small>実際の金額での年間貯蓄額</small><b id="yearSaveActual">¥0</b></div>
+<div class="stat"><small>入力した支出の合計</small><b id="totalActual">¥0</b></div>
+<div class="stat"><small>毎月、配分が決まっていない金額</small><b id="unassigned">¥0</b></div>
+</div>
+
+<p class="note" id="note"></p>
+</section>
+
+<section class="card">
+<h2>このルールの使い方</h2>
+<p><strong>生活必需費</strong>は、暮らしと仕事に欠かせない支払いです。<strong>娯楽・自由費</strong>は生活を豊かにしますが、削ることもできる支出です。<strong>貯蓄・投資</strong>には、生活防衛資金、老後資金、借入の繰上返済などが含まれます。</p>
+<p>家賃の高い都市では、生活必需費が50%を大きく超えることも珍しくありません。その場合は、このルールを成績表ではなく方向性の目安として使ってください。まず娯楽費を見直し、収入を増やす工夫をしながら、少額でも貯蓄の習慣を守ることが大切です。割合は状況に合わせて変えてかまいません。</p>
+<p class="fine">この計算機は学習・計画のための参考ツールです。金融・投資・税務・法律に関する助言ではなく、結果を保証するものでもありません。ご自身の状況については、専門家への相談もご検討ください。</p>
+</section>
+
+<p class="related">さらに全体に当てはめるなら：<a href="subscription-drain-calculator.html">娯楽費から漏れているサブスクを見つける</a>、<a href="debt-snowball-calculator.html">生活必需費の借金の返済計画を立てる</a>、<a href="compound-interest-fire-calculator.html">20%が20年でどう育つかを見る</a>。</p>
+
+<section class="card cta-card">
+<h2>ルールを見える形の1か月に</h2>
+<p class="note">計算機の上で割合に納得するのは簡単でも、実際の毎月で守るのは難しいものです。<b>2027 Ultimate Life &amp; Finance Reset Bundle</b> には、20ページの家計・支出トラッカー（貯蓄と借金返済の記録付き）、請求書・サブスク管理表、2027年の目標・習慣トラッカーが入っています。印刷できるPDF 3点、合計50ページ、すぐにダウンロードできます。</p>
+<a class="cta-link" id="cta" href="https://xhakr.gumroad.com/l/2027-life-reset-bundle" target="_blank" rel="noopener">2027 Reset Bundle を見る — $14.99</a>
+<p class="fine">デジタルダウンロード（発送なし）。自分で記入する記録用ワークブックであり、金融助言ではありません。</p>
+</section>
+
+<p class="disc">入力した数字はブラウザ内だけで計算され、送信・保存されません。</p>
+<p class="mt-links">More from Mind Tools: <a href="index.html">all free tools</a><span>·</span><a href="https://xhakr007-stack.github.io/love-quiz/" target="_blank" rel="noopener">Love Survival Quiz</a><span>·</span><a href="https://xhakr.gumroad.com" target="_blank" rel="noopener">Ebooks &amp; guides</a><br>Free to use, no sign-up, nothing you type leaves your device.</p>
+</main>
+
+<script>
+(function(){
+  var $ = function(id){ return document.getElementById(id); };
+  var fmt = new Intl.NumberFormat('ja-JP',{style:'currency',currency:'JPY',maximumFractionDigits:0});
+
+  function num(id){
+    var v = parseFloat($(id).value);
+    if(!isFinite(v) || v < 0) return 0;
+    return v;
+  }
+
+  function bucket(targetId, barId, diffId, target, actual, income, higherIsBetter){
+    $(targetId).textContent = fmt.format(target);
+    var pct = target > 0 ? Math.min(actual / target * 100, 100) : 0;
+    $(barId).style.width = pct + '%';
+    var diff = actual - target;
+    var el = $(diffId);
+    var share = income > 0 ? Math.round(actual / income * 100) : 0;
+    if(Math.abs(diff) < 1){
+      el.textContent = '目標どおりです。収入の' + share + '%です。';
+      el.className = 'diff under';
+    } else if(diff > 0){
+      el.textContent = '目標を' + fmt.format(diff) + '上回っています。収入の' + share + '%です。';
+      el.className = 'diff ' + (higherIsBetter ? 'under' : 'over');
+    } else {
+      el.textContent = '目標まであと' + fmt.format(-diff) + 'です。収入の' + share + '%です。';
+      el.className = 'diff ' + (higherIsBetter ? 'over' : 'under');
+    }
+  }
+
+  function update(){
+    var income = num('income');
+    var needs = num('actualNeeds');
+    var wants = num('actualWants');
+    var save = num('actualSave');
+
+    var needsTarget = income * 0.50;
+    var wantsTarget = income * 0.30;
+    var saveTarget = income * 0.20;
+
+    bucket('needsTarget','needsBar','needsDiff', needsTarget, needs, income, false);
+    bucket('wantsTarget','wantsBar','wantsDiff', wantsTarget, wants, income, false);
+    bucket('saveTarget','saveBar','saveDiff', saveTarget, save, income, true);
+
+    var totalActual = needs + wants + save;
+    var unassigned = income - totalActual;
+
+    $('yearSaveTarget').textContent = fmt.format(saveTarget * 12);
+    $('yearSaveActual').textContent = fmt.format(save * 12);
+    $('totalActual').textContent = fmt.format(totalActual);
+    $('unassigned').textContent = fmt.format(unassigned);
+
+    var note;
+    if(income <= 0){
+      note = '手取り月収を入力すると、50/30/20の目標額が表示されます。';
+    } else if(unassigned > 0){
+      note = '毎月' + fmt.format(unassigned) + 'の配分が決まっていません。すべてのお金に使い道を決め、給料日に貯蓄へ移すことが、このルールを続けるコツです。';
+    } else if(unassigned < 0){
+      note = '入力した支出が収入を' + fmt.format(-unassigned) + '上回っています。まず娯楽費を見直し、次に減らせる生活必需費が1つないか探してみましょう。';
+    } else if(save >= saveTarget){
+      note = 'すべてのお金に配分が決まり、貯蓄も20%目標を達成しています。このペースなら、運用益を除いて年間' + fmt.format(save * 12) + 'になります。';
+    } else {
+      note = 'すべてのお金に配分が決まっています。毎月あと' + fmt.format(saveTarget - save) + 'を貯蓄に回すと、20%目標に届きます。';
+    }
+    $('note').textContent = note;
+  }
+
+  ['income','actualNeeds','actualWants','actualSave'].forEach(function(id){
+    $(id).addEventListener('input', update);
+  });
+  update();
+})();
+</script>
+<script>
+(function(){
+  var tracked = false;
+  document.addEventListener('input', function(){
+    if(!tracked && typeof gtag === 'function'){
+      tracked = true;
+      gtag('event','calculator_use',{tool:'50_30_20_budget_rule_calculator_ja'});
+    }
+  }, true);
+  var cta = document.getElementById('cta');
+  if(cta) cta.addEventListener('click', function(){
+    if(typeof gtag === 'function'){ gtag('event','cta_click',{tool:'50_30_20_budget_rule_calculator_ja',product:'2027_life_reset_bundle',value:14.99}); }
+  });
+})();
+</script>
+</body>
+</html>

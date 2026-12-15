@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>50/30/20 Budget Rule Calculator — Split Your Paycheck in Seconds</title>
+<meta name="description" content="Free 50/30/20 budget calculator. Enter your after-tax monthly income to see your needs, wants, and savings targets, compare them with your actual spending, and project your yearly savings.">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta name="theme-color" content="#1f7a4d">
+<link rel="canonical" href="https://xhakr007-stack.github.io/mind-tools/50-30-20-budget-rule-calculator.html">
+<link rel="alternate" hreflang="en" href="https://xhakr007-stack.github.io/mind-tools/50-30-20-budget-rule-calculator.html">
+<link rel="alternate" hreflang="es" href="https://xhakr007-stack.github.io/mind-tools/50-30-20-budget-rule-calculator-es.html">
+<link rel="alternate" hreflang="ja" href="https://xhakr007-stack.github.io/mind-tools/50-30-20-budget-rule-calculator-ja.html">
+<link rel="alternate" hreflang="x-default" href="https://xhakr007-stack.github.io/mind-tools/50-30-20-budget-rule-calculator.html">
+<meta property="og:site_name" content="Mind Tools">
+<meta property="og:type" content="article">
+<meta property="og:title" content="50/30/20 Budget Rule Calculator — Split Your Paycheck in Seconds">
+<meta property="og:description" content="See your needs, wants and savings targets from your take-home pay, check them against what you actually spend, and project your yearly savings.">
+<meta property="og:url" content="https://xhakr007-stack.github.io/mind-tools/50-30-20-budget-rule-calculator.html">
+<meta property="og:locale" content="en_US">
+<meta property="og:image" content="https://xhakr007-stack.github.io/mind-tools/assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="50/30/20 Budget Rule Calculator">
+<meta name="twitter:description" content="Needs, wants, and savings targets from your take-home pay — checked against what you actually spend.">
+<meta name="twitter:image" content="https://xhakr007-stack.github.io/mind-tools/assets/og.png">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%235b4bff'/%3E%3Cpath d='M16 7l2.6 5.6 6.1.8-4.5 4.2 1.2 6-5.4-2.9-5.4 2.9 1.2-6L7.3 13.4l6.1-.8z' fill='%23ffffff' opacity='.95'/%3E%3C/svg%3E">
+<!-- Google Analytics 4 -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-XTN2TZX3ZQ"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-XTN2TZX3ZQ');
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "50/30/20 Budget Rule Calculator",
+  "url": "https://xhakr007-stack.github.io/mind-tools/50-30-20-budget-rule-calculator.html",
+  "applicationCategory": "FinanceApplication",
+  "operatingSystem": "Web",
+  "inLanguage": "en",
+  "description": "Free 50/30/20 budget calculator: needs, wants and savings targets from after-tax income, compared with actual spending, with a yearly savings projection.",
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
+}
+</script>
+<style>
+:root{--bg:#f6f8f6;--card:#fff;--text:#232b26;--muted:#68736b;--line:#dfe7df;--brand:#1f7a4d;--brand-dark:#17603c;--needs:#3b6ea5;--wants:#c27803;--save:#1f7a4d;--warn:#b3261e;--shadow:0 4px 18px rgba(30,80,50,.08)}
+@media(prefers-color-scheme:dark){:root{--bg:#121713;--card:#1c231e;--text:#eef4ef;--muted:#a7b3a9;--line:#2e3a31;--brand:#5fce96;--brand-dark:#8fe3b6;--needs:#7fb0dd;--wants:#e8b34b;--save:#5fce96;--warn:#ff8a80;--shadow:none}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;line-height:1.55}
+.wrap{max-width:680px;margin:0 auto;padding:24px 16px 48px}
+h1{font-size:1.7rem;line-height:1.2;margin:8px 0}
+.sub{color:var(--muted);margin:0 0 20px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px;margin-bottom:16px;box-shadow:var(--shadow)}
+.card h2{font-size:1.1rem;margin:0 0 12px}
+label{display:block;font-weight:600;font-size:.92rem;margin:14px 0 6px}
+label:first-of-type{margin-top:0}
+.hint{color:var(--muted);font-size:.82rem;font-weight:400}
+.money{position:relative}
+.money span{position:absolute;left:12px;top:50%;transform:translateY(-50%);color:var(--muted)}
+input{width:100%;font-size:16px;padding:12px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--text);font-family:inherit}
+.money input{padding-left:26px}
+input:focus{outline:2px solid var(--brand);outline-offset:2px}
+.bucket{border:1px solid var(--line);border-radius:14px;padding:14px;margin-bottom:12px}
+.bucket-head{display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap}
+.bucket-name{font-weight:700}
+.bucket-amount{font-size:1.5rem;font-weight:800}
+.bar{height:10px;border-radius:6px;background:var(--bg);border:1px solid var(--line);overflow:hidden;margin:10px 0 8px}
+.bar-fill{height:100%;border-radius:6px;transition:width .25s ease}
+.diff{font-size:.9rem;color:var(--muted)}
+.diff.over{color:var(--warn);font-weight:600}
+.diff.under{color:var(--brand-dark);font-weight:600}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:6px}
+@media(max-width:520px){.stats{grid-template-columns:1fr}}
+.stat{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:12px}
+.stat b{display:block;font-size:1.25rem}
+.stat small{color:var(--muted)}
+.note{font-size:.95rem;margin-top:12px}
+.fine{color:var(--muted);font-size:.78rem;margin-top:16px}
+/* Mind Tools shared chrome */
+.badge{display:inline-block;background:var(--brand);color:#fff;font-size:11px;font-weight:700;letter-spacing:.08em;padding:4px 12px;border-radius:999px;text-transform:uppercase}
+.mt-bar{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 16px;background:#0b1020;color:#eef1fb;font:600 13px/1.4 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;letter-spacing:.01em}
+.mt-bar a{color:#eef1fb;text-decoration:none;opacity:.92}
+.mt-bar a:hover{text-decoration:underline;opacity:1}
+.mt-bar .mt-brand{display:inline-flex;align-items:center;gap:8px;font-weight:800}
+.mt-bar .mt-brand i{width:20px;height:20px;border-radius:6px;background:#5b4bff;display:inline-block;position:relative;flex:0 0 auto}
+.mt-bar .mt-brand i::after{content:"";position:absolute;inset:5px;border-radius:2px;background:#fff;opacity:.9}
+.mt-bar .mt-all{font-weight:600;opacity:.72;white-space:nowrap}
+@media(max-width:420px){.mt-bar{font-size:12px}.mt-bar .mt-all{font-size:12px}}
+.related{font-size:.9rem;color:var(--muted);margin:0 0 16px}
+.related a{color:var(--brand-dark);text-decoration:underline;text-underline-offset:2px}
+.lang{font-size:.82rem;color:var(--muted);margin:10px 0 0}
+.lang a{color:var(--brand-dark);text-decoration:underline;text-underline-offset:2px}
+.lang b{color:var(--text)}
+.cta-card{border:2px solid var(--brand);background:linear-gradient(180deg,#eaf6f0,var(--card))}
+@media(prefers-color-scheme:dark){.cta-card{background:linear-gradient(180deg,#1c2a22,var(--card))}}
+.cta-link{display:block;margin-top:14px;background:var(--brand);color:#fff;text-align:center;text-decoration:none;font-weight:700;padding:15px 14px;border-radius:12px;font-size:16px;line-height:1.35}
+.cta-link:hover{background:var(--brand-dark)}
+.disc{color:var(--muted);font-size:.78rem;line-height:1.6;margin:18px 0 0}
+.mt-links{margin:22px auto 0;text-align:center;font-size:13px;line-height:1.8;color:var(--muted)}
+.mt-links a{color:var(--brand);text-decoration:underline;text-underline-offset:2px}
+.mt-links span{opacity:.45;margin:0 6px}
+</style>
+</head>
+<body>
+<div class="mt-bar"><a class="mt-brand" href="index.html"><i aria-hidden="true"></i>Mind Tools</a><a class="mt-all" href="index.html">All free tools →</a></div>
+<main class="wrap">
+<span class="badge">Mind Tools &middot; Money</span>
+<h1>50/30/20 Budget Rule Calculator</h1>
+<p class="sub">A simple starting point for your money: 50% of after-tax income for needs, 30% for wants, and 20% for savings and investing. Enter your income, then compare the targets with what you actually spend.</p>
+<p class="lang">Language: <b>EN</b> · <a href="50-30-20-budget-rule-calculator-es.html">ES</a> · <a href="50-30-20-budget-rule-calculator-ja.html">JA</a></p>
+
+<section class="card" aria-labelledby="inputs-h">
+<h2 id="inputs-h">1. Your monthly income &amp; spending</h2>
+
+<label for="income">After-tax monthly income <span class="hint">(take-home pay)</span></label>
+<div class="money"><span>$</span><input id="income" type="number" inputmode="decimal" min="0" step="50" value="4000"></div>
+
+<label for="actualNeeds">Actual needs spending <span class="hint">(rent, groceries, bills, transport, minimum payments)</span></label>
+<div class="money"><span>$</span><input id="actualNeeds" type="number" inputmode="decimal" min="0" step="10" value="2100"></div>
+
+<label for="actualWants">Actual wants spending <span class="hint">(eating out, streaming, hobbies, travel)</span></label>
+<div class="money"><span>$</span><input id="actualWants" type="number" inputmode="decimal" min="0" step="10" value="1100"></div>
+
+<label for="actualSave">Actual savings &amp; investing <span class="hint">(savings, retirement, extra debt payoff)</span></label>
+<div class="money"><span>$</span><input id="actualSave" type="number" inputmode="decimal" min="0" step="10" value="600"></div>
+</section>
+
+<section class="card" aria-live="polite" aria-labelledby="results-h">
+<h2 id="results-h">2. Your 50/30/20 targets</h2>
+
+<div class="bucket">
+<div class="bucket-head"><span class="bucket-name" style="color:var(--needs)">Needs — 50%</span><span class="bucket-amount" id="needsTarget">$0</span></div>
+<div class="bar"><div class="bar-fill" id="needsBar" style="background:var(--needs);width:0%"></div></div>
+<div class="diff" id="needsDiff"></div>
+</div>
+
+<div class="bucket">
+<div class="bucket-head"><span class="bucket-name" style="color:var(--wants)">Wants — 30%</span><span class="bucket-amount" id="wantsTarget">$0</span></div>
+<div class="bar"><div class="bar-fill" id="wantsBar" style="background:var(--wants);width:0%"></div></div>
+<div class="diff" id="wantsDiff"></div>
+</div>
+
+<div class="bucket">
+<div class="bucket-head"><span class="bucket-name" style="color:var(--save)">Savings &amp; investing — 20%</span><span class="bucket-amount" id="saveTarget">$0</span></div>
+<div class="bar"><div class="bar-fill" id="saveBar" style="background:var(--save);width:0%"></div></div>
+<div class="diff" id="saveDiff"></div>
+</div>
+
+<div class="stats">
+<div class="stat"><small>Savings per year at the 20% target</small><b id="yearSaveTarget">$0</b></div>
+<div class="stat"><small>Savings per year at your actual amount</small><b id="yearSaveActual">$0</b></div>
+<div class="stat"><small>Total actual spending entered</small><b id="totalActual">$0</b></div>
+<div class="stat"><small>Left unassigned each month</small><b id="unassigned">$0</b></div>
+</div>
+
+<p class="note" id="note"></p>
+</section>
+
+<section class="card">
+<h2>How to use the rule</h2>
+<p><strong>Needs</strong> are the bills you must pay to live and work. <strong>Wants</strong> make life enjoyable but are optional. <strong>Savings &amp; investing</strong> includes emergency savings, retirement contributions, and extra payments above minimums on debt.</p>
+<p>If your needs are well above 50% — common in high-rent cities — treat the rule as a direction, not a grade. Trim wants first, grow income where you can, and protect even a small savings habit. The percentages can shift as your situation changes.</p>
+<p class="fine">This calculator is for education and planning only. It is not financial, investment, tax, or legal advice, and it does not guarantee any outcome. Consider speaking with a qualified professional about your own situation.</p>
+</section>
+
+<p class="related">Rule applied to the whole picture: <a href="subscription-drain-calculator.html">find the subscriptions leaking out of your wants bucket</a>, <a href="debt-snowball-calculator.html">plan a payoff for what sits in needs</a>, or <a href="compound-interest-fire-calculator.html">see what the 20% becomes in 20 years</a>.</p>
+
+<section class="card cta-card">
+<h2>Turn the split into a month you can see</h2>
+<p class="note">A percentage is easy to agree with on a calculator and hard to follow in real life. The <b>2027 Ultimate Life &amp; Finance Reset Bundle</b> includes a 20-page Budget &amp; Spending Tracker with savings and debt payoff trackers, a bills and subscription tracker, and a 2027 Goals &amp; Habits Tracker. 3 printable PDFs, 50 pages, instant download.</p>
+<a class="cta-link" id="cta" href="https://xhakr.gumroad.com/l/2027-life-reset-bundle" target="_blank" rel="noopener">Get the 2027 Reset Bundle — $14.99</a>
+<p class="fine">Digital download, nothing ships. Self-guided tracking workbook, not financial advice.</p>
+</section>
+
+<p class="disc">Your numbers stay in your browser and are never sent or stored.</p>
+<p class="mt-links">More from Mind Tools: <a href="index.html">all free tools</a><span>·</span><a href="https://xhakr007-stack.github.io/love-quiz/" target="_blank" rel="noopener">Love Survival Quiz</a><span>·</span><a href="https://xhakr.gumroad.com" target="_blank" rel="noopener">Ebooks &amp; guides</a><br>Free to use, no sign-up, nothing you type leaves your device.</p>
+</main>
+
+<script>
+(function(){
+  var $ = function(id){ return document.getElementById(id); };
+  var fmt = new Intl.NumberFormat('en-US',{style:'currency',currency:'USD',maximumFractionDigits:0});
+  var tracked = false;
+
+  function num(id){
+    var v = parseFloat($(id).value);
+    if(!isFinite(v) || v < 0) return 0;
+    return v;
+  }
+
+  function track(fromUser){
+    if(fromUser && !tracked && typeof gtag === 'function'){
+      tracked = true;
+      gtag('event','calculator_use',{tool:'50_30_20_budget_rule_calculator'});
+    }
+  }
+
+  function bucket(targetId, barId, diffId, target, actual, income, higherIsBetter){
+    $(targetId).textContent = fmt.format(target);
+    var pct = target > 0 ? Math.min(actual / target * 100, 100) : 0;
+    $(barId).style.width = pct + '%';
+    var diff = actual - target;
+    var el = $(diffId);
+    var share = income > 0 ? Math.round(actual / income * 100) : 0;
+    if(Math.abs(diff) < 1){
+      el.textContent = 'Right on target — you are at ' + share + '% of income.';
+      el.className = 'diff under';
+    } else if(diff > 0){
+      el.textContent = fmt.format(diff) + ' over target — you are at ' + share + '% of income.';
+      el.className = 'diff ' + (higherIsBetter ? 'under' : 'over');
+    } else {
+      el.textContent = fmt.format(-diff) + ' under target — you are at ' + share + '% of income.';
+      el.className = 'diff ' + (higherIsBetter ? 'over' : 'under');
+    }
+  }
+
+  function update(fromUser){
+    var income = num('income');
+    var needs = num('actualNeeds');
+    var wants = num('actualWants');
+    var save = num('actualSave');
+
+    var needsTarget = income * 0.50;
+    var wantsTarget = income * 0.30;
+    var saveTarget = income * 0.20;
+
+    bucket('needsTarget','needsBar','needsDiff', needsTarget, needs, income, false);
+    bucket('wantsTarget','wantsBar','wantsDiff', wantsTarget, wants, income, false);
+    bucket('saveTarget','saveBar','saveDiff', saveTarget, save, income, true);
+
+    var totalActual = needs + wants + save;
+    var unassigned = income - totalActual;
+
+    $('yearSaveTarget').textContent = fmt.format(saveTarget * 12);
+    $('yearSaveActual').textContent = fmt.format(save * 12);
+    $('totalActual').textContent = fmt.format(totalActual);
+    $('unassigned').textContent = fmt.format(unassigned);
+
+    var note;
+    if(income <= 0){
+      note = 'Enter your after-tax monthly income to see your 50/30/20 targets.';
+    } else if(unassigned > 0){
+      note = 'You have ' + fmt.format(unassigned) + ' a month unassigned. Giving every dollar a job — especially moving it to savings on payday — is what makes this rule work.';
+    } else if(unassigned < 0){
+      note = 'Your entered spending is ' + fmt.format(-unassigned) + ' more than your income. Start with wants, then look for one needs bill you can reduce or renegotiate.';
+    } else if(save >= saveTarget){
+      note = 'Every dollar is assigned and your savings meet the 20% target. That pace adds up to ' + fmt.format(save * 12) + ' a year before any growth.';
+    } else {
+      note = 'Every dollar is assigned. Shifting ' + fmt.format(saveTarget - save) + ' a month into savings would bring you to the full 20% target.';
+    }
+    $('note').textContent = note;
+
+    track(fromUser);
+  }
+
+  ['income','actualNeeds','actualWants','actualSave'].forEach(function(id){
+    $(id).addEventListener('input', function(){ update(true); });
+  });
+  var ctaEl = $('cta');
+  if(ctaEl) ctaEl.addEventListener('click', function(){
+    if(typeof gtag === 'function'){ gtag('event','cta_click',{tool:'50_30_20_budget_rule_calculator',product:'2027_life_reset_bundle',value:14.99}); }
+  });
+  update(false);
+})();
+</script>
+</body>
+</html>

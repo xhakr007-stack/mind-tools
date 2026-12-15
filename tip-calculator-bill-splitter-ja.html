@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>チップ計算・割り勘計算機 — 海外旅行でいくら払う？</title>
+<meta name="description" content="無料のチップ計算＆割り勘計算機。海外旅行や海外での支払いで、請求額・税率・チップ率・人数を入れるだけで、チップ・合計・1人あたりの金額がすぐわかります。登録不要。">
+<meta name="keywords" content="チップ計算, 割り勘計算, 海外旅行 チップ, チップ いくら, 割り勘 アプリ">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta name="theme-color" content="#ea580c">
+<link rel="canonical" href="https://xhakr007-stack.github.io/mind-tools/tip-calculator-bill-splitter-ja.html">
+<link rel="alternate" hreflang="en" href="https://xhakr007-stack.github.io/mind-tools/tip-calculator-bill-splitter.html">
+<link rel="alternate" hreflang="es" href="https://xhakr007-stack.github.io/mind-tools/tip-calculator-bill-splitter-es.html">
+<link rel="alternate" hreflang="ja" href="https://xhakr007-stack.github.io/mind-tools/tip-calculator-bill-splitter-ja.html">
+<link rel="alternate" hreflang="x-default" href="https://xhakr007-stack.github.io/mind-tools/tip-calculator-bill-splitter.html">
+<meta property="og:site_name" content="Mind Tools">
+<meta property="og:type" content="article">
+<meta property="og:title" content="チップ計算・割り勘計算機 — 海外旅行でいくら払う？">
+<meta property="og:description" content="無料のチップ計算＆割り勘計算機。海外旅行や海外での支払いで、請求額・税率・チップ率・人数を入れるだけで、チップ・合計・1人あたりの金額がすぐわかります。登録不要。">
+<meta property="og:url" content="https://xhakr007-stack.github.io/mind-tools/tip-calculator-bill-splitter-ja.html">
+<meta property="og:locale" content="ja_JP">
+<meta property="og:image" content="https://xhakr007-stack.github.io/mind-tools/assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="チップ計算・割り勘計算機">
+<meta name="twitter:description" content="チップはいくら？1人あたりいくら？請求額・税金・チップ率・人数から、すぐに割り勘できます。">
+<meta name="twitter:image" content="https://xhakr007-stack.github.io/mind-tools/assets/og.png">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%235b4bff'/%3E%3Cpath d='M16 7l2.6 5.6 6.1.8-4.5 4.2 1.2 6-5.4-2.9-5.4 2.9 1.2-6L7.3 13.4l6.1-.8z' fill='%23ffffff' opacity='.95'/%3E%3C/svg%3E">
+<!-- Google Analytics 4 -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-XTN2TZX3ZQ"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-XTN2TZX3ZQ');</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "チップ計算・割り勘計算機",
+  "url": "https://xhakr007-stack.github.io/mind-tools/tip-calculator-bill-splitter-ja.html",
+  "applicationCategory": "FinanceApplication",
+  "operatingSystem": "Web",
+  "inLanguage": "ja",
+  "description": "無料のチップ計算・割り勘計算機。請求額・税金・チップ率・人数から、チップ・合計・1人あたりの金額を税抜き・税込みのどちらでも計算できます。",
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
+}
+</script>
+<style>
+:root{--bg:#fff7ed;--card:#fff;--ink:#1c1917;--muted:#78716c;--accent:#ea580c;--accent2:#9a3412;--line:#fed7aa;--soft:#ffedd5}
+@media(prefers-color-scheme:dark){:root{--bg:#171310;--card:#221c17;--ink:#f5efe9;--muted:#b8a99c;--accent:#fb923c;--accent2:#fdba74;--line:#4a3524;--soft:#33241a}}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--ink);line-height:1.55}
+.mt-bar{display:flex;justify-content:space-between;align-items:center;background:#0b1020;color:#eef1fb;padding:10px 16px}
+.mt-brand{display:flex;align-items:center;gap:8px;color:#eef1fb;text-decoration:none;font-weight:800;font-size:1.05rem}
+.mt-brand .mt-icon{width:20px;height:20px;border-radius:5px;background:#3b82f6;display:inline-flex;align-items:center;justify-content:center;color:#fff;font-size:.8rem;font-weight:800}
+.mt-all{color:#9aa5c4;text-decoration:none;font-size:.92rem;font-weight:600}.mt-all:hover{color:#eef1fb}
+.wrap{max-width:680px;margin:0 auto;padding:20px 16px 48px}
+header{text-align:center;padding:18px 0 8px}h1{font-size:clamp(28px,7vw,40px);margin:0 0 8px;line-height:1.15}.sub{color:var(--muted);margin:0}
+.card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:20px;margin-top:18px;box-shadow:0 8px 30px rgba(154,52,18,.08)}
+label{display:block;font-weight:700;margin:16px 0 6px}label:first-child{margin-top:0}
+input,select{width:100%;font-size:20px;padding:14px;border:2px solid var(--line);border-radius:14px;background:var(--card);color:var(--ink)}
+input:focus,select:focus{outline:3px solid var(--soft);border-color:var(--accent)}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.presets{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:8px}
+button{font:inherit;cursor:pointer;border-radius:14px;border:2px solid var(--line);background:var(--card);color:var(--ink);padding:12px 6px;font-weight:800}
+button.active{background:var(--accent);border-color:var(--accent);color:#fff}
+.toggle{display:flex;align-items:center;gap:10px;font-weight:600;margin-top:16px}.toggle input{width:22px;height:22px;accent-color:var(--accent)}
+.result{background:var(--soft);border-radius:16px;padding:18px;margin-top:20px;text-align:center}
+.per{font-size:clamp(36px,10vw,52px);font-weight:900;color:var(--accent2);line-height:1.1}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:14px}
+.stat{background:var(--card);border-radius:12px;padding:10px 4px}.stat b{display:block;font-size:18px}.stat span{color:var(--muted);font-size:13px}
+.copy{width:100%;margin-top:14px;background:var(--ink);color:var(--bg);border-color:var(--ink);padding:14px}
+.note{color:var(--muted);font-size:14px;text-align:center}
+h2{margin-top:32px}details{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin-top:10px}summary{font-weight:800;cursor:pointer}
+.cta-box{text-align:center;border:2px solid var(--accent);border-radius:20px;padding:20px;margin-top:24px;background:var(--card)}
+.cta{display:block;margin-top:12px;background:var(--accent);color:#fff;text-decoration:none;font-weight:700;padding:15px;border-radius:12px}
+footer{text-align:center;color:var(--muted);font-size:13px;margin-top:36px}footer a{color:var(--accent2)}
+.mt-links{margin:22px auto 0;text-align:center;font-size:13px;line-height:1.8;color:var(--muted)}.mt-links a{color:var(--accent2);text-decoration:underline;text-underline-offset:2px}.mt-links span{opacity:.45;margin:0 6px}
+@media(max-width:480px){.stat b{font-size:15px}}
+</style>
+</head>
+<body>
+<header class="mt-bar"><a class="mt-brand" href="index.html"><span class="mt-icon">M</span>Mind Tools</a><a class="mt-all" href="index.html">All free tools →</a></header>
+<div class="wrap">
+<header>
+<h1>🧾 チップ計算・<br>割り勘計算機</h1>
+<p class="sub">海外でチップはいくら？1人あたりいくら？数秒で計算できます。無料・登録不要、入力内容は送信されません。</p>
+</header>
+
+<main class="card">
+<label for="bill">請求額（税抜き）</label>
+<input id="bill" type="number" inputmode="decimal" min="0" step="1" value="12000">
+
+<div class="row">
+<div><label for="tax">税率 % <span style="color:var(--muted);font-weight:400">(任意)</span></label>
+<input id="tax" type="number" inputmode="decimal" min="0" step="0.01" value="0"></div>
+<div><label for="people">割り勘する人数</label>
+<input id="people" type="number" inputmode="numeric" min="1" step="1" value="4"></div>
+</div>
+
+<label>チップ率</label>
+<div class="presets" id="presets"><button type="button" data-tip="10">10%</button><button type="button" data-tip="15" class="active">15%</button><button type="button" data-tip="18">18%</button><button type="button" data-tip="20">20%</button></div>
+<label for="tip">チップ率を自由に入力 %</label>
+<input id="tip" type="number" inputmode="decimal" min="0" step="0.5" value="15">
+
+<div class="row">
+<div><label for="currency">通貨</label>
+<select id="currency"><option value="JPY">¥ JPY（円）</option><option value="USD">$ USD（ドル）</option><option value="EUR">€ EUR（ユーロ）</option><option value="GBP">£ GBP（ポンド）</option></select></div>
+<div><label for="basis">チップの計算基準</label>
+<select id="basis"><option value="pre">税抜き金額</option><option value="post">税込み金額</option></select></div>
+</div>
+
+<label class="toggle"><input type="checkbox" id="roundup"> 1人あたりの金額をきりのよい金額に切り上げる</label>
+
+<div class="result" aria-live="polite">
+<div>1人あたり</div>
+<div class="per" id="perPerson"></div>
+<div class="grid">
+<div class="stat"><b id="tipAmt"></b><span>チップ</span></div>
+<div class="stat"><b id="taxAmt"></b><span>税金</span></div>
+<div class="stat"><b id="totalAmt"></b><span>合計</span></div>
+</div>
+<button class="copy" id="copyBtn" type="button">📋 結果をコピーして共有</button>
+<p class="note" id="copyMsg"></p>
+</div>
+<p class="note">計算はすべてブラウザ内で行われます。入力内容が外部に送信されることはありません。</p>
+</main>
+
+<section>
+<h2>海外のチップ、どう払う？</h2>
+<details open><summary>日本では不要、海外では習慣</summary><p>日本国内ではチップの習慣がなく、料金は表示価格どおりで問題ありません。この計算機は海外旅行や海外でのカード決済など、チップ文化のある国で食事をしたときの目安計算に使ってください。</p></details>
+<details><summary>国ごとの目安</summary><p>アメリカではレストランで税抜き金額の18〜22％が一般的です。ヨーロッパでは国によりますが5〜10％程度、または端数の切り上げが多く、サービス料が含まれている場合もあります。旅行先の慣習を事前に確認しましょう。</p></details>
+<details><summary>税金にチップはかかる？</summary><p>一般的には税抜き金額に対してチップを計算します。税込みで計算したい場合は、上の「チップの計算基準」を切り替えてください。税率がわからないときは0のままでも概算できます。</p></details>
+<details><summary>割り勘をスムーズに</summary><p>合計（請求額＋税金＋チップ）を人数で割るのが基本です。「きりのよい金額に切り上げる」をオンにすると、みんなが払いやすい金額になり、差額は少し多めのチップになります。</p></details>
+</section>
+
+<section class="cta-box">
+<strong>夕食だけでなく、1か月まるごとのコストを把握</strong>
+<p class="note">割り勘はすぐ合意できます。大変なのは残り29日です。<b>2027 Ultimate Life &amp; Finance Reset Bundle</b> には、20ページの予算・支出トラッカー（貯蓄・借金返済トラッカー付き）、固定費・サブスク管理シート、2027年の目標・習慣トラッカーが入っています。印刷できるPDF 3冊、計50ページ、すぐにダウンロードできます。</p>
+<a class="cta" id="cta" href="https://xhakr.gumroad.com/l/2027-life-reset-bundle" target="_blank" rel="noopener">2027 Reset Bundle を見る — $14.99</a>
+<p class="note">デジタルダウンロード（発送なし）。自己管理用のトラッカーであり、財務アドバイスではありません。</p>
+</section>
+
+<footer>
+<p><a href="https://xhakr007-stack.github.io/mind-tools/">Mind Tools の無料ツール一覧</a></p>
+<p>無料チップ・割り勘計算機 · 読み込み後はオフラインでも動作 · 教育・参考用であり、財務・法律・医療に関する助言ではありません。チップの慣習は国やお店によって異なります。</p>
+</footer>
+<p class="mt-links">More from Mind Tools: <a href="index.html">all free tools</a><span>·</span><a href="https://xhakr007-stack.github.io/love-quiz/" target="_blank" rel="noopener">Love Survival Quiz</a><span>·</span><a href="https://xhakr.gumroad.com" target="_blank" rel="noopener">Ebooks &amp; guides</a><br>Free to use, no sign-up, nothing you type leaves your device.</p>
+</div>
+
+<script>
+
+// ==CALC-START==
+function calculateTip(bill, taxPct, tipPct, people, basis, roundUp, decimals){
+  var factor = Math.pow(10, decimals);
+  var billMinor = Math.round(Math.max(0, Number(bill) || 0) * factor);
+  taxPct = Math.max(0, Number(taxPct) || 0);
+  tipPct = Math.max(0, Number(tipPct) || 0);
+  people = Math.max(1, Math.floor(Number(people) || 1));
+  var taxMinor = Math.round(billMinor * taxPct / 100);
+  var tipBaseMinor = basis === 'post' ? billMinor + taxMinor : billMinor;
+  var tipMinor = Math.round(tipBaseMinor * tipPct / 100);
+  var totalMinor = billMinor + taxMinor + tipMinor;
+  var perMinor = Math.round(totalMinor / people);
+  if (roundUp) {
+    var unit = decimals === 0 ? 100 : factor;
+    perMinor = Math.ceil(perMinor / unit) * unit;
+  }
+  return {tax: taxMinor / factor, tip: tipMinor / factor, total: totalMinor / factor, perPerson: perMinor / factor, people: people};
+}
+// ==CALC-END==
+
+if (typeof document !== 'undefined') {
+  var $ = function(id){ return document.getElementById(id); };
+  var LOCALE = 'ja-JP';
+  function decimalsFor(cur) {
+    try { return new Intl.NumberFormat(LOCALE, {style:'currency', currency:cur}).resolvedOptions().maximumFractionDigits; }
+    catch(e) { return 2; }
+  }
+  function fmt(n) {
+    return new Intl.NumberFormat(LOCALE, {style:'currency', currency:$('currency').value}).format(n);
+  }
+  function update(){
+    var r = calculateTip($('bill').value, $('tax').value, $('tip').value, $('people').value, $('basis').value, $('roundup').checked, decimalsFor($('currency').value));
+    $('perPerson').textContent = fmt(r.perPerson);
+    $('tipAmt').textContent = fmt(r.tip);
+    $('taxAmt').textContent = fmt(r.tax);
+    $('totalAmt').textContent = fmt(r.total);
+    document.querySelectorAll('#presets button').forEach(function(b){
+      b.classList.toggle('active', Number(b.dataset.tip) === Number($('tip').value));
+    });
+    return r;
+  }
+  ['bill','tax','people','tip','currency','basis','roundup'].forEach(function(id){
+    $(id).addEventListener('input', update); $(id).addEventListener('change', update);
+  });
+  var ctaEl = document.getElementById('cta');
+  if (ctaEl) ctaEl.addEventListener('click', function(){
+    if (typeof gtag === 'function'){ gtag('event','cta_click',{tool:'tip_calculator_bill_splitter_ja',product:'2027_life_reset_bundle',value:14.99}); }
+  });
+  document.querySelectorAll('#presets button').forEach(function(b){
+    b.addEventListener('click', function(){ $('tip').value = b.dataset.tip; update(); });
+  });
+  $('copyBtn').addEventListener('click', function(){
+    var r = update();
+    var text = '割り勘結果：合計 ' + fmt(r.total) + '（チップ ' + fmt(r.tip) + '）÷ ' + r.people + '人 ＝ 1人 ' + fmt(r.perPerson) + ' 🧾';
+    function done(){ $('copyMsg').textContent = 'コピーしました！グループチャットに貼り付けてください。'; }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(done, function(){ $('copyMsg').textContent = text; });
+    } else { $('copyMsg').textContent = text; }
+  });
+  update();
+}
+</script>
+</body>
+</html>

@@ -25,6 +25,7 @@ mind-tools/
 ├─ 50-30-20-budget-rule-calculator-es.html / -ja.html   Spanish (USD, es-MX) and Japanese (JPY) versions
 ├─ emergency-fund-calculator.html        Emergency fund calculator (3/6/12 month targets, progress bars, months to each goal)
 ├─ tip-calculator-bill-splitter.html     Tip calculator & bill splitter (tip, total, per person, pre/post-tax, round-up)
+├─ tip-calculator-bill-splitter-es.html / -ja.html   Spanish (EUR, es-ES) and Japanese (JPY) versions
 ├─ freelance-hourly-rate-calculator.html Freelance hourly rate calculator (rate, day rate, project price)
 ├─ freelance-rate-revenue-tax-calculator.html Freelance revenue & tax set-aside calculator (gross needed, hourly/day/week/month targets, tax set-aside)
 ├─ freelance-rate-revenue-tax-calculator-es.html / -ja.html   Spanish and Japanese versions
@@ -52,7 +53,7 @@ cannot collide with a tool's own CSS.
 - 50/30/20 budget page → https://xhakr.gumroad.com/l/2027-life-reset-bundle (2027 Reset Bundle CTA)
 - Subscription cost tracker page → https://xhakr.gumroad.com/l/2027-life-reset-bundle (2027 Reset Bundle CTA)
 - Emergency fund calculator page → https://xhakr.gumroad.com/l/2027-life-reset-bundle (2027 Reset Bundle CTA)
-- Tip calculator & bill splitter page → https://xhakr.gumroad.com/l/2027-life-reset-bundle (2027 Reset Bundle CTA)
+- Tip calculator & bill splitter page → https://xhakr.gumroad.com/l/2027-life-reset-bundle (2027 Reset Bundle CTA); its ES/JA versions use the same CTA
 - Debt snowball page → https://xhakr.gumroad.com/l/2027-life-reset-bundle (2027 Reset Bundle CTA)
 - Compound interest (ES/JA) and debt snowball (ES/JA) pages → https://xhakr.gumroad.com/l/2027-life-reset-bundle (2027 Reset Bundle CTA)
 - BMI page → https://xhakr.gumroad.com/l/2027-life-reset-bundle (2027 Reset Bundle CTA)
@@ -80,7 +81,7 @@ Push to `main` of `xhakr007-stack/mind-tools` and keep GitHub Pages on
 - GA4 (`G-XTN2TZX3ZQ`) is on the subscription drain, subscription cost tracker, 50/30/20 budget,
   emergency fund, tip calculator & bill splitter, freelance rate, freelance revenue & tax,
   freelance invoice, debt snowball, BMI and Hangul name pages (the eleven newest tools), plus all
-  eight ES/JA localized pages. The five older pages have no analytics. If you add GA4 or AdSense
+  ten ES/JA localized pages. The five older pages have no analytics. If you add GA4 or AdSense
   to the rest, put the snippet in each page's `</head>` and disclose it in an updated disclaimer.
 - The Hangul name page records `calculator_use`, `style_change`, `theme_change`, `seal_change`,
   `download_card` and `cta_click` (with `pack: hangul_name_pack`) events. It never sends the name

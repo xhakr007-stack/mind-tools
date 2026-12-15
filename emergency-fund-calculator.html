@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Emergency Fund Calculator — How Much to Save and How Long It Takes</title>
+<meta name="description" content="Free emergency fund calculator. Enter your monthly living expenses, current savings, and the amount you can save each month to see your 3, 6, and 12 month targets and how long each takes. No sign-up.">
+<meta name="keywords" content="emergency fund calculator, 3 to 6 months of expenses, how much emergency savings, emergency fund goal, savings timeline">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta name="theme-color" content="#1f7a4d">
+<link rel="canonical" href="https://xhakr007-stack.github.io/mind-tools/emergency-fund-calculator.html">
+<meta property="og:site_name" content="Mind Tools">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Emergency Fund Calculator — How Much to Save and How Long It Takes">
+<meta property="og:description" content="Enter your monthly expenses, current savings and monthly saving amount to see your 3, 6, and 12 month emergency fund targets and the months each one takes.">
+<meta property="og:url" content="https://xhakr007-stack.github.io/mind-tools/emergency-fund-calculator.html">
+<meta property="og:locale" content="en_US">
+<meta property="og:image" content="https://xhakr007-stack.github.io/mind-tools/assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Emergency Fund Calculator">
+<meta name="twitter:description" content="Three, six, or twelve months of expenses — how big is your safety net, and how long until you get there?">
+<meta name="twitter:image" content="https://xhakr007-stack.github.io/mind-tools/assets/og.png">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%235b4bff'/%3E%3Cpath d='M16 7l2.6 5.6 6.1.8-4.5 4.2 1.2 6-5.4-2.9-5.4 2.9 1.2-6L7.3 13.4l6.1-.8z' fill='%23ffffff' opacity='.95'/%3E%3C/svg%3E">
+<!-- Google Analytics 4 -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-XTN2TZX3ZQ"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-XTN2TZX3ZQ');
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Emergency Fund Calculator",
+  "url": "https://xhakr007-stack.github.io/mind-tools/emergency-fund-calculator.html",
+  "applicationCategory": "FinanceApplication",
+  "operatingSystem": "Web",
+  "inLanguage": "en",
+  "description": "Free emergency fund calculator: your 3, 6, and 12 month expense targets from monthly living expenses, current savings, and a monthly saving amount, with progress and months to each goal.",
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
+}
+</script>
+<style>
+:root{--bg:#f6f8f6;--card:#fff;--text:#232b26;--muted:#68736b;--line:#dfe7df;--brand:#1f7a4d;--brand-dark:#17603c;--warn:#b3261e;--shadow:0 4px 18px rgba(30,80,50,.08)}
+@media(prefers-color-scheme:dark){:root{--bg:#121713;--card:#1c231e;--text:#eef4ef;--muted:#a7b3a9;--line:#2e3a31;--brand:#5fce96;--brand-dark:#8fe3b6;--warn:#ff8a80;--shadow:none}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;line-height:1.55}
+.wrap{max-width:680px;margin:0 auto;padding:8px 16px 48px}h1{font-size:1.7rem;line-height:1.2;margin:8px 0}.sub{color:var(--muted);margin:0 0 20px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px;margin-bottom:16px;box-shadow:var(--shadow)}
+.card h2{font-size:1.1rem;margin:0 0 12px}label{display:block;font-weight:600;font-size:.92rem;margin:14px 0 6px}label:first-of-type{margin-top:0}
+.hint{color:var(--muted);font-size:.82rem;font-weight:400}
+.money{position:relative}.money span{position:absolute;left:12px;top:50%;transform:translateY(-50%);color:var(--muted)}
+input{width:100%;font-size:16px;padding:12px 12px 12px 26px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--text);font-family:inherit}
+input:focus,button:focus-visible,a:focus-visible{outline:2px solid var(--brand);outline-offset:2px}
+.goal{border:1px solid var(--line);border-radius:14px;padding:14px;margin-bottom:12px}
+.goal-head{display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap}
+.goal-name{font-weight:700}.goal-amount{font-size:1.5rem;font-weight:800}
+.bar{height:10px;border-radius:6px;background:var(--bg);border:1px solid var(--line);overflow:hidden;margin:10px 0 8px}
+.bar-fill{height:100%;background:var(--brand);border-radius:6px;transition:width .25s ease}
+.detail{font-size:.92rem;color:var(--muted)}.detail.done{color:var(--brand-dark);font-weight:600}
+.note{margin-top:12px}.fine{color:var(--muted);font-size:.78rem;margin-top:16px}
+.faq h2{font-size:1.1rem;margin:0 0 10px}.faq p{margin:0 0 10px}
+footer{text-align:center;color:var(--muted);font-size:13px;margin-top:36px}
+/* Mind Tools chrome — prefixed so it cannot collide with the tool's own CSS */
+.mt-bar{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 16px;background:#0b1020;color:#eef1fb;font:600 13px/1.4 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;letter-spacing:.01em}
+.mt-bar a{color:#eef1fb;text-decoration:none;opacity:.92}
+.mt-bar a:hover{text-decoration:underline;opacity:1}
+.mt-bar .mt-brand{display:inline-flex;align-items:center;gap:8px;font-weight:800}
+.mt-bar .mt-brand i{width:20px;height:20px;border-radius:6px;background:#5b4bff;display:inline-block;position:relative;flex:0 0 auto}
+.mt-bar .mt-brand i::after{content:"";position:absolute;inset:5px;border-radius:2px;background:#fff;opacity:.9}
+.mt-bar .mt-all{font-weight:600;opacity:.72;white-space:nowrap}
+@media(max-width:420px){.mt-bar{font-size:12px}.mt-bar .mt-all{font-size:12px}}
+.mt-related{margin:26px 0 0;padding:14px 16px;background:var(--card);border:1px dashed var(--line);border-radius:14px;color:var(--muted);font-size:14px;line-height:1.75}
+.mt-related a{color:var(--brand-dark);font-weight:700;text-decoration:underline;text-underline-offset:2px}
+.mt-cta{border:2px solid var(--brand);background:var(--card);border-radius:18px;padding:20px;margin-top:18px;text-align:left}
+.mt-cta h2{margin:0 0 8px;font-size:1.15rem}
+.mt-cta p{margin:0 0 14px;font-size:15px}
+.mt-cta .mt-cta-link{display:block;background:var(--brand);color:#fff;text-align:center;text-decoration:none;font-weight:800;padding:15px 14px;border-radius:12px;font-size:16px;line-height:1.35}
+.mt-cta .mt-cta-link:hover{background:var(--brand-dark)}
+@media(prefers-color-scheme:dark){.mt-cta .mt-cta-link{color:#0d1510}}
+.mt-fine{color:var(--muted);font-size:12.5px;margin:10px 0 0;text-align:center}
+.mt-disc{color:var(--muted);font-size:13px;margin:18px 0 0;text-align:center}
+.mt-links{margin:22px auto 0;text-align:center;font-size:13px;line-height:1.8;color:var(--muted)}
+.mt-links a{color:var(--brand-dark);text-decoration:underline;text-underline-offset:2px}
+.mt-links span{opacity:.45;margin:0 6px}
+</style>
+</head>
+<body>
+<div class="mt-bar"><a class="mt-brand" href="index.html"><i aria-hidden="true"></i>Mind Tools</a><a class="mt-all" href="index.html">All free tools →</a></div>
+<main class="wrap">
+<h1>Emergency Fund Calculator</h1>
+<p class="sub">A common rule of thumb is 3 to 6 months of living expenses in reserve — 12 months if your income is irregular. Enter your numbers to see each target and how long it takes to get there.</p>
+
+<section class="card">
+<h2>1. Your numbers</h2>
+<label for="expenses">Monthly living expenses <span class="hint">(rent, food, bills, transport, insurance, minimum payments)</span></label>
+<div class="money"><span>$</span><input id="expenses" type="number" inputmode="decimal" min="0" step="50" value="3000"></div>
+<label for="current">Current emergency savings</label>
+<div class="money"><span>$</span><input id="current" type="number" inputmode="decimal" min="0" step="50" value="4500"></div>
+<label for="monthly">Amount you can save each month</label>
+<div class="money"><span>$</span><input id="monthly" type="number" inputmode="decimal" min="0" step="25" value="400"></div>
+</section>
+
+<section class="card" aria-live="polite">
+<h2>2. Your targets</h2>
+<div id="goals"></div>
+<p class="note" id="msg"></p>
+</section>
+
+<section class="card faq">
+<h2>How much emergency fund is enough?</h2>
+<p><b>Three months</b> is the floor most planners use for a stable salary. <b>Six months</b> is the usual target for a household with one income or a job market you are unsure about. <b>Twelve months</b> suits freelance or commission income, a business you own, or a household where a long gap between paychecks would be hard to absorb.</p>
+<p>The target is built from your <b>essential</b> monthly expenses, not your whole lifestyle: rent or mortgage, food, utilities, transport, insurance, and minimum debt payments. Trim the fun line before you set this number — an emergency fund that ignores reality is either too small to help or too big to reach.</p>
+<p>Timelines here assume the same amount saved every month, with no interest. In practice you will save more in a good month and dip into it in a bad one; the point of the number is to show whether the goal is months away or years away, and what changes it.</p>
+</section>
+
+<p class="mt-related">Make the fund easier to fill: <a href="subscription-cost-tracker.html">see what your subscriptions really cost</a>, <a href="50-30-20-budget-rule-calculator.html">check the savings share of a 50/30/20 month</a>, <a href="debt-snowball-calculator.html">plan the minimum payments that sit inside your expenses</a>, or <a href="freelance-hourly-rate-calculator.html">price the work that refills it</a>.</p>
+
+<section class="mt-cta">
+<h2>A target is a number. A tracker is how you reach it</h2>
+<p>The gap between “I should have six months saved” and actually having it is the month-to-month habit. The <b>2027 Ultimate Life &amp; Finance Reset Bundle</b> includes a 20-page Budget &amp; Spending Tracker with savings and debt payoff trackers, a bills and subscription tracker, and a 2027 Goals &amp; Habits Tracker. 3 printable PDFs, 50 pages, instant download.</p>
+<a class="mt-cta-link" id="cta" href="https://xhakr.gumroad.com/l/2027-life-reset-bundle" target="_blank" rel="noopener">Get the 2027 Reset Bundle — $14.99</a>
+<p class="mt-fine">Digital download, nothing ships. Self-guided tracking workbook, not financial advice.</p>
+</section>
+
+<p class="mt-disc">Your numbers stay in your browser and are never sent or stored. The 3/6/12 month targets are common rules of thumb, not advice for your situation.</p>
+
+<footer>Free emergency fund calculator · Works offline once loaded · For planning only — targets and timelines are estimates.</footer>
+<p class="mt-links">More from Mind Tools: <a href="index.html">all free tools</a><span>·</span><a href="https://xhakr007-stack.github.io/love-quiz/" target="_blank" rel="noopener">Love Survival Quiz</a><span>·</span><a href="https://xhakr.gumroad.com" target="_blank" rel="noopener">Ebooks &amp; guides</a><br>Free to use, no sign-up, nothing you type leaves your device.</p>
+</main>
+<script>
+(function(){
+var $=function(id){return document.getElementById(id);};
+var fmt=new Intl.NumberFormat('en-US',{style:'currency',currency:'USD',maximumFractionDigits:0});
+var tracked=false;
+function track(n,p){try{if(typeof gtag==='function')gtag('event',n,p||{});}catch(e){}}
+function clean(v){var n=parseFloat(v);if(!isFinite(n)||n<0)return 0;return Math.min(n,10000000);}
+function update(fromUser){
+var exp=clean($('expenses').value),cur=clean($('current').value),mon=clean($('monthly').value);
+var months=[3,6,12],box=$('goals');box.textContent='';
+months.forEach(function(m){
+var target=exp*m,remaining=Math.max(0,target-cur);
+var pct=target>0?Math.min(100,cur/target*100):0;
+var goal=document.createElement('div');goal.className='goal';
+var head=document.createElement('div');head.className='goal-head';
+var name=document.createElement('span');name.className='goal-name';name.textContent=m+' months of expenses';
+var amt=document.createElement('span');amt.className='goal-amount';amt.textContent=fmt.format(target);
+head.appendChild(name);head.appendChild(amt);
+var bar=document.createElement('div');bar.className='bar';
+var fill=document.createElement('div');fill.className='bar-fill';fill.style.width=pct+'%';
+bar.appendChild(fill);
+var detail=document.createElement('div');detail.className='detail';
+if(exp<=0){detail.textContent='Enter your monthly expenses to see this target.';}
+else if(remaining<=0){detail.className='detail done';detail.textContent='Done — you already cover '+m+' months ('+Math.round(pct)+'% of target, actually '+(cur/exp).toFixed(1)+' months saved).';}
+else if(mon<=0){detail.textContent=fmt.format(remaining)+' to go ('+Math.round(pct)+'% saved). Add a monthly savings amount to see the timeline.';}
+else{var n=Math.ceil(remaining/mon);detail.textContent=fmt.format(remaining)+' to go ('+Math.round(pct)+'% saved) — about '+n+' month'+(n===1?'':'s')+' at '+fmt.format(mon)+'/month.';}
+goal.appendChild(head);goal.appendChild(bar);goal.appendChild(detail);box.appendChild(goal);
+});
+var msg=$('msg');
+if(exp>0){
+var covered=cur/exp;
+msg.textContent='Right now your savings cover about '+covered.toFixed(1)+' month'+(covered===1?'':'s')+' of expenses.'+(mon>0&&covered<6?' Saving '+fmt.format(mon)+' a month, you reach the 6-month target in about '+Math.ceil(Math.max(0,exp*6-cur)/mon)+' months.':'');
+}else msg.textContent='';
+if(fromUser&&!tracked){tracked=true;track('calculator_use',{tool:'emergency_fund_calculator'});}
+}
+['expenses','current','monthly'].forEach(function(id){$(id).addEventListener('input',function(){update(true);});});
+$('cta').addEventListener('click',function(){track('cta_click',{tool:'emergency_fund_calculator',product:'2027_life_reset_bundle',value:14.99});});
+update(false);
+})();
+</script>
+</body>
+</html>

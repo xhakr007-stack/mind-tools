@@ -1,6 +1,6 @@
 # Mind Tools — free self-tests & calculators
 
-Thirteen small, single-file browser tools with one hub page. Plain HTML/CSS/JS: no build step,
+Fifteen small, single-file browser tools with one hub page. Plain HTML/CSS/JS: no build step,
 no external libraries, no fonts or images fetched at runtime, no accounts, no server — every
 calculation runs inside the visitor's browser.
 
@@ -10,7 +10,7 @@ calculation runs inside the visitor's browser.
 
 ```
 mind-tools/
-├─ index.html                            Hub — thirteen tool cards + "also free" links + disclaimer
+├─ index.html                            Hub — fifteen tool cards + "also free" links + disclaimer
 ├─ red-flag-calculator.html              Dating Red Flag Score (10 questions → 0–100), links to Gumroad + Love Survival Quiz
 ├─ compound-interest-fire-calculator.html Compound interest & FIRE calculator (chart, table, CSV)
 ├─ compound-interest-calculator-es.html / -ja.html   Spanish (USD, es-MX) and Japanese (JPY) versions of the compound interest calculator
@@ -18,8 +18,10 @@ mind-tools/
 ├─ reaction-time-brain-age-test.html     Reaction time & brain age test (5 rounds)
 ├─ english-typing-speed-test.html        English typing speed test (WPM + accuracy)
 ├─ subscription-drain-calculator.html    Subscription drain calculator (yearly leak, 5-year, 10-year at 7%)
+├─ subscription-cost-tracker.html        Subscription cost tracker (monthly/yearly total, cancel-to-save for 1 and 5 years)
 ├─ 50-30-20-budget-rule-calculator.html  50/30/20 budget rule calculator (needs/wants/savings vs actual, yearly view)
 ├─ 50-30-20-budget-rule-calculator-es.html / -ja.html   Spanish (USD, es-MX) and Japanese (JPY) versions
+├─ emergency-fund-calculator.html        Emergency fund calculator (3/6/12 month targets, progress bars, months to each goal)
 ├─ tip-calculator-bill-splitter.html     Tip calculator & bill splitter (tip, total, per person, pre/post-tax, round-up)
 ├─ freelance-hourly-rate-calculator.html Freelance hourly rate calculator (rate, day rate, project price)
 ├─ freelance-rate-revenue-tax-calculator.html Freelance revenue & tax set-aside calculator (gross needed, hourly/day/week/month targets, tax set-aside)
@@ -46,6 +48,8 @@ cannot collide with a tool's own CSS.
 - Freelance invoice page → https://xhakr.gumroad.com (2027 Solo Business AI OS bundle CTA)
 - Freelance revenue & tax page → https://xhakr.gumroad.com/l/2027-solo-business-ai-os (2027 Solo Business AI OS, $49)
 - 50/30/20 budget page → https://xhakr.gumroad.com/l/2027-life-reset-bundle (2027 Reset Bundle CTA)
+- Subscription cost tracker page → https://xhakr.gumroad.com/l/2027-life-reset-bundle (2027 Reset Bundle CTA)
+- Emergency fund calculator page → https://xhakr.gumroad.com/l/2027-life-reset-bundle (2027 Reset Bundle CTA)
 - Tip calculator & bill splitter page → https://xhakr.gumroad.com/l/2027-life-reset-bundle (2027 Reset Bundle CTA)
 - Debt snowball page → https://xhakr.gumroad.com/l/2027-life-reset-bundle (2027 Reset Bundle CTA)
 - Compound interest (ES/JA) and debt snowball (ES/JA) pages → https://xhakr.gumroad.com/l/2027-life-reset-bundle (2027 Reset Bundle CTA)
@@ -69,8 +73,9 @@ Push to `main` of `xhakr007-stack/mind-tools` and keep GitHub Pages on
 
 - The quiz, tests, and calculators are educational / self-reflection tools, not medical,
   financial, or psychological advice. Disclaimers are in each page footer.
-- GA4 (`G-XTN2TZX3ZQ`) is on the subscription drain, 50/30/20 budget, tip calculator & bill splitter, freelance rate, freelance revenue & tax,
-  freelance invoice, debt snowball and BMI pages (the eight newest tools), plus all eight ES/JA localized
+- GA4 (`G-XTN2TZX3ZQ`) is on the subscription drain, subscription cost tracker, 50/30/20 budget,
+  emergency fund, tip calculator & bill splitter, freelance rate, freelance revenue & tax,
+  freelance invoice, debt snowball and BMI pages (the ten newest tools), plus all eight ES/JA localized
   pages. The five older pages have no
   analytics. If you
   add GA4 or AdSense to the rest, put the snippet in each page's `</head>` and disclose it in an

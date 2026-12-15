@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Subscription Cost Tracker — See What Your Subscriptions Really Cost</title>
+<meta name="description" content="Free subscription cost tracker. Add your monthly subscriptions, see your monthly and yearly total, then tick the ones you could cancel to see the yearly and 5-year savings. No sign-up.">
+<meta name="keywords" content="subscription cost tracker, subscription calculator, monthly subscriptions total, cancel subscriptions savings, subscription budget">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta name="theme-color" content="#1f7a4d">
+<link rel="canonical" href="https://xhakr007-stack.github.io/mind-tools/subscription-cost-tracker.html">
+<meta property="og:site_name" content="Mind Tools">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Subscription Cost Tracker — See What Your Subscriptions Really Cost">
+<meta property="og:description" content="Add every subscription you pay for, see the real monthly and yearly total, and tick the ones you could cancel to see what you would save over one year and five years.">
+<meta property="og:url" content="https://xhakr007-stack.github.io/mind-tools/subscription-cost-tracker.html">
+<meta property="og:locale" content="en_US">
+<meta property="og:image" content="https://xhakr007-stack.github.io/mind-tools/assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Subscription Cost Tracker">
+<meta name="twitter:description" content="What do your subscriptions actually cost you a year? Add them up, tick what you barely use, see the savings.">
+<meta name="twitter:image" content="https://xhakr007-stack.github.io/mind-tools/assets/og.png">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%235b4bff'/%3E%3Cpath d='M16 7l2.6 5.6 6.1.8-4.5 4.2 1.2 6-5.4-2.9-5.4 2.9 1.2-6L7.3 13.4l6.1-.8z' fill='%23ffffff' opacity='.95'/%3E%3C/svg%3E">
+<!-- Google Analytics 4 -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-XTN2TZX3ZQ"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-XTN2TZX3ZQ');
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Subscription Cost Tracker",
+  "url": "https://xhakr007-stack.github.io/mind-tools/subscription-cost-tracker.html",
+  "applicationCategory": "FinanceApplication",
+  "operatingSystem": "Web",
+  "inLanguage": "en",
+  "description": "Free subscription cost tracker: list your monthly subscriptions to see the monthly and yearly total, and the yearly and five-year savings from cancelling the ones you tick.",
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
+}
+</script>
+<style>
+:root{--bg:#f6f8f6;--card:#fff;--text:#232b26;--muted:#68736b;--line:#dfe7df;--brand:#1f7a4d;--brand-dark:#17603c;--warn:#b3261e;--shadow:0 4px 18px rgba(30,80,50,.08)}
+@media(prefers-color-scheme:dark){:root{--bg:#121713;--card:#1c231e;--text:#eef4ef;--muted:#a7b3a9;--line:#2e3a31;--brand:#5fce96;--brand-dark:#8fe3b6;--warn:#ff8a80;--shadow:none}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;line-height:1.55}
+.wrap{max-width:680px;margin:0 auto;padding:8px 16px 48px}h1{font-size:1.7rem;line-height:1.2;margin:8px 0}.sub{color:var(--muted);margin:0 0 20px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px;margin-bottom:16px;box-shadow:var(--shadow)}
+.card h2{font-size:1.1rem;margin:0 0 12px}.hint{color:var(--muted);font-size:.85rem}
+.row{display:grid;grid-template-columns:auto 1fr 110px auto;gap:8px;align-items:center;margin-bottom:10px}
+@media(max-width:520px){.row{grid-template-columns:auto 1fr 90px auto}}
+.row input[type=checkbox]{width:22px;height:22px;accent-color:var(--brand)}
+.row.off input[type=text]{text-decoration:line-through;color:var(--muted)}
+input{width:100%;font-size:16px;padding:11px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--text);font-family:inherit}
+input:focus,button:focus-visible,a:focus-visible{outline:2px solid var(--brand);outline-offset:2px}
+.money{position:relative}.money span{position:absolute;left:10px;top:50%;transform:translateY(-50%);color:var(--muted)}.money input{padding-left:24px}
+.del{background:none;border:1px solid var(--line);border-radius:10px;color:var(--warn);font-size:1rem;padding:10px 12px;cursor:pointer}
+.add{width:100%;background:none;border:1px dashed var(--brand);color:var(--brand-dark);border-radius:10px;padding:12px;font-size:1rem;font-weight:600;cursor:pointer;margin-top:4px}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:10px}@media(max-width:520px){.stats{grid-template-columns:1fr}}
+.stat{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:12px}.stat b{display:block;font-size:1.35rem}.stat small{color:var(--muted)}
+.stat.save b{color:var(--brand-dark)}.note{margin-top:12px}.fine{color:var(--muted);font-size:.78rem;margin-top:16px}
+.faq h2{font-size:1.1rem;margin:0 0 10px}.faq p{margin:0 0 10px}
+footer{text-align:center;color:var(--muted);font-size:13px;margin-top:36px}
+/* Mind Tools chrome — prefixed so it cannot collide with the tool's own CSS */
+.mt-bar{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 16px;background:#0b1020;color:#eef1fb;font:600 13px/1.4 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;letter-spacing:.01em}
+.mt-bar a{color:#eef1fb;text-decoration:none;opacity:.92}
+.mt-bar a:hover{text-decoration:underline;opacity:1}
+.mt-bar .mt-brand{display:inline-flex;align-items:center;gap:8px;font-weight:800}
+.mt-bar .mt-brand i{width:20px;height:20px;border-radius:6px;background:#5b4bff;display:inline-block;position:relative;flex:0 0 auto}
+.mt-bar .mt-brand i::after{content:"";position:absolute;inset:5px;border-radius:2px;background:#fff;opacity:.9}
+.mt-bar .mt-all{font-weight:600;opacity:.72;white-space:nowrap}
+@media(max-width:420px){.mt-bar{font-size:12px}.mt-bar .mt-all{font-size:12px}}
+.mt-related{margin:26px 0 0;padding:14px 16px;background:var(--card);border:1px dashed var(--line);border-radius:14px;color:var(--muted);font-size:14px;line-height:1.75}
+.mt-related a{color:var(--brand-dark);font-weight:700;text-decoration:underline;text-underline-offset:2px}
+.mt-cta{border:2px solid var(--brand);background:var(--card);border-radius:18px;padding:20px;margin-top:18px;text-align:left}
+.mt-cta h2{margin:0 0 8px;font-size:1.15rem}
+.mt-cta p{margin:0 0 14px;font-size:15px}
+.mt-cta .mt-cta-link{display:block;background:var(--brand);color:#fff;text-align:center;text-decoration:none;font-weight:800;padding:15px 14px;border-radius:12px;font-size:16px;line-height:1.35}
+.mt-cta .mt-cta-link:hover{background:var(--brand-dark)}
+@media(prefers-color-scheme:dark){.mt-cta .mt-cta-link{color:#0d1510}}
+.mt-fine{color:var(--muted);font-size:12.5px;margin:10px 0 0;text-align:center}
+.mt-disc{color:var(--muted);font-size:13px;margin:18px 0 0;text-align:center}
+.mt-links{margin:22px auto 0;text-align:center;font-size:13px;line-height:1.8;color:var(--muted)}
+.mt-links a{color:var(--brand-dark);text-decoration:underline;text-underline-offset:2px}
+.mt-links span{opacity:.45;margin:0 6px}
+</style>
+</head>
+<body>
+<div class="mt-bar"><a class="mt-brand" href="index.html"><i aria-hidden="true"></i>Mind Tools</a><a class="mt-all" href="index.html">All free tools →</a></div>
+<main class="wrap">
+<h1>Subscription Cost Tracker</h1>
+<p class="sub">Add every subscription you pay for, see the real monthly and yearly total, then tick the ones you could cancel to see how much you would save over one year and five years.</p>
+
+<section class="card">
+<h2>1. Your subscriptions</h2>
+<p class="hint">Tick a subscription to mark it for cancellation. Edit any name or price.</p>
+<div id="rows"></div>
+<button type="button" class="add" id="addBtn">+ Add subscription</button>
+</section>
+
+<section class="card" aria-live="polite">
+<h2>2. Your totals &amp; savings</h2>
+<div class="stats">
+<div class="stat"><small>Total per month</small><b id="totMonth">$0</b></div>
+<div class="stat"><small>Total per year</small><b id="totYear">$0</b></div>
+<div class="stat save"><small>If you cancel ticked items: save per year</small><b id="saveYear">$0</b></div>
+<div class="stat save"><small>Save over 5 years</small><b id="save5">$0</b></div>
+</div>
+<p class="note" id="msg"></p>
+</section>
+
+<section class="card faq">
+<h2>How the numbers are worked out</h2>
+<p><b>Monthly total</b> is the sum of every price in the list. <b>Yearly total</b> is that sum × 12, because a monthly price is what you pay every month of the year. The savings figures multiply only the items you tick, so tick the ones you actually would cancel — not everything that feels expensive.</p>
+<p>Annual plans are cheapest to enter as <b>price ÷ 12</b>, so the list stays monthly and every total stays comparable. Put the real number in even for the ones you share with someone; you can note the split in the name field (for example “Family plan – my half”).</p>
+<p>Prices change, and this tracker assumes they do not. Use it as a picture of the commitment you have already signed up to, then look at what the total would do for your budget, your debt, or your emergency savings.</p>
+</section>
+
+<p class="mt-related">Running the rest of the picture: <a href="50-30-20-budget-rule-calculator.html">see where this total lands in a 50/30/20 month</a>, <a href="subscription-drain-calculator.html">check which subscriptions you barely use</a>, <a href="emergency-fund-calculator.html">turn the savings into an emergency fund</a>, or <a href="debt-snowball-calculator.html">put the difference toward debt</a>.</p>
+
+<section class="mt-cta">
+<h2>Turn the total into a plan you can follow</h2>
+<p>A yearly total is a number. The next step is a month you can actually see. The <b>2027 Ultimate Life &amp; Finance Reset Bundle</b> includes a 20-page Budget &amp; Spending Tracker with savings and debt payoff trackers, a bills and subscription tracker, and a 2027 Goals &amp; Habits Tracker. 3 printable PDFs, 50 pages, instant download.</p>
+<a class="mt-cta-link" id="cta" href="https://xhakr.gumroad.com/l/2027-life-reset-bundle" target="_blank" rel="noopener">Get the 2027 Reset Bundle — $14.99</a>
+<p class="mt-fine">Digital download, nothing ships. Self-guided tracking workbook, not financial advice.</p>
+</section>
+
+<p class="mt-disc">Your numbers stay in your browser and are never sent or stored. This tracker illustrates the arithmetic of the prices you enter; it is not financial advice.</p>
+
+<footer>Free subscription cost tracker · Works offline once loaded · Prices stay as you enter them, with no interest or price changes assumed.</footer>
+<p class="mt-links">More from Mind Tools: <a href="index.html">all free tools</a><span>·</span><a href="https://xhakr007-stack.github.io/love-quiz/" target="_blank" rel="noopener">Love Survival Quiz</a><span>·</span><a href="https://xhakr.gumroad.com" target="_blank" rel="noopener">Ebooks &amp; guides</a><br>Free to use, no sign-up, nothing you type leaves your device.</p>
+</main>
+<script>
+(function(){
+var PRESETS=[['Netflix',15.49],['Spotify',11.99],['Cloud storage',2.99],['Gym membership',40],['Software / apps',9.99]];
+var rows=[],nextId=1,tracked=false;
+var $=function(id){return document.getElementById(id);};
+var fmt=new Intl.NumberFormat('en-US',{style:'currency',currency:'USD',maximumFractionDigits:0});
+var fmt2=new Intl.NumberFormat('en-US',{style:'currency',currency:'USD',minimumFractionDigits:2,maximumFractionDigits:2});
+function track(n,p){try{if(typeof gtag==='function')gtag('event',n,p||{});}catch(e){}}
+function clean(v){var n=parseFloat(v);if(!isFinite(n)||n<0)return 0;return Math.min(n,100000);}
+PRESETS.forEach(function(p){rows.push({id:nextId++,name:p[0],price:p[1],cancel:false});});
+function render(){
+var box=$('rows');box.textContent='';
+rows.forEach(function(r){
+var row=document.createElement('div');row.className='row'+(r.cancel?' off':'');
+var cb=document.createElement('input');cb.type='checkbox';cb.checked=r.cancel;cb.setAttribute('aria-label','Mark '+r.name+' for cancellation');
+cb.addEventListener('change',function(){r.cancel=cb.checked;row.className='row'+(r.cancel?' off':'');update(true);});
+var name=document.createElement('input');name.type='text';name.value=r.name;name.maxLength=50;name.setAttribute('aria-label','Subscription name');
+name.addEventListener('input',function(){r.name=name.value;});
+var m=document.createElement('div');m.className='money';var s=document.createElement('span');s.textContent='$';
+var price=document.createElement('input');price.type='number';price.inputMode='decimal';price.min='0';price.step='0.01';price.value=r.price;price.setAttribute('aria-label','Monthly price');
+price.addEventListener('input',function(){r.price=clean(price.value);update(true);});
+m.appendChild(s);m.appendChild(price);
+var del=document.createElement('button');del.type='button';del.className='del';del.textContent='✕';del.setAttribute('aria-label','Remove '+r.name);
+del.addEventListener('click',function(){rows=rows.filter(function(x){return x.id!==r.id;});render();update(true);});
+row.appendChild(cb);row.appendChild(name);row.appendChild(m);row.appendChild(del);box.appendChild(row);
+});
+}
+function update(fromUser){
+var tot=0,cut=0,cutCount=0;
+rows.forEach(function(r){tot+=r.price;if(r.cancel){cut+=r.price;cutCount++;}});
+$('totMonth').textContent=fmt2.format(tot);
+$('totYear').textContent=fmt.format(tot*12);
+$('saveYear').textContent=fmt.format(cut*12);
+$('save5').textContent=fmt.format(cut*60);
+var msg=$('msg');
+if(rows.length===0)msg.textContent='Add a subscription above to see your totals.';
+else if(cutCount===0)msg.textContent='You pay '+fmt.format(tot*12)+' a year across '+rows.length+' subscription'+(rows.length===1?'':'s')+'. Tick anything you barely use to see the savings.';
+else msg.textContent='Cancelling '+cutCount+' subscription'+(cutCount===1?'':'s')+' saves '+fmt2.format(cut)+' a month — '+fmt.format(cut*12)+' a year, and '+fmt.format(cut*60)+' over five years if prices stayed the same.';
+if(fromUser&&!tracked){tracked=true;track('calculator_use',{tool:'subscription_cost_tracker'});}
+}
+$('addBtn').addEventListener('click',function(){rows.push({id:nextId++,name:'New subscription',price:0,cancel:false});render();update(true);});
+$('cta').addEventListener('click',function(){track('cta_click',{tool:'subscription_cost_tracker',product:'2027_life_reset_bundle',value:14.99});});
+render();update(false);
+})();
+</script>
+</body>
+</html>

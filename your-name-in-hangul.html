@@ -863,6 +863,7 @@ function drawCard(){
   var longest = 0;
   words.forEach(function(w){ if(w.length > longest) longest = w.length; });
   var size = byLen[longest] || 96;
+  if(state.style === 'brush') size = Math.round(size * 1.22);
   if(words.length > 1) size = Math.max(110, Math.round(size * 0.8));
   var nameCx = words.length > 1 ? 800 : (state.style === 'modern' ? 782 : 798);
   var fam = FAMS[state.style].name;

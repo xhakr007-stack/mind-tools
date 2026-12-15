@@ -1,0 +1,424 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#084b43">
+<title>Busan &amp; Gyeongju — Map Companion</title>
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+<style>
+:root{
+  --ink:#1b2430; --muted:#5f6b78; --line:#e2e7eb; --teal:#0d6e63; --teal-d:#084b43;
+  --terra:#b4552d; --sand:#f7f1e6; --cream:#fdfaf4;
+}
+*{ box-sizing:border-box; -webkit-tap-highlight-color:transparent; }
+html,body{ margin:0; padding:0; height:100%; }
+body{ display:flex; flex-direction:column; overflow:hidden; }
+body{
+  font-family:"Noto Sans CJK KR","Noto Sans KR","Apple SD Gothic Neo","Malgun Gothic","Noto Sans",system-ui,-apple-system,sans-serif;
+  color:var(--ink); background:var(--cream); font-size:15px; line-height:1.5;
+}
+.k{ font-family:"Noto Sans CJK KR","Noto Sans KR","Apple SD Gothic Neo","Malgun Gothic",sans-serif; }
+header{
+  position:sticky; top:0; z-index:900; background:var(--teal-d); color:#fff;
+  padding:calc(10px + env(safe-area-inset-top)) 16px 0;
+}
+header .hd{ display:flex; align-items:baseline; justify-content:space-between; gap:10px; }
+header h1{ font-size:15px; margin:0; letter-spacing:.02em; font-weight:700; }
+header .sub{ font-size:11px; opacity:.75; letter-spacing:.12em; text-transform:uppercase; }
+nav{ display:flex; gap:4px; margin-top:10px; }
+nav button{
+  flex:1; border:0; background:transparent; color:#cfe0da; font:inherit; font-size:12.5px;
+  padding:10px 4px 12px; border-radius:8px 8px 0 0; cursor:pointer; letter-spacing:.02em;
+}
+nav button[aria-selected="true"]{ background:var(--cream); color:var(--teal-d); font-weight:700; }
+main{ flex:1; min-height:0; overflow:auto; -webkit-overflow-scrolling:touch; }
+#p-map{ height:100%; }
+#p-map > div{ height:100%; }
+.panel{ display:none; }
+.panel.on{ display:block; }
+
+/* map */
+#map{ height:100%; background:#e8eeec; }
+.leaflet-popup-content{ margin:14px 16px 16px; }
+.pop-name{ font-size:19px; font-weight:800; letter-spacing:-.01em; }
+.pop-en{ font-size:12.5px; color:var(--muted); font-style:italic; margin-top:2px; }
+.pop-cat{ display:inline-block; font-size:10.5px; letter-spacing:.1em; text-transform:uppercase;
+  color:var(--terra); margin:10px 0 6px; }
+.pop-order{ background:#fffdf7; border:1.5px solid var(--ink); border-radius:8px; padding:10px 12px; margin:8px 0 10px; }
+.pop-order .ko{ font-size:16px; font-weight:800; line-height:1.4; }
+.pop-order .rom{ font-size:11.5px; color:var(--muted); font-style:italic; margin-top:3px; }
+.pop-order .en{ font-size:12px; color:#33414f; }
+.pop-row{ display:flex; gap:8px; font-size:12.5px; padding:4px 0; border-bottom:1px solid var(--line); }
+.pop-row b{ flex:0 0 74px; color:var(--muted); font-weight:600; font-size:11px; letter-spacing:.04em; text-transform:uppercase; padding-top:2px; }
+.pop-links{ display:flex; gap:6px; margin-top:10px; }
+.pop-links a, .pop-links button{
+  flex:1; text-align:center; text-decoration:none; font-size:12.5px; padding:9px 6px;
+  border-radius:8px; border:1px solid var(--teal); color:var(--teal); background:#fff; cursor:pointer;
+}
+.pop-links a.pri{ background:var(--teal); color:#fff; }
+.pin{
+  width:26px; height:26px; border-radius:50%; background:var(--teal); color:#fff;
+  display:flex; align-items:center; justify-content:center; font-size:12px; font-weight:700;
+  border:2px solid #fff; box-shadow:0 1px 4px rgba(0,0,0,.35);
+}
+.pin.gy{ background:var(--terra); }
+.mapbar{
+  position:absolute; z-index:800; left:12px; right:12px; bottom:calc(16px + env(safe-area-inset-bottom));
+  display:flex; gap:8px;
+}
+.mapbar button{
+  flex:1; font:inherit; font-size:13px; padding:11px 8px; border-radius:999px; border:1px solid rgba(0,0,0,.08);
+  background:rgba(255,255,255,.96); color:var(--ink); box-shadow:0 2px 10px rgba(0,0,0,.12); cursor:pointer;
+}
+.mapbar button.on{ background:var(--teal-d); color:#fff; }
+.legend{ position:absolute; z-index:600; right:12px; top:12px; max-width:62%; pointer-events:none; background:rgba(255,255,255,.92);
+  border-radius:8px; padding:6px 10px; font-size:11.5px; color:var(--muted); box-shadow:0 1px 6px rgba(0,0,0,.1); }
+
+/* cards */
+.wrap{ padding:16px; }
+.intro{ font-size:13.5px; color:#3b4a59; margin:0 0 14px; line-height:1.6; }
+.grid{ display:grid; grid-template-columns:1fr; gap:10px; }
+@media(min-width:620px){ .grid{ grid-template-columns:1fr 1fr; } }
+.kcard{
+  text-align:left; border:1.5px solid var(--ink); background:#fff; border-radius:12px;
+  padding:14px 15px; display:flex; flex-direction:column; gap:4px; cursor:pointer; font:inherit;
+}
+.kcard .kn{ font-size:10px; letter-spacing:.14em; text-transform:uppercase; color:var(--terra); }
+.kcard .kko{ font-size:17px; font-weight:800; line-height:1.4; margin-top:2px; }
+.kcard .krom{ font-size:12px; color:var(--muted); font-style:italic; }
+.kcard .ken{ font-size:12.5px; color:#33414f; }
+
+/* full screen card */
+#big{
+  position:fixed; inset:0; z-index:2000; background:#0b1512; color:#fff; display:none;
+  flex-direction:column; justify-content:center; padding:24px; text-align:left;
+}
+#big.on{ display:flex; }
+#big .bko{ font-size:clamp(26px,7.6vw,54px); font-weight:800; line-height:1.35; letter-spacing:-.01em; }
+#big .brom{ font-size:clamp(14px,3.4vw,22px); color:#a9c4bb; font-style:italic; margin-top:14px; }
+#big .ben{ font-size:clamp(14px,3.4vw,22px); color:#e7efe9; margin-top:10px; }
+#big .bclose{ position:absolute; top:18px; right:18px; background:transparent; border:1px solid #3c5750;
+  color:#cfe0da; border-radius:999px; padding:10px 16px; font:inherit; font-size:14px; }
+
+/* checklist */
+.cl{ margin-bottom:6px; }
+.cl-row{ display:flex; align-items:flex-start; gap:10px; padding:11px 0; border-bottom:1px solid var(--line); }
+.cl-row input{ width:20px; height:20px; margin-top:1px; accent-color:var(--teal); flex:0 0 auto; }
+.cl-t{ flex:1; font-size:14px; }
+.cl-n{ font-size:11px; color:var(--muted); flex:0 0 auto; padding-top:3px; }
+h3{ font-size:11px; letter-spacing:.16em; text-transform:uppercase; color:var(--terra); margin:22px 0 4px; }
+h3:first-of-type{ margin-top:4px; }
+footer{ padding:26px 16px 40px; font-size:11px; color:#93a0ac; line-height:1.7; }
+</style>
+</head>
+<body>
+<header>
+  <div class="hd">
+    <h1>Busan &amp; Gyeongju</h1>
+    <div class="sub">Map companion</div>
+  </div>
+  <nav role="tablist">
+    <button role="tab" aria-selected="true" data-p="map">Map · 지도</button>
+    <button role="tab" aria-selected="false" data-p="cards">Cards · 카드</button>
+    <button role="tab" aria-selected="false" data-p="check">Checklist</button>
+  </nav>
+</header>
+
+<main>
+  <section class="panel on" id="p-map">
+    <div style="position:relative">
+      <div id="map"></div>
+      <div class="legend" id="legend">Green: Busan · Terracotta: Gyeongju<br>Tap a pin · pinch to separate pins</div>
+      <div class="mapbar">
+        <button data-city="all" class="on">All 14</button>
+        <button data-city="Busan">Busan 8</button>
+        <button data-city="Gyeongju">Gyeongju 6</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="panel" id="p-cards">
+    <div class="wrap">
+      <p class="intro">Tap any card to show it full screen. Point at the Korean, not the English —
+        the Korean is what makes staff act. Works offline once this page has loaded.</p>
+      <div class="grid">
+    <button class="kcard" data-i="0">
+      <span class="kn">01 · Allergy · nuts</span>
+      <span class="kko">저는 땅콩이랑 견과류 알레르기가 있어요. 이 음식에 들어가나요?</span>
+      <span class="krom">Jeoneun ttangkong-irang gyeongwaryu allyeoreugi isseoyo. I eumsige deureoganayo?</span>
+      <span class="ken">I am allergic to peanuts and nuts. Does this dish contain them?</span>
+    </button>
+    <button class="kcard" data-i="1">
+      <span class="kn">02 · Allergy · shellfish</span>
+      <span class="kko">저는 조개랑 새우 알레르기가 있어요. 빼 주실 수 있어요?</span>
+      <span class="krom">Jeoneun jogae-rang saeu allyeoreugi isseoyo. Ppa jusil su isseoyo?</span>
+      <span class="ken">I am allergic to shellfish and shrimp. Could you leave them out?</span>
+    </button>
+    <button class="kcard" data-i="2">
+      <span class="kn">03 · Not spicy</span>
+      <span class="kko">많이 맵지 않게 해 주세요.</span>
+      <span class="krom">Mani maepji anke hae juseyo.</span>
+      <span class="ken">Not very spicy, please.</span>
+    </button>
+    <button class="kcard" data-i="3">
+      <span class="kn">04 · No chilli at all</span>
+      <span class="kko">하나도 맵지 않게 해 주세요. 고추 빼 주세요.</span>
+      <span class="krom">Hanado maepji anke hae juseyo. Gochu ppa juseyo.</span>
+      <span class="ken">Not spicy at all, please. No chilli.</span>
+    </button>
+    <button class="kcard" data-i="4">
+      <span class="kn">05 · Eating alone</span>
+      <span class="kko">혼자 왔어요. 한 명 자리 있나요?</span>
+      <span class="krom">Honja wasseoyo. Han myeong jari innayo?</span>
+      <span class="ken">I&#x27;m on my own. Is there a seat for one?</span>
+    </button>
+    <button class="kcard" data-i="5">
+      <span class="kn">06 · One portion</span>
+      <span class="kko">한 인분만 주문할 수 있어요?</span>
+      <span class="krom">Han inbun-man jumunhal su isseoyo?</span>
+      <span class="ken">Can I order just one portion?</span>
+    </button>
+    <button class="kcard" data-i="6">
+      <span class="kn">07 · Rice separately</span>
+      <span class="kko">밥은 따로 주세요.</span>
+      <span class="krom">Babeun ttaro juseyo.</span>
+      <span class="ken">Rice on the side, please.</span>
+    </button>
+    <button class="kcard" data-i="7">
+      <span class="kn">08 · Extra rice</span>
+      <span class="kko">공기밥 하나 더 주세요.</span>
+      <span class="krom">Gonggibap hana deo juseyo.</span>
+      <span class="ken">One more bowl of rice, please.</span>
+    </button>
+    <button class="kcard" data-i="8">
+      <span class="kn">09 · Water</span>
+      <span class="kko">물 좀 주세요.</span>
+      <span class="krom">Mul jom juseyo.</span>
+      <span class="ken">Some water, please.</span>
+    </button>
+    <button class="kcard" data-i="9">
+      <span class="kn">10 · The bill</span>
+      <span class="kko">계산해 주세요.</span>
+      <span class="krom">Gyesanhae juseyo.</span>
+      <span class="ken">The bill, please.</span>
+    </button>
+    <button class="kcard" data-i="10">
+      <span class="kn">11 · Card refused</span>
+      <span class="kko">카드가 안 돼요. 현금으로 낼게요. 근처에 ATM 있어요?</span>
+      <span class="krom">Kadeu-ga an dwae. Hyeongeum-euro naelgeyo. Geuncheoe ATM isseoyo?</span>
+      <span class="ken">My card isn&#x27;t working. I&#x27;ll pay cash. Is there an ATM nearby?</span>
+    </button>
+    <button class="kcard" data-i="11">
+      <span class="kn">12 · No pork</span>
+      <span class="kko">저는 돼지고기를 안 먹어요. 돼지고기 없이 만들 수 있어요?</span>
+      <span class="krom">Jeoneun dwaeji-gogireul an meogeoyo. Dwaeji-gogi eopsi mandeul su isseoyo?</span>
+      <span class="ken">I don&#x27;t eat pork. Can it be made without pork?</span>
+    </button>
+    <button class="kcard" data-i="12">
+      <span class="kn">13 · Vegetarian</span>
+      <span class="kko">저는 채식만 해요. 고기랑 해산물은 빼 주세요.</span>
+      <span class="krom">Jeoneun chaesik-man haeyo. Gogi-rang haesanmureun ppa juseyo.</span>
+      <span class="ken">I only eat vegetables. No meat, no seafood.</span>
+    </button>
+    <button class="kcard" data-i="13">
+      <span class="kn">14 · Takeaway</span>
+      <span class="kko">포장해 주세요.</span>
+      <span class="krom">Pojanghae juseyo.</span>
+      <span class="ken">Takeaway, please.</span>
+    </button>
+    <button class="kcard" data-i="14">
+      <span class="kn">15 · Waiting list</span>
+      <span class="kko">대기 명단에 이름 올려 주세요.</span>
+      <span class="krom">Daegi myeongdane ireum ollyeo juseyo.</span>
+      <span class="ken">Please put my name on the waiting list.</span>
+    </button>
+    <button class="kcard" data-i="15">
+      <span class="kn">16 · Reservation</span>
+      <span class="kko">예약하고 싶어요. 두 명, 오늘 저녁 일곱 시요.</span>
+      <span class="krom">Yeyakhago sipeoyo. Du myeong, oneul jeonyeok ilgop siyo.</span>
+      <span class="ken">I&#x27;d like to book: two people, seven tonight.</span>
+    </button>
+    <button class="kcard" data-i="16">
+      <span class="kn">17 · Restroom</span>
+      <span class="kko">화장실이 어디예요?</span>
+      <span class="krom">Hwajangsiri eodiyeyo?</span>
+      <span class="ken">Where is the restroom?</span>
+    </button>
+    <button class="kcard" data-i="17">
+      <span class="kn">18 · Wi-Fi</span>
+      <span class="kko">와이파이 비밀번호가 뭐예요?</span>
+      <span class="krom">Waipai bimilbeonhoga mwoyeyo?</span>
+      <span class="ken">What&#x27;s the Wi-Fi password?</span>
+    </button>
+    <button class="kcard" data-i="18">
+      <span class="kn">19 · Tax refund</span>
+      <span class="kko">택스 리펀드 되나요? 여권 여기 있어요.</span>
+      <span class="krom">Taeksu ripeondeu doenayo? Yeogwon yeogi isseoyo.</span>
+      <span class="ken">Do you do tax refunds? Here is my passport.</span>
+    </button>
+    <button class="kcard" data-i="19">
+      <span class="kn">20 · Taxi address</span>
+      <span class="kko">이 주소로 가 주세요.</span>
+      <span class="krom">I juso-ro ga juseyo.</span>
+      <span class="ken">To this address, please.</span>
+    </button>
+    <button class="kcard" data-i="20">
+      <span class="kn">21 · Stop here</span>
+      <span class="kko">여기서 세워 주세요.</span>
+      <span class="krom">Yeogiseo sewo juseyo.</span>
+      <span class="ken">Please stop here.</span>
+    </button>
+    <button class="kcard" data-i="21">
+      <span class="kn">22 · Card in taxi</span>
+      <span class="kko">카드 되나요? 안 되면 현금으로 낼게요.</span>
+      <span class="krom">Kadeu doenayo? An doemyeon hyeongeum-euro naelgeyo.</span>
+      <span class="ken">Can I pay by card? If not, I&#x27;ll pay cash.</span>
+    </button>
+    <button class="kcard" data-i="22">
+      <span class="kn">23 · Luggage</span>
+      <span class="kko">짐 좀 맡아 주실 수 있어요?</span>
+      <span class="krom">Jim jom mata jusil su isseoyo?</span>
+      <span class="ken">Could you look after my bag?</span>
+    </button>
+    <button class="kcard" data-i="23">
+      <span class="kn">24 · Pharmacy</span>
+      <span class="kko">약국이 어디예요? 소화제 주세요.</span>
+      <span class="krom">Yakgugi eodiyeyo? Sohwaje juseyo.</span>
+      <span class="ken">Where is a pharmacy? I need a digestive.</span>
+    </button></div>
+    </div>
+    <footer>24 phrases · from <em>Beyond Seoul: Busan &amp; Gyeongju</em>, edition 2026–27.
+      Korean used descriptively; no affiliation with any shop or app named.</footer>
+  </section>
+
+  <section class="panel" id="p-check">
+    <div class="wrap">
+      <p class="intro">Ticks are saved on this device only.</p>
+      <h3>Before you fly</h3><div class="cl"><label class="cl-row"><input type="checkbox" data-k="c0-0">
+              <span class="cl-t">Install KORAIL+, Naver Map, Kakao T, Papago, CATCHTABLE Global</span><span class="cl-n k">앱 설치</span></label><label class="cl-row"><input type="checkbox" data-k="c0-1">
+              <span class="cl-t">Book the train two months ahead for weekends and holidays</span><span class="cl-n k">기차 예매</span></label><label class="cl-row"><input type="checkbox" data-k="c0-2">
+              <span class="cl-t">Tell your bank the card is going to Korea</span><span class="cl-n k">카드 해외사용</span></label><label class="cl-row"><input type="checkbox" data-k="c0-3">
+              <span class="cl-t">Save the hotel address in Korean</span><span class="cl-n k">숙소 주소 저장</span></label><label class="cl-row"><input type="checkbox" data-k="c0-4">
+              <span class="cl-t">Download this map and the PDF to your phone</span><span class="cl-n k">오프라인 저장</span></label><label class="cl-row"><input type="checkbox" data-k="c0-5">
+              <span class="cl-t">Photograph your passport data page</span><span class="cl-n k">여권 사진</span></label><label class="cl-row"><input type="checkbox" data-k="c0-6">
+              <span class="cl-t">Note closing days: Tue grilled fish, Mon Gyeongju noodles</span><span class="cl-n k">휴무일 확인</span></label></div><h3>Every morning</h3><div class="cl"><label class="cl-row"><input type="checkbox" data-k="c1-0">
+              <span class="cl-t">Check today&#x27;s hours in Naver Map</span><span class="cl-n k">영업시간 확인</span></label><label class="cl-row"><input type="checkbox" data-k="c1-1">
+              <span class="cl-t">Remember the break: 15:00–17:00 Busan, 15:30–17:00 Gyeongju</span><span class="cl-n k">브레이크타임</span></label><label class="cl-row"><input type="checkbox" data-k="c1-2">
+              <span class="cl-t">Carry 30,000 won cash + T-money/WOWPASS</span><span class="cl-n k">현금·교통카드</span></label><label class="cl-row"><input type="checkbox" data-k="c1-3">
+              <span class="cl-t">Charge the phone; screenshot the cards you need</span><span class="cl-n k">충전·캡처</span></label></div><h3>Paying</h3><div class="cl"><label class="cl-row"><input type="checkbox" data-k="c2-0">
+              <span class="cl-t">Insert the card, don&#x27;t tap</span><span class="cl-n k">카드 삽입</span></label><label class="cl-row"><input type="checkbox" data-k="c2-1">
+              <span class="cl-t">If refused, use WOWPASS or pay at the counter</span><span class="cl-n k">WOWPASS</span></label><label class="cl-row"><input type="checkbox" data-k="c2-2">
+              <span class="cl-t">Keep cash for market stalls and T-money top-ups</span><span class="cl-n k">시장 현금</span></label><label class="cl-row"><input type="checkbox" data-k="c2-3">
+              <span class="cl-t">Tax refund from 15,000 won with your passport</span><span class="cl-n k">택스리펀드</span></label></div>
+    </div>
+    <footer>Emergency: 112 police · 119 fire and ambulance · 1330 Korea Travel Hotline (English, 24h).</footer>
+  </section>
+</main>
+
+<div id="big" role="dialog" aria-modal="true">
+  <button class="bclose" id="bclose">Close ✕</button>
+  <div class="bko k" id="bko"></div>
+  <div class="brom" id="brom"></div>
+  <div class="ben" id="ben"></div>
+</div>
+
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script>
+const PLACES = [{"no": 1, "city": "Busan", "ko": "쌍둥이돼지국밥 본점", "en": "Twins Pork Soup — Main Branch", "roman": "Ssamgdung-i Dwaeji-gukbap Bonjeom", "cat_en": "Pork soup with rice (dwaeji-gukbap)", "cat_ko": "돼지국밥", "area_en": "Daeyeon-dong, Nam-gu", "area_ko": "남구 대연동", "addr_ko": "부산광역시 남구 유엔평화로 35-1", "addr_en": "35-1, UN Pyeonghwa-ro, Nam-gu, Busan", "lat": 35.1317784, "lng": 129.0922355, "phone": "+82 51-628-7021", "hours": ["Mon–Sun: 09:00 – 22:00"], "break": "No break listed — the pot runs all day.", "closed": "Open every day; closed over Seollal and Chuseok holidays (Visit Busan listing).", "solo": "Great", "solo_note": "One bowl is a full meal, tables turn fast, and staff are used to single diners. Go before 11:30 or after 13:30 — the lunch queue is real.", "menu": [{"ko": "돼지국밥", "rom": "Dwaeji-gukbap", "en": "Pork soup with rice", "price": "₩10,000"}, {"ko": "수육백반", "rom": "Suyuk-baekban", "en": "Boiled pork set with rice", "price": "₩12,000"}, {"ko": "순대국밥", "rom": "Sundae-gukbap", "en": "Korean sausage soup with rice", "price": "₩10,000"}, {"ko": "내장국밥", "rom": "Naejang-gukbap", "en": "Offal soup with rice", "price": "₩10,000"}, {"ko": "섞어국밥", "rom": "Seokkeo-gukbap", "en": "Mixed pork and offal soup", "price": "₩10,000"}, {"ko": "돼지수육 (소/대)", "rom": "Dwaeji-suyuk", "en": "Sliced boiled pork, small / large", "price": "₩27,000 / ₩32,000"}, {"ko": "순대한접시", "rom": "Sundae han-jeopsi", "en": "Plate of Korean sausage", "price": "₩7,000"}], "order_ko": "돼지국밥 한 그릇 주세요. 수육은 따로 주세요.", "order_rom": "Dwaeji-gukbap han geureut juseyo. Suyugeun ttaro juseyo.", "order_en": "One pork soup with rice, please. And the boiled pork on a separate plate.", "tip": "Order the 수육백반 if you want to understand why locals rate this shop: the pork belly is sliced to order and comes with a chilli-soy dip you will not find in a franchise bowl. Rice comes already in the soup unless you ask for it separate.", "naver_term": "쌍둥이돼지국밥 본점", "naver": "https://map.naver.com/p/search/%EC%8C%8D%EB%91%A5%EC%9D%B4%EB%8F%BC%EC%A7%80%EA%B5%AD%EB%B0%A5%20%EB%B3%B8%EC%A0%90", "google": "https://maps.google.com/?cid=10907029363854516181"}, {"no": 2, "city": "Busan", "ko": "서면밀면", "en": "Seomyeon Milmyeon", "roman": "Seomyeon Milmyeon", "cat_en": "Cold wheat noodles (milmyeon)", "cat_ko": "밀면", "area_en": "Jeonpo-dong, Busanjin-gu", "area_ko": "부산진구 전포동", "addr_ko": "부산광역시 부산진구 서전로 25, 이오스프라자 102호", "addr_en": "25, Seojeon-ro, Busanjin-gu, Busan (EOS Plaza 102)", "lat": 35.1579669, "lng": 129.0626033, "phone": "+82 51-817-2812", "hours": ["Mon–Sun: 10:30 – 20:30"], "break": "No break — the kitchen runs straight through (2026 visitor reports).", "closed": "No closing day listed.", "solo": "Great", "solo_note": "You order at the kiosk by the door, take any seat, and eat in fifteen minutes. No reservation, no minimum, no awkwardness.", "menu": [{"ko": "물밀면", "rom": "Mul-milmyeon", "en": "Milmyeon in iced beef broth", "price": "₩10,000"}, {"ko": "비빔밀면", "rom": "Bibim-milmyeon", "en": "Milmyeon in spicy sauce", "price": "₩10,000"}, {"ko": "만두", "rom": "Mandu", "en": "Steamed meat dumplings (8 pieces)", "price": "₩7,500"}, {"ko": "사리", "rom": "Sari", "en": "Extra noodles", "price": "₩3,000"}, {"ko": "곱빼기", "rom": "Gopbaegi", "en": "Double portion", "price": "+₩1,000"}], "order_ko": "물밀면 하나, 만두 한 판 주세요.", "order_rom": "Mul-milmyeon hana, mandu han pan juseyo.", "order_en": "One cold noodle soup and one plate of dumplings, please.", "tip": "Only three things matter on this menu: cold noodles in broth, cold noodles in sauce, and dumplings. Locals eat the broth version plain for the first half — no vinegar, no mustard — then add both. Kiosk takes cards; the queue moves fast at 12:00.", "naver_term": "서면밀면", "naver": "https://map.naver.com/p/search/%EC%84%9C%EB%A9%B4%EB%B0%80%EB%A9%B4", "google": "https://maps.google.com/?cid=7345775097809246537"}, {"no": 3, "city": "Busan", "ko": "삼진어묵 영도본점", "en": "Samjin Eomuk — Yeongdo Main Store", "roman": "Samjin Eomuk Yeongdo Bonjeom", "cat_en": "Fish cake (eomuk), since 1953", "cat_ko": "어묵", "area_en": "Bongnae-dong, Yeongdo", "area_ko": "영도구 봉래동", "addr_ko": "부산광역시 영도구 태종로 99번길 36", "addr_en": "36, Taejong-ro 99beon-gil, Yeongdo-gu, Busan", "lat": 35.0929647, "lng": 129.042794, "phone": "+82 51-715-5865", "hours": ["Mon–Sun: 09:00 – 19:00"], "break": "No break.", "closed": "Open all year (official store page).", "solo": "Great", "solo_note": "It is a shop with a hot counter, not a restaurant: buy two or three pieces, eat standing, keep walking to Huinnyeoul.", "menu": [{"ko": "어묵고로케", "rom": "Eomuk-goroke", "en": "Fish-cake croquette, signature snack", "price": "₩2,000"}, {"ko": "1953세트 1호", "rom": "1953 Set No.1", "en": "Best-selling fish-cake gift box", "price": "₩35,000"}, {"ko": "1953세트 2호", "rom": "1953 Set No.2", "en": "Larger fish-cake gift box", "price": "₩45,000"}, {"ko": "프리미엄세트 1호", "rom": "Premium Set No.1", "en": "Premium gift box", "price": "₩55,000"}, {"ko": "프리미엄세트 2호", "rom": "Premium Set No.2", "en": "Premium gift box, largest", "price": "₩70,000"}], "order_ko": "어묵 두 개랑 어묵고로케 하나 주세요. 데워 주세요.", "order_rom": "Eomuk du gae-rang eomuk-goroke hana juseyo. Dewo juseyo.", "order_en": "Two fish cakes and one fish-cake croquette, please. Please warm them up.", "tip": "This is the 1953 factory shop in Yeongdo, the one Busan people actually buy from, not the souvenir counters in the malls. Gift boxes are what most Koreans leave with; if you are eating now, point at the hot tray and pay per piece.", "naver_term": "삼진어묵 영도본점", "naver": "https://map.naver.com/p/search/%EC%82%BC%EC%A7%84%EC%96%B4%EB%AC%B5%20%EC%98%81%EB%8F%84%EB%B3%B8%EC%A0%90", "google": "https://maps.google.com/?cid=16586374702615747614"}, {"no": 4, "city": "Busan", "ko": "물꽁식당", "en": "Mulgong Sikdang", "roman": "Mulgong Sikdang", "cat_en": "Monkfish stew (agwi-jjim), since 1965", "cat_ko": "아귀찜", "area_en": "Bosu-dong, Jung-gu", "area_ko": "중구 보수동", "addr_ko": "부산광역시 중구 흑교로59번길 3", "addr_en": "3, Heukgyo-ro 59beon-gil, Jung-gu, Busan", "lat": 35.1044816, "lng": 129.0243861, "phone": "+82 51-257-3230", "hours": ["Mon–Sun: 10:00 – 22:00"], "break": "No break listed.", "closed": "Listed as open year-round; holiday hours vary, so phone first in late December and at Chuseok.", "solo": "Possible, not ideal", "solo_note": "The small pot is built for one hungry person plus rice, but this is a sharing table: come with two and add potato noodles.", "menu": [{"ko": "생아귀찜 (소)", "rom": "Saeng-agwi-jjim, small", "en": "Fresh monkfish stew, serves 1–2", "price": "₩22,000"}, {"ko": "생아귀찜 (중)", "rom": "Saeng-agwi-jjim, medium", "en": "Fresh monkfish stew, serves 2–3", "price": "₩32,000"}, {"ko": "순살 생아귀찜 (소)", "rom": "Sunsal agwi-jjim, small", "en": "Boneless monkfish stew", "price": "₩26,000"}, {"ko": "생아귀탕 (소)", "rom": "Saeng-agwi-tang, small", "en": "Clear monkfish soup", "price": "₩15,000"}, {"ko": "생아귀수육 (소)", "rom": "Agwi-suyuk, small", "en": "Boiled monkfish with vegetables", "price": "₩32,000"}, {"ko": "공기밥 / 감자사리", "rom": "Rice / potato noodles", "en": "Steamed rice / chewy potato starch noodles", "price": "₩1,000 / ₩2,000"}], "order_ko": "생아귀찜 소자 하나, 공기밥 두 개, 감자사리 하나 주세요.", "order_rom": "Saeng-agwi-jjim soja hana, gonggibap du gae, gamja-sari hana juseyo.", "order_en": "One small monkfish stew, two bowls of rice and one portion of potato noodles, please.", "tip": "Three dishes only — stew, soup, boiled — and the fish is bought in fresh each morning. It sits in a residential alley in Bosu-dong, a ten-minute walk from Nampo; the tables are full of neighbourhood groups, not tour buses.", "naver_term": "물꽁식당", "naver": "https://map.naver.com/p/search/%EB%AC%BC%EA%BD%81%EC%8B%9D%EB%8B%B9", "google": "https://maps.google.com/?cid=10757446747184671037"}, {"no": 5, "city": "Busan", "ko": "선화당", "en": "Seonhwadang", "roman": "Seonhwadang", "cat_en": "Old-school snack bar (bunsik)", "cat_ko": "분식", "area_en": "Choryang-dong, Dong-gu (near Busan Station)", "area_ko": "동구 초량동", "addr_ko": "부산광역시 동구 초량로 63", "addr_en": "63, Choryang-ro, Dong-gu, Busan", "lat": 35.1196887, "lng": 129.0357073, "phone": "+82 51-468-5217", "hours": ["Mon–Sat: 10:00 – 18:00", "Sun: 10:00 – 14:00"], "break": "No break.", "closed": "No closing day listed (Sunday closes early).", "solo": "Great", "solo_note": "Every bowl is a single portion for ₩2,500 and the tables are made for a quick stop. This is the cheapest real meal in this book.", "menu": [{"ko": "우동", "rom": "Udong", "en": "Hot udon soup", "price": "₩2,500"}, {"ko": "튀김우동", "rom": "Twigim-udong", "en": "Udon with fried topping", "price": "₩2,000"}, {"ko": "쫄우동", "rom": "Jjol-udong", "en": "Chewy noodles with udon broth", "price": "₩2,500"}, {"ko": "국수 / 비빔국수", "rom": "Guksu / bibim-guksu", "en": "Plain or spicy mixed noodles", "price": "₩2,500"}, {"ko": "떡볶이", "rom": "Tteokbokki", "en": "Rice cakes in chilli sauce", "price": "₩2,500"}, {"ko": "찐만두", "rom": "Jjin-mandu", "en": "Steamed dumplings", "price": "₩2,500"}, {"ko": "곱빼기", "rom": "Gopbaegi", "en": "Double portion of any noodle", "price": "₩3,500"}], "order_ko": "우동 하나, 떡볶이 하나 주세요.", "order_rom": "Udong hana, tteokbokki hana juseyo.", "order_en": "One udon and one tteokbokki, please.", "tip": "Ten minutes uphill from Busan Station, in the old Choryang grid where the noodles still cost less than a coffee in Seoul. Cash is easiest here; there is no English menu, so point.", "naver_term": "선화당 부산 초량", "naver": "https://map.naver.com/p/search/%EC%84%A0%ED%99%94%EB%8B%B9%20%EB%B6%80%EC%82%B0%20%EC%B4%88%EB%9F%89", "google": "https://maps.google.com/?cid=16930089872043323667"}, {"no": 6, "city": "Busan", "ko": "오늘은생선구이", "en": "Oneul-eun Saengseon-gui", "roman": "Oneureun Saengseon-gui", "cat_en": "Grilled fish set meals", "cat_ko": "생선구이", "area_en": "Namcheon-dong, Suyeong-gu", "area_ko": "수영구 남천동", "addr_ko": "부산광역시 수영구 황령대로 483-3, 2층", "addr_en": "2F, 483-3, Hwangnyeong-daero, Suyeong-gu, Busan", "lat": 35.1388889, "lng": 129.1075, "phone": "+82 51-622-5592", "hours": ["Mon, Wed–Sun: 11:00 – 21:30", "Tue: Closed"], "break": "15:00 – 17:00 (the only place in this book with a full afternoon break).", "closed": "Tuesdays.", "solo": "Good", "solo_note": "Single-fish plates are priced per person, so one diner is normal here at lunch. Rice is ordered separately — say '공기밥 하나' with your fish.", "menu": [{"ko": "고등어구이", "rom": "Godeungeo-gui", "en": "Grilled mackerel, one serving", "price": "₩10,000"}, {"ko": "고갈비구이", "rom": "Gogalbi-gui", "en": "Grilled mackerel in house sauce", "price": "₩11,000"}, {"ko": "가자미구이", "rom": "Gajami-gui", "en": "Three grilled flounders", "price": "₩12,000"}, {"ko": "2인 모둠구이", "rom": "2-person mixed grill", "en": "Mackerel + flounder + hairtail, for two", "price": "₩28,000"}, {"ko": "순살고등어세트 (2인)", "rom": "Boneless mackerel set", "en": "Boneless mackerel + soy-bean stew, for two", "price": "₩26,000"}, {"ko": "은갈치구이 (제주)", "rom": "Eungalchi-gui", "en": "Grilled silver hairtail from Jeju", "price": "₩25,000"}, {"ko": "공기밥", "rom": "Gonggibap", "en": "Steamed rice (refills free)", "price": "₩1,000"}], "order_ko": "고등어구이 하나, 공기밥 하나 주세요.", "order_rom": "Godeungeo-gui hana, gonggibap hana juseyo.", "order_en": "One grilled mackerel and one bowl of rice, please.", "tip": "A second-floor neighbourhood grill house with eleven side dishes that change with the season and rice you can refill. Fish is the whole menu, so it never tastes like an afterthought.", "naver_term": "오늘은생선구이 남천동", "naver": "https://map.naver.com/p/search/%EC%98%A4%EB%8A%98%EC%9D%80%EC%83%9D%EC%84%A0%EA%B5%AC%EC%9D%B4%20%EB%82%A8%EC%B2%9C%EB%8F%99", "google": "https://maps.google.com/?cid=17907380167784299750"}, {"no": 7, "city": "Busan", "ko": "부전시장", "en": "Bujeon Market", "roman": "Bujeon Sijang", "cat_en": "Traditional market — eat standing, pay little", "cat_ko": "전통시장", "area_en": "Bujeon-dong, Busanjin-gu (5 min from Seomyeon Stn.)", "area_ko": "부산진구 부전동", "addr_ko": "부산광역시 부산진구 중앙대로783번길 23", "addr_en": "23, Jungang-daero 783beon-gil, Busanjin-gu, Busan", "lat": 35.1627269, "lng": 129.0613381, "phone": "—", "hours": ["Mon–Sun: 06:00 – 19:00 (market)", "Stalls: mostly 09:00 – 18:00"], "break": "Varies by stall.", "closed": "Most stalls close on the 1st and 3rd Tuesday (e.g. Bujeon Tteokbokki) or on Seollal and Chuseok.", "solo": "Excellent", "solo_note": "This is the solo-eating capital of Busan: counters, paper plates, no table service, no minimum order. Eat as you walk.", "menu": [{"ko": "부전떡볶이", "rom": "Bujeon Tteokbokki — tteokbokki", "en": "Thick rice cakes tossed to order, no seats", "price": "₩3,000"}, {"ko": "부전떡볶이 · 어묵/순대", "rom": "eomuk / sundae / twigim", "en": "Skewered fish cake, Korean sausage, mixed fries", "price": "₩1,000–4,000"}, {"ko": "부전떡갈비 삼초전", "rom": "Bujeon Tteokgalbi", "en": "Hand-made beef patties, 5 pieces (grill at home)", "price": "₩11,000"}, {"ko": "명란김밥", "rom": "Myeongnan Gimbap", "en": "Mentaiiko roll made to order", "price": "₩4,000"}, {"ko": "영자면옥 손칼국수", "rom": "Yeongja-myeonok kalguksu", "en": "Hand-cut noodle soup, 1 min from Seomyeon exit 12", "price": "₩3,500"}], "order_ko": "떡볶이 하나, 튀김 두 개 주세요. 여기서 먹을 거예요.", "order_rom": "Tteokbokki hana, twigim du gae juseyo. Yeogiseo meogeul geoyeyo.", "order_en": "One tteokbokki and two fried pieces, please. I'll eat here.", "tip": "Three stalls are worth the detour: Bujeon Tteokbokki (thick garae-tteok tossed only after you order, takeaway only), Bujeon Tteokgalbi (a queue of 30–60 minutes, pre-order by phone the day before) and Myeongnan Gimbap next door (mentaiko roll, ₩4,000, made to order). Bring small cash and a Onnuri gift certificate if you have one — many stalls take it and no card.", "naver_term": "부전시장", "naver": "https://map.naver.com/p/search/%EB%B6%80%EC%A0%84%EC%8B%9C%EC%9E%A5", "google": "https://maps.google.com/?cid=9863130834568039681"}, {"no": 8, "city": "Busan", "ko": "속씨원한대구탕 해운대점", "en": "Sokssi Wonhan Daegu-tang — Haeundae", "roman": "Sokssi Wonhan Daegu-tang Haeundae-jeom", "cat_en": "Pollock soup (daegu-tang)", "cat_ko": "대구탕", "area_en": "Jung-dong, Haeundae-gu", "area_ko": "해운대구 중동", "addr_ko": "부산광역시 해운대구 해운대로570번길 11, 2층", "addr_en": "2F, 11, Haeun-daero 570beon-gil, Haeundae-gu, Busan", "lat": 35.1608677, "lng": 129.1553891, "phone": "+82 51-731-4222", "hours": ["Mon–Sun: 08:00 – 21:00"], "break": "15:00 – 16:00.", "closed": "No closing day listed.", "solo": "Great", "solo_note": "One bowl, one price, opens at 08:00 — the best breakfast in Haeundae after a night out. Solo diners sit at the long tables without a second look.", "menu": [{"ko": "대구탕", "rom": "Daegu-tang", "en": "Clear pollock soup, one serving", "price": "₩16,000"}, {"ko": "알말이", "rom": "Almari", "en": "Pollock roe soup", "price": "₩11,000"}, {"ko": "대구튀김", "rom": "Daegu-twigim", "en": "Fried pollock", "price": "₩16,000"}, {"ko": "대구찜", "rom": "Daegu-jjim", "en": "Braised pollock for sharing", "price": "₩45,000"}, {"ko": "대구곤 추가", "rom": "Daegu-gon", "en": "Extra pollock (cheek/gill meat)", "price": "₩3,000"}], "order_ko": "대구탕 하나 주세요. 맵지 않게 해 주세요.", "order_rom": "Daegu-tang hana juseyo. Maepji anke hae juseyo.", "order_en": "One pollock soup, please. Not spicy, please.", "tip": "Busan's hangover cure is a milky pollock broth with radish and spring onion, and this is the Haeundae branch of the Mipo original (달맞이길62번길 28, same hours). Ten minutes' walk from Haeundae Station, two floors up, full of locals at 9 a.m.", "naver_term": "속씨원한대구탕 해운대점", "naver": "https://map.naver.com/p/search/%EC%86%8D%EC%94%A8%EC%9B%90%ED%95%9C%EB%8C%80%EA%B5%AC%ED%83%95%20%ED%95%B4%EC%9A%B4%EB%8C%80%EC%A0%90", "google": "https://maps.google.com/?cid=5604679955877405347"}, {"no": 9, "city": "Gyeongju", "ko": "성동시장", "en": "Seongdong Market", "roman": "Seongdong Sijang", "cat_en": "Morning market — sundae and noodles", "cat_ko": "전통시장", "area_en": "Seongdong-dong, Gyeongju", "area_ko": "경주시 성동동", "addr_ko": "경상북도 경주시 원화로281번길 11", "addr_en": "11, Wonhwa-ro 281beon-gil, Gyeongju", "lat": 35.8454156, "lng": 129.2162858, "phone": "+82 54-772-4226 (market office)", "hours": ["Mon–Sun: 05:00 – 19:00 (market)", "Oedong Sundae: 06:00 – 20:00"], "break": "Varies by stall.", "closed": "Stalls close on their own rotation; the market itself has no closing day listed.", "solo": "Excellent", "solo_note": "A six-table stall inside a market: sit, order one soup, pay ₩6,000, leave. Arrive before 10:00 — the sundae sells out by mid-afternoon.", "menu": [{"ko": "외동찹쌀순대 — 찹쌀순대", "rom": "Oedong Sundae — chapsal sundae", "en": "Sticky-rice Korean sausage, per portion", "price": "₩6,000"}, {"ko": "매운순대 / 김치순대 / 카레순대", "rom": "Spicy / kimchi / curry sundae", "en": "Flavoured sausage, per portion", "price": "₩7,000"}, {"ko": "순대국", "rom": "Sundae-guk", "en": "Sausage soup, eat in", "price": "₩6,000"}, {"ko": "순대국 포장 (2인)", "rom": "Sundae-guk to take away", "en": "Soup for two, packed", "price": "₩10,000"}], "order_ko": "찹쌀순대 한 접시랑 순대국 하나 주세요.", "order_rom": "Chapsal-sundae han jeopsi-rang sundae-guk hana juseyo.", "order_en": "One plate of sticky-rice sausage and one sausage soup, please.", "tip": "Skip the souvenir side of Gyeongju for one morning and eat where the city shops. Oedong Chapsal Sundae (화랑로 137-35, inside the market) makes its sausage daily with sticky rice; the stall sells sausage on one side and soup on the other. Market parking gives 10 free minutes with a purchase over ₩15,000.", "naver_term": "성동시장 외동찹쌀순대", "naver": "https://map.naver.com/p/search/%EC%84%B1%EB%8F%99%EC%8B%9C%EC%9E%A5%20%EC%99%B8%EB%8F%99%EC%B0%B9%EC%8C%80%EC%88%9C%EB%8C%80", "google": "https://maps.google.com/?cid=5743562567584635626"}, {"no": 10, "city": "Gyeongju", "ko": "경주손칼국수", "en": "Gyeongju Son-kalguksu", "roman": "Gyeongju Son-kalguksu", "cat_en": "Hand-cut noodle soup", "cat_ko": "손칼국수", "area_en": "Inwang-dong, next to Cheomseongdae", "area_ko": "경주시 인왕동", "addr_ko": "경상북도 경주시 원화로181번길 3", "addr_en": "3, Wonhwa-ro 181beon-gil, Gyeongju", "lat": 35.8369724, "lng": 129.2194908, "phone": "+82 54-749-5281", "hours": ["Mon: Closed", "Tue–Fri: 10:00 – 20:00", "Sat–Sun: 10:00 – 18:00"], "break": "16:00 – 17:00 (last order 19:30 on weekdays).", "closed": "Mondays.", "solo": "Great", "solo_note": "Noodle bowls for one, a two-minute walk from Cheomseongdae, and prices that have not followed the tourist strip. Closed Mondays — plan around it.", "menu": [{"ko": "손칼국수", "rom": "Son-kalguksu", "en": "Hand-cut noodle soup", "price": "₩8,000"}, {"ko": "손수제비", "rom": "Son-sujebi", "en": "Hand-torn dough soup", "price": "₩8,000"}, {"ko": "손칼제비", "rom": "Son-kaljebi", "en": "Noodles and dough together", "price": "₩8,000"}, {"ko": "잔치국수", "rom": "Janchi-guksu", "en": "Anchovy-broth banquet noodles", "price": "₩7,000"}, {"ko": "냉콩국수", "rom": "Naeng-kong-guksu", "en": "Cold soy-milk noodle soup", "price": "₩9,000"}, {"ko": "땡초부추전", "rom": "Ttaengcho-buchujeon", "en": "Chive pancake with green chilli", "price": "₩8,000"}, {"ko": "찐만두", "rom": "Jjin-mandu", "en": "Steamed dumplings", "price": "₩7,000"}], "order_ko": "손칼국수 하나, 찐만두 하나 주세요.", "order_rom": "Son-kalguksu hana, jjin-mandu hana juseyo.", "order_en": "One hand-cut noodle soup and one steamed dumpling, please.", "tip": "The broth here is more savoury than seafood-bright, which is why it tastes different from Busan kalguksu. Come after the Cheomseongdae walk, before 12:00 or after 14:00 to skip the family queue.", "naver_term": "경주손칼국수", "naver": "https://map.naver.com/p/search/%EA%B2%BD%EC%A3%BC%EC%86%90%EC%B9%BC%EA%B5%AD%EC%88%98", "google": "https://maps.google.com/?cid=11275150976273565514"}, {"no": 11, "city": "Gyeongju", "ko": "함양집", "en": "Hamyangjip", "roman": "Hamyangjip", "cat_en": "Beef tartare bibimbap and cold beef soup", "cat_ko": "육회비빔밥 · 한우물회", "area_en": "Bukgun-dong, near Bomun resort area", "area_ko": "경주시 북군동", "addr_ko": "경상북도 경주시 북군1길 10-1", "addr_en": "10-1, Bukgun 1-gil, Gyeongju", "lat": 35.8520429, "lng": 129.2621826, "phone": "+82 54-777-6947", "hours": ["Mon–Tue, Thu–Sun: 10:30 – 19:40", "Wed: Closed"], "break": "15:30 – 17:00 (last order 19:10).", "closed": "Wednesdays.", "solo": "Good", "solo_note": "Single portions of bibimbap and cold beef soup are the norm — this is a stop for solo travellers driving the Bomun loop. Order at the kiosk.", "menu": [{"ko": "전통비빔밥 (육회/익힘)", "rom": "Jeontong-bibimbap", "en": "Traditional bibimbap, raw or cooked beef", "price": "₩14,000"}, {"ko": "한우물회 (보통/특)", "rom": "Hanwoo mulhoe", "en": "Cold Hanwoo beef soup with pear, rice and noodles", "price": "₩14,000 / ₩16,000"}, {"ko": "소고기국밥", "rom": "Sogogi-gukbap", "en": "Beef soup with rice", "price": "₩12,000"}, {"ko": "곰탕", "rom": "Gomtang", "en": "Slow beef bone soup", "price": "₩10,000"}, {"ko": "떡불고기", "rom": "Tteok-bulgogi", "en": "Spicy braised beef with rice cakes", "price": "₩15,000"}, {"ko": "육회 250g", "rom": "Yukhoe", "en": "Hanwoo beef tartare", "price": "₩30,000"}], "order_ko": "전통비빔밥 육회로 하나, 한우물회 보통 하나 주세요.", "order_rom": "Jeontong-bibimbap yukhoe-ro hana, hanwoo-mulhoe botong hana juseyo.", "order_en": "One traditional bibimbap with raw beef, and one medium cold beef soup, please.", "tip": "Four generations in the same family since 1924, in a tiled house off the Bomun road. The cold beef soup comes with rice and thin noodles already in it; first-timers should order the bibimbap with raw beef (육회) and the soup 'with pear' (배).", "naver_term": "함양집 경주", "naver": "https://map.naver.com/p/search/%ED%95%A8%EC%96%91%EC%A7%91%20%EA%B2%BD%EC%A3%BC", "google": "https://maps.google.com/?cid=705276828793485364"}, {"no": 12, "city": "Gyeongju", "ko": "정록쌈밥", "en": "Jeongnok Ssam-bap", "roman": "Jeongnok Ssambap", "cat_en": "Lettuce-wrap rice table", "cat_ko": "쌈밥", "area_en": "Hwangnam-dong, on the Daereungwon wall road", "area_ko": "경주시 황남동", "addr_ko": "경상북도 경주시 계림로 48", "addr_en": "48, Gyerim-ro, Gyeongju", "lat": 35.8386845, "lng": 129.2139409, "phone": "+82 54-772-9333", "hours": ["Daily: 10:30 – 20:30", "Note: Monday closure reported by 2026 visitors — phone first"], "break": "15:30 – 17:00.", "closed": "Reported closed Mondays by 2026 visitors; the shop's own listing says daily. Phone first.", "solo": "Possible", "solo_note": "Each set is one person's, but thirty small dishes arrive with it. Come hungry.", "menu": [{"ko": "제육쌈밥 (1인)", "rom": "Jeyuk-ssambap", "en": "Spicy pork, 30+ side dishes", "price": "₩18,000"}, {"ko": "오리불고기 쌈밥", "rom": "Ori-bulgogi ssambap", "en": "Duck bulgogi wrap set", "price": "₩20,000"}, {"ko": "소불고기 쌈밥", "rom": "Sobulgogi ssambap", "en": "Beef bulgogi wrap set", "price": "₩21,000"}, {"ko": "제주등갈비 쌈밥", "rom": "Jeju-deunggalbi ssambap", "en": "Jeju pork rib wrap set", "price": "₩24,000"}], "order_ko": "제육쌈밥 한 인분 주세요. 덜 맵게 해 주세요.", "order_rom": "Jeyuk-ssambap han inbun juseyo. Deol maepge hae juseyo.", "order_en": "One pork wrap set, please. Less spicy, please.", "tip": "A pork set plus a wall of banchan and greens picked that morning, halfway along the Daereungwon stone wall.", "naver_term": "정록쌈밥", "naver": "https://map.naver.com/p/search/%EC%A0%95%EB%A1%9D%EC%8C%88%EB%B0%A5", "google": "https://maps.google.com/?cid=11059057062891612073"}, {"no": 13, "city": "Gyeongju", "ko": "황남빵", "en": "Hwangnam Bread", "roman": "Hwangnam-ppang", "cat_en": "Gyeongju's red-bean bread", "cat_ko": "빵", "area_en": "Hwangnam-dong / Taejong-ro", "area_ko": "경주시 황남동", "addr_ko": "경상북도 경주시 태종로 783", "addr_en": "783, Taejong-ro, Gyeongju", "lat": 35.8408476, "lng": 129.2136762, "phone": "+82 54-749-7000", "hours": ["Mon–Sun: 08:00 – 22:00"], "break": "No break.", "closed": "Open daily (hours extend during festivals).", "solo": "Great", "solo_note": "Buy two pieces and eat one on the spot; no seating needed, no minimum.", "menu": [{"ko": "황남빵 1호", "rom": "Hwangnam-ppang No.1", "en": "20 pieces, gift box", "price": "₩28,000"}, {"ko": "황남빵 2호", "rom": "Hwangnam-ppang No.2", "en": "30 pieces, gift box", "price": "₩42,000"}, {"ko": "낱개", "rom": "Single piece", "en": "Sold at the counter, price shown in store", "price": "≈₩1,400"}], "order_ko": "황남빵 두 개만 주세요.", "order_rom": "Hwangnam-ppang du gae-man juseyo.", "order_en": "Just two pieces of Hwangnam bread, please.", "tip": "A thin pastry around sweet red-bean paste, baked here since the family shop opened on this street. Buy from the main store on Taejong-ro rather than the airport-style kiosks; the box prices are identical per piece (₩1,400), so a bigger box is not a discount.", "naver_term": "황남빵 본점", "naver": "https://map.naver.com/p/search/%ED%99%A9%EB%82%A8%EB%B9%B5%20%EB%B3%B8%EC%A0%90", "google": "https://maps.google.com/?cid=5342241484203789497"}, {"no": 14, "city": "Gyeongju", "ko": "빛꾸리", "en": "Bitkkuri", "roman": "Bitkkuri", "cat_en": "Hanok tea house", "cat_ko": "전통찻집", "area_en": "Hwangnam-dong, west of Daereungwon", "area_ko": "경주시 황남동", "addr_ko": "경상북도 경주시 손효자길 16-1", "addr_en": "16-1, Sonhyoja-gil, Gyeongju", "lat": 35.8374818, "lng": 129.2106014, "phone": "+82 54-777-4421", "hours": ["Tue: Closed", "Mon, Wed–Sun: 11:00 – 20:00"], "break": "No break.", "closed": "Tuesdays.", "solo": "Good", "solo_note": "A hanok courtyard with a wooden veranda — solo tea is normal, and there is Wi-Fi. House rule: children under 13 are not admitted (no-kids zone).", "menu": [{"ko": "동장윤다", "rom": "Dongjang-yunda", "en": "Hand-made organic leaf tea from Jirisan", "price": "₩15,000"}, {"ko": "온품차", "rom": "Onpum-cha", "en": "House warm tea", "price": "₩14,000"}, {"ko": "물그림자", "rom": "Mul-geurimja", "en": "Cold house tea", "price": "₩13,000"}, {"ko": "귤생강차", "rom": "Gyul-saenggang-cha", "en": "Tangerine and ginger tea", "price": "₩9,500"}, {"ko": "색동인절미구이", "rom": "Saekdong-injeolmi-gui", "en": "Six-colour grilled rice cake with syrup", "price": "₩9,500"}, {"ko": "오미자 (찹다/뜨시다)", "rom": "Omija", "en": "Five-flavour berry tea, cold or hot", "price": "₩8,500 / ₩9,500"}], "order_ko": "귤생강차 하나, 색동인절미구이 하나 주세요.", "order_rom": "Gyul-saenggang-cha hana, saekdong-injeolmi-gui hana juseyo.", "order_en": "One tangerine-ginger tea and one six-colour rice cake, please.", "tip": "The Gyeongju city tourism office lists this as one of the two tea houses worth the walk: a small courtyard, a veranda, and tea made from leaves grown on Jirisan. Reserve a tea ceremony in advance if you want the full table.", "naver_term": "빛꾸리 경주", "naver": "https://map.naver.com/p/search/%EB%B9%9B%EA%BE%B8%EB%A6%AC%20%EA%B2%BD%EC%A3%BC", "google": "https://maps.google.com/?cid=12906402053025053047"}];
+const CARDS = [{"t": "Allergy · nuts", "ko": "저는 땅콩이랑 견과류 알레르기가 있어요. 이 음식에 들어가나요?", "rom": "Jeoneun ttangkong-irang gyeongwaryu allyeoreugi isseoyo. I eumsige deureoganayo?", "en": "I am allergic to peanuts and nuts. Does this dish contain them?"}, {"t": "Allergy · shellfish", "ko": "저는 조개랑 새우 알레르기가 있어요. 빼 주실 수 있어요?", "rom": "Jeoneun jogae-rang saeu allyeoreugi isseoyo. Ppa jusil su isseoyo?", "en": "I am allergic to shellfish and shrimp. Could you leave them out?"}, {"t": "Not spicy", "ko": "많이 맵지 않게 해 주세요.", "rom": "Mani maepji anke hae juseyo.", "en": "Not very spicy, please."}, {"t": "No chilli at all", "ko": "하나도 맵지 않게 해 주세요. 고추 빼 주세요.", "rom": "Hanado maepji anke hae juseyo. Gochu ppa juseyo.", "en": "Not spicy at all, please. No chilli."}, {"t": "Eating alone", "ko": "혼자 왔어요. 한 명 자리 있나요?", "rom": "Honja wasseoyo. Han myeong jari innayo?", "en": "I'm on my own. Is there a seat for one?"}, {"t": "One portion", "ko": "한 인분만 주문할 수 있어요?", "rom": "Han inbun-man jumunhal su isseoyo?", "en": "Can I order just one portion?"}, {"t": "Rice separately", "ko": "밥은 따로 주세요.", "rom": "Babeun ttaro juseyo.", "en": "Rice on the side, please."}, {"t": "Extra rice", "ko": "공기밥 하나 더 주세요.", "rom": "Gonggibap hana deo juseyo.", "en": "One more bowl of rice, please."}, {"t": "Water", "ko": "물 좀 주세요.", "rom": "Mul jom juseyo.", "en": "Some water, please."}, {"t": "The bill", "ko": "계산해 주세요.", "rom": "Gyesanhae juseyo.", "en": "The bill, please."}, {"t": "Card refused", "ko": "카드가 안 돼요. 현금으로 낼게요. 근처에 ATM 있어요?", "rom": "Kadeu-ga an dwae. Hyeongeum-euro naelgeyo. Geuncheoe ATM isseoyo?", "en": "My card isn't working. I'll pay cash. Is there an ATM nearby?"}, {"t": "No pork", "ko": "저는 돼지고기를 안 먹어요. 돼지고기 없이 만들 수 있어요?", "rom": "Jeoneun dwaeji-gogireul an meogeoyo. Dwaeji-gogi eopsi mandeul su isseoyo?", "en": "I don't eat pork. Can it be made without pork?"}, {"t": "Vegetarian", "ko": "저는 채식만 해요. 고기랑 해산물은 빼 주세요.", "rom": "Jeoneun chaesik-man haeyo. Gogi-rang haesanmureun ppa juseyo.", "en": "I only eat vegetables. No meat, no seafood."}, {"t": "Takeaway", "ko": "포장해 주세요.", "rom": "Pojanghae juseyo.", "en": "Takeaway, please."}, {"t": "Waiting list", "ko": "대기 명단에 이름 올려 주세요.", "rom": "Daegi myeongdane ireum ollyeo juseyo.", "en": "Please put my name on the waiting list."}, {"t": "Reservation", "ko": "예약하고 싶어요. 두 명, 오늘 저녁 일곱 시요.", "rom": "Yeyakhago sipeoyo. Du myeong, oneul jeonyeok ilgop siyo.", "en": "I'd like to book: two people, seven tonight."}, {"t": "Restroom", "ko": "화장실이 어디예요?", "rom": "Hwajangsiri eodiyeyo?", "en": "Where is the restroom?"}, {"t": "Wi-Fi", "ko": "와이파이 비밀번호가 뭐예요?", "rom": "Waipai bimilbeonhoga mwoyeyo?", "en": "What's the Wi-Fi password?"}, {"t": "Tax refund", "ko": "택스 리펀드 되나요? 여권 여기 있어요.", "rom": "Taeksu ripeondeu doenayo? Yeogwon yeogi isseoyo.", "en": "Do you do tax refunds? Here is my passport."}, {"t": "Taxi address", "ko": "이 주소로 가 주세요.", "rom": "I juso-ro ga juseyo.", "en": "To this address, please."}, {"t": "Stop here", "ko": "여기서 세워 주세요.", "rom": "Yeogiseo sewo juseyo.", "en": "Please stop here."}, {"t": "Card in taxi", "ko": "카드 되나요? 안 되면 현금으로 낼게요.", "rom": "Kadeu doenayo? An doemyeon hyeongeum-euro naelgeyo.", "en": "Can I pay by card? If not, I'll pay cash."}, {"t": "Luggage", "ko": "짐 좀 맡아 주실 수 있어요?", "rom": "Jim jom mata jusil su isseoyo?", "en": "Could you look after my bag?"}, {"t": "Pharmacy", "ko": "약국이 어디예요? 소화제 주세요.", "rom": "Yakgugi eodiyeyo? Sohwaje juseyo.", "en": "Where is a pharmacy? I need a digestive."}];
+
+/* ---------- tabs ---------- */
+const tabs = [...document.querySelectorAll('nav button')];
+const panels = { map:'p-map', cards:'p-cards', check:'p-check' };
+tabs.forEach(b=>b.addEventListener('click',()=>{
+  tabs.forEach(x=>x.setAttribute('aria-selected', x===b));
+  Object.values(panels).forEach(id=>document.getElementById(id).classList.remove('on'));
+  document.getElementById(panels[b.dataset.p]).classList.add('on');
+  if(b.dataset.p==='map' && window.__map) setTimeout(()=>window.__map.invalidateSize(),60);
+  if(b.dataset.p!=='map') document.getElementById('big').classList.remove('on');
+}));
+
+/* ---------- map ---------- */
+const map = L.map('map', { zoomControl:true, scrollWheelZoom:true }).setView([35.16,129.12], 11);
+window.__map = map;
+L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+  maxZoom:19,
+  attribution:'&copy; OpenStreetMap contributors'
+}).addTo(map);
+
+const markers = {};
+function popupHtml(p){
+  const hours = p.hours.map((h,i)=>`<div class="pop-row"><b>${i===0?'Hours':''}</b><span>${h}</span></div>`).join('');
+  return `
+    <div class="pop-name k">${p.ko}</div>
+    <div class="pop-en">${p.en}</div>
+    <div class="pop-cat">${p.cat_en} · ${p.area_en}</div>
+    <div class="pop-order">
+      <div class="ko k">${p.order_ko}</div>
+      <div class="rom">${p.order_rom}</div>
+      <div class="en">${p.order_en}</div>
+    </div>
+    ${hours}
+    <div class="pop-row"><b>Break</b><span>${p.break}</span></div>
+    <div class="pop-row"><b>Closed</b><span>${p.closed}</span></div>
+    <div class="pop-row"><b>Alone</b><span>${p.solo}</span></div>
+    <div class="pop-row"><b>Address</b><span class="k">${p.addr_ko}</span></div>
+    <div class="pop-links">
+      <a class="pri" href="${p.naver}" target="_blank" rel="noopener">Naver Map</a>
+      <a href="${p.google}" target="_blank" rel="noopener">Google</a>
+      <button onclick="showBig('${p.order_ko.replace(/'/g,"’")}','${p.order_rom.replace(/'/g,"’")}','${p.order_en.replace(/'/g,"’")}')">Show card</button>
+    </div>`;
+}
+PLACES.forEach(p=>{
+  const icon = L.divIcon({ className:'', html:`<div class="pin ${p.city==='Gyeongju'?'gy':''}">${p.no}</div>`,
+                           iconSize:[26,26], iconAnchor:[13,13] });
+  const m = L.marker([p.lat,p.lng], { icon, title:p.ko }).addTo(map)
+    .bindPopup(popupHtml(p), { maxWidth:300, minWidth:260, autoPan:true,
+                                autoPanPaddingTopLeft:[12,96], autoPanPaddingBottomRight:[12,70] });
+  markers[p.no] = m;
+});
+
+const cityButtons = [...document.querySelectorAll('.mapbar button')];
+function fit(city){
+  cityButtons.forEach(b=>b.classList.toggle('on', b.dataset.city===city));
+  const sel = city==='all' ? PLACES : PLACES.filter(p=>p.city===city);
+  const b = L.latLngBounds(sel.map(p=>[p.lat,p.lng]));
+  if(city==='all'){ map.fitBounds(b, { padding:[46,46] }); }
+  else { map.fitBounds(b, { padding:[40,40], maxZoom:15 }); }
+}
+cityButtons.forEach(b=>b.addEventListener('click',()=>fit(b.dataset.city)));
+
+function sizeMap(){ map.invalidateSize(); }
+window.addEventListener('resize', sizeMap);
+window.addEventListener('orientationchange', ()=>setTimeout(sizeMap,300));
+window.addEventListener('load', ()=>{ sizeMap(); fit('all'); });
+setTimeout(()=>{ sizeMap(); fit('all'); }, 350);
+fit('all');
+
+map.on('popupopen', ()=>document.getElementById('legend').style.display='none');
+map.on('popupclose', ()=>document.getElementById('legend').style.display='');
+
+/* ---------- cards ---------- */
+function showBig(ko, rom, en){
+  document.getElementById('bko').textContent = ko;
+  document.getElementById('brom').textContent = rom;
+  document.getElementById('ben').textContent = en;
+  document.getElementById('big').classList.add('on');
+}
+document.querySelectorAll('.kcard').forEach(el=>el.addEventListener('click',()=>{
+  const c = CARDS[+el.dataset.i];
+  showBig(c.ko, c.rom, c.en);
+}));
+document.getElementById('bclose').addEventListener('click',()=>document.getElementById('big').classList.remove('on'));
+document.addEventListener('keydown', e=>{ if(e.key==='Escape') document.getElementById('big').classList.remove('on'); });
+
+/* ---------- checklist ---------- */
+document.querySelectorAll('.cl-row input').forEach(inp=>{
+  const key = 'bg-'+inp.dataset.k;
+  inp.checked = localStorage.getItem(key)==='1';
+  inp.addEventListener('change',()=>localStorage.setItem(key, inp.checked?'1':'0'));
+});
+</script>
+</body>
+</html>

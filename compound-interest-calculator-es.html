@@ -147,7 +147,7 @@ table{width:100%;border-collapse:collapse;font-size:.9rem;margin-top:10px}th,td{
 "use strict";
 var L="es-MX", CUR="USD", NOTE="De tu saldo estimado de {final}, {contributed} saldría de tu bolsillo y {interest} de los intereses. Es una ilustración hipotética con una tasa constante; los rendimientos reales varían.";
 var $=function(id){return document.getElementById(id);};
-var fmt=new Intl.NumberFormat(L,{style:'currency',currency:CUR,maximumFractionDigits:0});
+var fmt=new Intl.NumberFormat(L,{style:'currency',currency:CUR,currencyDisplay:'narrowSymbol',maximumFractionDigits:0});
 function num(id){var v=parseFloat($(id).value);return isFinite(v)&&v>0?v:0;}
 function update(){
  var principal=num('principal'), monthly=num('monthly');

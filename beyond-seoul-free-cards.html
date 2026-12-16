@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#084b43">
+<title>Free Korean Order Cards — Busan &amp; Gyeongju (Beyond Seoul Vol.1)</title>
+<meta name="description" content="Five free show-to-staff Korean cards for Busan and Gyeongju: order one bowl, say an allergy, ask for the bill and a tax refund, show a taxi address, buy at a market. Korean, romanization, English and a one-line local tip.">
+<link rel="canonical" href="https://xhakr007-stack.github.io/mind-tools/beyond-seoul-free-cards.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="5 Korean order cards you can use tonight — Busan &amp; Gyeongju">
+<meta property="og:description" content="Free sample of the 24 show-to-staff Korean cards in Beyond Seoul Vol.1. Point, read the romanization, eat.">
+<meta property="og:url" content="https://xhakr007-stack.github.io/mind-tools/beyond-seoul-free-cards.html">
+<meta property="og:image" content="https://xhakr007-stack.github.io/mind-tools/beyond-seoul-cover.png">
+<meta name="twitter:card" content="summary_large_image">
+<style>
+:root{
+  --ink:#1b2430; --muted:#5f6b78; --line:#e2e7eb; --teal:#0d6e63; --teal-d:#084b43;
+  --terra:#b4552d; --sand:#f7f1e6; --cream:#fdfaf4; --gold:#c99a4e;
+}
+*{ box-sizing:border-box; -webkit-tap-highlight-color:transparent; }
+html{ scroll-behavior:smooth; }
+body{
+  margin:0; color:var(--ink); background:var(--cream);
+  font-family:"Noto Sans CJK KR","Noto Sans KR","Apple SD Gothic Neo","Malgun Gothic","Noto Sans",system-ui,-apple-system,sans-serif;
+  font-size:16px; line-height:1.55;
+}
+.k{ font-family:"Noto Sans CJK KR","Noto Sans KR","Apple SD Gothic Neo","Malgun Gothic",sans-serif; }
+a{ color:inherit; }
+.wrap{ max-width:860px; margin:0 auto; padding:0 18px; }
+
+/* top bar */
+.topbar{
+  position:sticky; top:0; z-index:900; background:var(--teal-d); color:#fff;
+  padding:calc(9px + env(safe-area-inset-top)) 0 9px;
+}
+.topbar .in{ max-width:860px; margin:0 auto; padding:0 18px; display:flex; align-items:center; gap:12px; justify-content:space-between; }
+.topbar .brand{ font-size:12.5px; letter-spacing:.14em; text-transform:uppercase; opacity:.85; }
+.topbar a.buy{
+  text-decoration:none; background:var(--gold); color:#26180a; font-weight:700;
+  font-size:13px; padding:9px 14px; border-radius:999px; white-space:nowrap;
+}
+
+/* hero */
+.hero{
+  background:linear-gradient(160deg,#0b5a50 0%,#084b43 55%,#063a34 100%);
+  color:#fff; padding:38px 0 34px; position:relative; overflow:hidden;
+}
+.hero::after{
+  content:""; position:absolute; right:-70px; top:-60px; width:300px; height:300px; border-radius:50%;
+  background:radial-gradient(circle at 35% 30%, #e0b268 0%, #c99a4e 45%, #a8762f 100%); opacity:.9;
+}
+.hero .in{ position:relative; z-index:1; }
+.eyebrow{ font-size:11px; letter-spacing:.22em; text-transform:uppercase; opacity:.8; margin:0 0 14px; }
+.hero h1{
+  font-family:"Noto Serif CJK KR",Georgia,"Times New Roman",serif;
+  font-size:clamp(30px,7.6vw,46px); line-height:1.12; margin:0 0 14px; font-weight:600; letter-spacing:-.01em;
+}
+.hero h1 em{ font-style:normal; color:#f0c988; }
+.hero p{ margin:0; max-width:34em; font-size:15px; color:#e6efea; }
+.hero p b{ color:#fff; }
+
+/* how to */
+.how{ background:var(--sand); border-bottom:1px solid #ecdfc9; padding:16px 0; }
+.how .in{ display:flex; gap:10px; align-items:flex-start; font-size:13.5px; color:#5a4a35; }
+.how .badge{ flex:0 0 auto; background:var(--terra); color:#fff; font-size:10.5px; letter-spacing:.12em; text-transform:uppercase; padding:4px 8px; border-radius:5px; margin-top:2px; }
+
+/* cards */
+section.cards{ padding:26px 0 8px; }
+.grid{ display:grid; grid-template-columns:1fr; gap:12px; margin-top:6px; }
+@media(min-width:660px){ .grid{ grid-template-columns:1fr 1fr; } }
+.kcard{
+  text-align:left; font:inherit; width:100%; cursor:pointer; background:#fff;
+  border:1.5px solid var(--ink); border-radius:13px; padding:15px 16px 16px;
+  display:flex; flex-direction:column; gap:5px; transition:transform .08s ease, box-shadow .12s ease;
+}
+.kcard:active{ transform:scale(.995); }
+.kcard:hover{ box-shadow:0 4px 16px rgba(8,75,67,.13); }
+.kcard .kn{ font-size:10px; letter-spacing:.15em; text-transform:uppercase; color:var(--terra); }
+.kcard .kko{ font-size:19px; font-weight:800; line-height:1.42; margin-top:3px; }
+.kcard .krom{ font-size:12.5px; color:var(--muted); font-style:italic; }
+.kcard .ken{ font-size:13px; color:#33414f; }
+.kcard .ktip{
+  font-size:12.5px; color:#5a4a35; background:var(--sand); border-left:3px solid var(--gold);
+  padding:8px 10px; border-radius:0 6px 6px 0; margin-top:8px;
+}
+.kcard .ktip b{ color:var(--terra); font-weight:700; }
+.tapnote{ font-size:12.5px; color:var(--muted); margin:10px 0 0; }
+
+/* full screen */
+#big{
+  position:fixed; inset:0; z-index:2000; background:#0b1512; color:#fff; display:none;
+  flex-direction:column; justify-content:center; padding:26px; text-align:left;
+}
+#big.on{ display:flex; }
+#big .bcat{ font-size:11px; letter-spacing:.2em; text-transform:uppercase; color:#f0c988; margin-bottom:16px; }
+#big .bko{ font-size:clamp(28px,8vw,56px); font-weight:800; line-height:1.34; letter-spacing:-.01em; }
+#big .brom{ font-size:clamp(15px,3.6vw,22px); color:#a9c4bb; font-style:italic; margin-top:16px; }
+#big .ben{ font-size:clamp(15px,3.6vw,22px); color:#e7efe9; margin-top:10px; }
+#big .bclose{
+  position:absolute; top:18px; right:18px; background:transparent; border:1px solid #3c5750;
+  color:#cfe0da; border-radius:999px; padding:10px 16px; font:inherit; font-size:14px; cursor:pointer;
+}
+#big .bnav{ position:absolute; left:18px; right:18px; bottom:22px; display:flex; gap:10px; }
+#big .bnav button{
+  flex:1; font:inherit; font-size:14px; padding:12px; border-radius:10px; cursor:pointer;
+  background:rgba(255,255,255,.08); color:#dfeae5; border:1px solid #3c5750;
+}
+
+/* what's inside */
+.inside{ background:#fff; border-top:1px solid var(--line); border-bottom:1px solid var(--line); padding:30px 0 32px; margin-top:28px; }
+.inside h2{ font-family:"Noto Serif CJK KR",Georgia,serif; font-size:26px; font-weight:600; margin:0 0 6px; }
+.inside .lede{ margin:0 0 18px; color:var(--muted); font-size:14.5px; }
+.inc{ list-style:none; padding:0; margin:0; display:grid; gap:10px; }
+.inc li{ display:flex; gap:11px; font-size:14px; align-items:flex-start; }
+.inc .n{
+  flex:0 0 auto; width:24px; height:24px; border-radius:50%; background:var(--sand); color:var(--terra);
+  font-size:11.5px; font-weight:700; display:flex; align-items:center; justify-content:center; margin-top:1px;
+}
+.inc b{ font-weight:700; }
+.inc span{ color:#43515f; }
+.freemap{
+  display:inline-block; margin-top:18px; text-decoration:none; font-size:14px; color:var(--teal);
+  border:1.5px solid var(--teal); border-radius:999px; padding:10px 16px; font-weight:600;
+}
+
+/* buy */
+.buy{ padding:34px 0 40px; }
+.buy h2{ font-family:"Noto Serif CJK KR",Georgia,serif; font-size:27px; margin:0 0 8px; font-weight:600; }
+.buy .price{ font-size:15px; color:var(--muted); margin:0 0 4px; }
+.buy .price b{ font-size:22px; color:var(--ink); }
+.buy .why{ font-size:14px; color:#43515f; margin:14px 0 18px; }
+.buy .btns{ display:grid; gap:9px; }
+@media(min-width:560px){ .buy .btns{ grid-template-columns:1fr 1fr; } }
+.buy .btns a{
+  display:block; text-align:center; text-decoration:none; font-weight:700; font-size:15px;
+  padding:15px 12px; border-radius:11px; border:1.5px solid var(--teal);
+}
+.buy .btns a.pri{ background:var(--teal); color:#fff; border-color:var(--teal); }
+.buy .btns a.alt{ background:#fff; color:var(--teal); }
+.buy .btns a.third{ background:var(--sand); color:#5a4a35; border-color:#e2d3bb; }
+.buy .small{ font-size:12px; color:var(--muted); margin-top:14px; line-height:1.65; }
+
+footer{ border-top:1px solid var(--line); padding:22px 0 40px; font-size:11.5px; color:#93a0ac; line-height:1.75; }
+</style>
+</head>
+<body>
+
+<div class="topbar"><div class="in">
+  <span class="brand">Beyond Seoul · Vol.1</span>
+  <a class="buy" href="https://payhip.com/b/boFMS" target="_blank" rel="noopener">Full guide · $12.99</a>
+</div></div>
+
+<header class="hero"><div class="wrap in">
+  <p class="eyebrow">Free sample · Busan &amp; Gyeongju</p>
+  <h1>5 Korean cards you can <em>use tonight</em></h1>
+  <p>Order one bowl, say an allergy, ask for the bill, get a taxi to the right door, buy at a market.
+     Korean, the sound of it, and the English — <b>hold up your phone and point</b>.
+     These five are free; the full guide carries twenty-four.</p>
+</div></header>
+
+<div class="how"><div class="wrap in">
+  <span class="badge">How</span>
+  <span>Tap a card to make it full screen, then turn the phone around. Staff read the Korean, not your accent — that is the whole trick. Works offline once this page has loaded.</span>
+</div></div>
+
+<section class="cards"><div class="wrap">
+  <div class="grid" id="grid">
+
+    <button class="kcard" data-i="0">
+      <span class="kn">01 · Order one · eating alone</span>
+      <span class="kko">돼지국밥 한 그릇 주세요. 혼자 왔어요.</span>
+      <span class="krom">Dwaeji-gukbap han geureut juseyo. Honja wasseoyo.</span>
+      <span class="ken">One bowl of pork soup with rice, please. I&#39;m on my own.</span>
+      <span class="ktip"><b>Tip</b> — Say the dish name, then the number of bowls. In Busan a single bowl is a full meal; nobody will look at you twice.</span>
+    </button>
+
+    <button class="kcard" data-i="1">
+      <span class="kn">02 · Allergy &amp; spice</span>
+      <span class="kko">땅콩 알레르기가 있어요. 안 맵게 해 주세요.</span>
+      <span class="krom">Ttangkong allyeoreugi isseoyo. An maepge hae juseyo.</span>
+      <span class="ken">I&#39;m allergic to peanuts. Not spicy, please.</span>
+      <span class="ktip"><b>Tip</b> — Show this <em>before</em> you order, not after the bowl lands. If they nod and then bring something red, ask again with 03.</span>
+    </button>
+
+    <button class="kcard" data-i="2">
+      <span class="kn">03 · The bill &amp; a receipt</span>
+      <span class="kko">계산해 주세요. 영수증 주세요.</span>
+      <span class="krom">Gyesanhae juseyo. Yeongsujeung juseyo.</span>
+      <span class="ken">The bill, please. And a receipt.</span>
+      <span class="ktip"><b>Tip</b> — Many small kitchens expect you to pay at the counter on the way out, not at the table. The receipt matters if you claim the VAT refund later.</span>
+    </button>
+
+    <button class="kcard" data-i="3">
+      <span class="kn">04 · Bus &amp; taxi destination</span>
+      <span class="kko">이 주소로 가 주세요. 여기서 세워 주세요.</span>
+      <span class="krom">I juso-ro ga juseyo. Yeogiseo sewo juseyo.</span>
+      <span class="ken">To this address, please. Stop here.</span>
+      <span class="ktip"><b>Tip</b> — Korean addresses beat shop names, because half the shops share a name. Type it under the card before you get in, and show the road address in Korean.</span>
+    </button>
+
+    <button class="kcard" data-i="4">
+      <span class="kn">05 · Market &amp; takeaway</span>
+      <span class="kko">이거 얼마예요? 두 개 주세요. 포장해 주세요.</span>
+      <span class="krom">Igeo eolmayeyo? Du gae juseyo. Pojanghae juseyo.</span>
+      <span class="ken">How much is this? Two, please. Takeaway.</span>
+      <span class="ktip"><b>Tip</b> — Ask the price first, then say how many. Buying two often gets you one extra thrown in — that is normal here, not a mistake.</span>
+    </button>
+
+  </div>
+  <p class="tapnote">Tap any card for full screen · 5 of 24. The other nineteen (no pork, vegetarian, waiting list, Wi-Fi, luggage, pharmacy, tax refund desk) are in the guide.</p>
+</div></section>
+
+<div id="big" aria-hidden="true">
+  <button class="bclose" id="bclose">Close ✕</button>
+  <div class="bcat" id="bcat"></div>
+  <div class="bko k" id="bko"></div>
+  <div class="brom" id="brom"></div>
+  <div class="ben" id="ben"></div>
+  <div class="bnav"><button id="bprev">← Previous</button><button id="bnext">Next →</button></div>
+</div>
+
+<section class="inside"><div class="wrap">
+  <h2>What the full guide adds</h2>
+  <p class="lede">Beyond Seoul Vol.1: Busan &amp; Gyeongju — Hidden Local Eats &amp; Survival Guide, edition 2026–27.</p>
+  <ul class="inc">
+    <li><span class="n">34</span><span><b>34-page PDF</b> — 14 kitchens and 2 markets Koreans travel for, with hours, break times, closing days, the price of the dish you came for, and a solo-dining verdict for each.</span></li>
+    <li><span class="n">24</span><span><b>24 show-to-staff cards</b> — the five above plus allergy, no pork, vegetarian, waiting list, reservation, restroom, Wi-Fi, luggage, pharmacy and the tax-refund desk.</span></li>
+    <li><span class="n">14</span><span><b>Interactive map</b> — 14 pins with popups, one-tap Naver Map and Google Maps, and a checklist that remembers your ticks.</span></li>
+    <li><span class="n">₩</span><span><b>Transport &amp; money</b> — KTX and SRT booking, bus and subway fares, kiosk ordering, which foreign cards work, and how the tax refund really runs.</span></li>
+    <li><span class="n">6</span><span><b>App survival pack</b> — Naver Map, Kakao T, Papago, CatchTable Global, WOWPASS, T-money — in the order you actually need them.</span></li>
+  </ul>
+  <a class="freemap" href="busan-gyeongju-map.html">Open the 14-pin map (free) →</a>
+</div></section>
+
+<section class="buy"><div class="wrap">
+  <h2>Get the whole thing — $12.99</h2>
+  <p class="price"><b>US$12.99</b> · instant download · one payment, no account, no subscription</p>
+  <p class="why">Buy it once and it is yours: the PDF reads fine on a phone, the map runs in your browser, and the cards work with the plane in flight mode.</p>
+  <div class="btns">
+    <a class="pri" href="https://payhip.com/b/boFMS" target="_blank" rel="noopener">Buy on Payhip — $12.99</a>
+    <a class="alt" href="https://xhakr.gumroad.com/l/busan-gyeongju-guide" target="_blank" rel="noopener">Buy on Gumroad — $12.99</a>
+    <a class="third" href="https://ko-fi.com/s/20c1910110" target="_blank" rel="noopener">Buy on Ko-fi — $12.99</a>
+  </div>
+  <p class="small">Same files at every store. Hours, prices and fares were re-checked on 15 December 2026; travel information changes without notice, so reconfirm on the day. Instant digital download — all sales final, except where the law requires otherwise.</p>
+</div></section>
+
+<footer><div class="wrap">
+  <p>Free sample of <em>Beyond Seoul Vol.1: Busan &amp; Gyeongju</em>, edition 2026–27. Korean used descriptively; no affiliation with any shop, app or brand named. The phrases are offered as travel help, not as medical or legal advice — if an allergy is serious, have it written in Korean by a professional before you fly.</p>
+  <p>© 2026 Beyond Seoul Guides · <a href="https://xhakr007-stack.github.io/mind-tools/">mind-tools</a></p>
+</div></footer>
+
+<script>
+(function(){
+  var cards = [].slice.call(document.querySelectorAll('.kcard'));
+  var data = cards.map(function(c){
+    return {
+      cat: c.querySelector('.kn').textContent,
+      ko:  c.querySelector('.kko').textContent,
+      rom: c.querySelector('.krom').textContent,
+      en:  c.querySelector('.ken').textContent
+    };
+  });
+  var big = document.getElementById('big');
+  var i = 0;
+  function show(n){
+    i = (n + data.length) % data.length;
+    var d = data[i];
+    document.getElementById('bcat').textContent = d.cat;
+    document.getElementById('bko').textContent = d.ko;
+    document.getElementById('brom').textContent = d.rom;
+    document.getElementById('ben').textContent = d.en;
+    big.classList.add('on');
+    big.setAttribute('aria-hidden','false');
+    document.body.style.overflow = 'hidden';
+  }
+  function hide(){
+    big.classList.remove('on');
+    big.setAttribute('aria-hidden','true');
+    document.body.style.overflow = '';
+  }
+  cards.forEach(function(c){ c.addEventListener('click', function(){ show(+c.dataset.i); }); });
+  document.getElementById('bclose').addEventListener('click', hide);
+  document.getElementById('bprev').addEventListener('click', function(){ show(i-1); });
+  document.getElementById('bnext').addEventListener('click', function(){ show(i+1); });
+  document.addEventListener('keydown', function(e){
+    if(!big.classList.contains('on')) return;
+    if(e.key === 'Escape') hide();
+    if(e.key === 'ArrowRight') show(i+1);
+    if(e.key === 'ArrowLeft') show(i-1);
+  });
+})();
+</script>
+</body>
+</html>

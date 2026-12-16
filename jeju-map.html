@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#084b43">
+<title>Jeju Island, South Korea — Map Companion | Beyond Seoul Vol.2</title>
+<meta name="description" content="Interactive companion to Beyond Seoul Vol.2: 12 verified local addresses on Jeju Island, South Korea, with hours, order cards, cashless bus fares, airport stops and rental-car rules.">
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+<style>
+:root{
+  --ink:#1b2430; --muted:#5f6b78; --line:#e2e7eb; --teal:#0d6e63; --teal-d:#084b43;
+  --terra:#b4552d; --sand:#f7f1e6; --cream:#fdfaf4;
+}
+*{ box-sizing:border-box; -webkit-tap-highlight-color:transparent; }
+html,body{ margin:0; padding:0; height:100%; }
+body{ display:flex; flex-direction:column; overflow:hidden;
+  font-family:"Noto Sans CJK KR","Noto Sans KR","Apple SD Gothic Neo","Malgun Gothic","Noto Sans",system-ui,-apple-system,sans-serif;
+  color:var(--ink); background:var(--cream); font-size:15px; line-height:1.5; }
+.k{ font-family:"Noto Sans CJK KR","Noto Sans KR","Apple SD Gothic Neo","Malgun Gothic",sans-serif; }
+header{ position:sticky; top:0; z-index:900; background:var(--teal-d); color:#fff;
+  padding:calc(10px + env(safe-area-inset-top)) 16px 0; }
+header .hd{ display:flex; align-items:baseline; justify-content:space-between; gap:10px; }
+header h1{ font-size:15px; margin:0; letter-spacing:.02em; font-weight:700; }
+header h1 span{ font-weight:400; opacity:.8; }
+header .sub{ font-size:10.5px; opacity:.75; letter-spacing:.12em; text-transform:uppercase; white-space:nowrap; }
+nav{ display:flex; gap:4px; margin-top:10px; }
+nav button{ flex:1; border:0; background:transparent; color:#cfe0da; font:inherit; font-size:12.5px;
+  padding:10px 4px 12px; border-radius:8px 8px 0 0; cursor:pointer; letter-spacing:.02em; }
+nav button[aria-selected="true"]{ background:var(--cream); color:var(--teal-d); font-weight:700; }
+main{ flex:1; min-height:0; overflow:auto; -webkit-overflow-scrolling:touch; }
+.panel{ display:none; } .panel.on{ display:block; }
+#p-map{ height:100%; }
+#map{ height:100%; background:#e8eeec; }
+.leaflet-popup-content{ margin:14px 16px 16px; width:min(80vw,318px) !important; max-height:54vh; overflow-y:auto;
+  -webkit-overflow-scrolling:touch; }
+.pop-order .ko{ word-break:keep-all; }
+.pop-row span{ word-break:keep-all; }
+.pop-name{ font-size:19px; font-weight:800; letter-spacing:-.01em; }
+.pop-en{ font-size:12.5px; color:var(--muted); font-style:italic; margin-top:2px; }
+.pop-cat{ display:inline-block; font-size:10.5px; letter-spacing:.1em; text-transform:uppercase;
+  color:var(--terra); margin:10px 0 6px; }
+.pop-order{ background:#fffdf7; border:1.5px solid var(--ink); border-radius:8px; padding:10px 12px; margin:8px 0 10px; }
+.pop-order .ko{ font-size:16px; font-weight:800; line-height:1.4; }
+.pop-order .rom{ font-size:11.5px; color:var(--muted); font-style:italic; margin-top:3px; }
+.pop-order .en{ font-size:12px; color:#33414f; }
+.pop-row{ display:flex; gap:8px; font-size:12.5px; padding:4px 0; border-bottom:1px solid var(--line); }
+.pop-row b{ flex:0 0 62px; color:var(--muted); font-weight:600; font-size:11px; letter-spacing:.04em;
+  text-transform:uppercase; padding-top:2px; }
+.pop-links{ display:flex; gap:6px; margin-top:10px; }
+.pop-links a, .pop-links button{ flex:1; text-align:center; text-decoration:none; font-size:12.5px;
+  padding:9px 6px; border-radius:8px; border:1px solid var(--teal); color:var(--teal); background:#fff; cursor:pointer; }
+.pop-links a.pri{ background:var(--teal); color:#fff; }
+.pin{ width:26px; height:26px; border-radius:50%; background:var(--teal); color:#fff; display:flex;
+  align-items:center; justify-content:center; font-size:12px; font-weight:700; border:2px solid #fff;
+  box-shadow:0 1px 4px rgba(0,0,0,.35); }
+.pin.sw{ background:var(--terra); }
+.pin.ec{ background:#7a5a1f; }
+.plane{ width:26px; height:26px; border-radius:6px; background:#1b2430; color:#fff; display:flex;
+  align-items:center; justify-content:center; font-size:13px; border:2px solid #fff; box-shadow:0 1px 4px rgba(0,0,0,.35); }
+.mapbar{ position:absolute; z-index:800; left:12px; right:12px; bottom:calc(16px + env(safe-area-inset-bottom));
+  display:flex; gap:8px; }
+.mapbar button{ flex:1; font:inherit; font-size:12.5px; padding:11px 6px; border-radius:999px;
+  border:1px solid rgba(0,0,0,.08); background:rgba(255,255,255,.96); color:var(--ink);
+  box-shadow:0 2px 10px rgba(0,0,0,.12); cursor:pointer; }
+.mapbar button.on{ background:var(--teal-d); color:#fff; }
+.legend{ position:absolute; z-index:600; right:12px; top:12px; max-width:64%; pointer-events:none;
+  background:rgba(255,255,255,.93); border-radius:8px; padding:6px 10px; font-size:11.5px; color:var(--muted);
+  box-shadow:0 1px 6px rgba(0,0,0,.1); }
+.wrap{ padding:16px; }
+.intro{ font-size:13.5px; color:#3b4a59; margin:0 0 14px; line-height:1.6; }
+.grid{ display:grid; grid-template-columns:1fr; gap:10px; }
+@media(min-width:620px){ .grid{ grid-template-columns:1fr 1fr; } }
+.kcard{ text-align:left; border:1.5px solid var(--ink); background:#fff; border-radius:12px;
+  padding:14px 15px; display:flex; flex-direction:column; gap:4px; cursor:pointer; font:inherit; }
+.kcard .kn{ font-size:10px; letter-spacing:.14em; text-transform:uppercase; color:var(--terra); }
+.kcard .kko{ font-size:17px; font-weight:800; line-height:1.4; margin-top:2px; }
+.kcard .krom{ font-size:12px; color:var(--muted); font-style:italic; }
+.kcard .ken{ font-size:12.5px; color:#33414f; }
+#big{ position:fixed; inset:0; z-index:2000; background:#0b1512; color:#fff; display:none;
+  flex-direction:column; justify-content:center; padding:24px; text-align:left; }
+#big.on{ display:flex; }
+#big .bcat{ font-size:11px; letter-spacing:.2em; text-transform:uppercase; color:#f0c988; margin-bottom:14px; }
+#big .bko{ font-size:clamp(28px,8.4vw,58px); font-weight:800; line-height:1.34; letter-spacing:-.01em; }
+#big .brom{ font-size:clamp(14px,3.4vw,22px); color:#a9c4bb; font-style:italic; margin-top:14px; }
+#big .ben{ font-size:clamp(14px,3.4vw,22px); color:#e7efe9; margin-top:10px; }
+#big .bclose{ position:absolute; top:18px; right:18px; background:transparent; border:1px solid #3c5750;
+  color:#cfe0da; border-radius:999px; padding:10px 16px; font:inherit; font-size:14px; cursor:pointer; }
+#big .bnav{ position:absolute; left:18px; right:18px; bottom:22px; display:flex; gap:10px; }
+#big .bnav button{ flex:1; font:inherit; font-size:14px; padding:12px; border-radius:10px; cursor:pointer;
+  background:rgba(255,255,255,.08); color:#dfeae5; border:1px solid #3c5750; }
+h3{ font-size:11px; letter-spacing:.16em; text-transform:uppercase; color:var(--terra); margin:22px 0 4px; }
+h3:first-of-type{ margin-top:4px; }
+.cl-row{ display:flex; align-items:flex-start; gap:10px; padding:11px 0; border-bottom:1px solid var(--line); }
+.cl-row input{ width:20px; height:20px; margin-top:1px; accent-color:var(--teal); flex:0 0 auto; }
+.cl-t{ flex:1; font-size:14px; } .cl-n{ font-size:11px; color:var(--muted); flex:0 0 auto; padding-top:3px; }
+.tbox{ background:#fff; border:1px solid var(--line); border-radius:12px; padding:14px 16px; margin-bottom:12px; }
+.tbox h2{ font-size:15px; margin:0 0 8px; }
+.trow{ display:flex; gap:10px; font-size:13px; padding:7px 0; border-bottom:1px solid var(--line); }
+.trow:last-child{ border-bottom:0; }
+.trow b{ flex:0 0 46%; font-weight:600; color:#33414f; }
+.trow span{ flex:1; color:#43515f; }
+.tnote{ background:var(--sand); border-left:3px solid var(--terra); padding:10px 12px; font-size:13px;
+  color:#5a4a35; border-radius:0 8px 8px 0; margin:10px 0; }
+footer{ padding:26px 16px 40px; font-size:11px; color:#93a0ac; line-height:1.7; }
+</style>
+</head>
+<body>
+<header>
+  <div class="hd">
+    <h1>Jeju Island <span>· South Korea</span></h1>
+    <div class="sub">Map companion</div>
+  </div>
+  <nav role="tablist">
+    <button role="tab" aria-selected="true" data-p="map">Map · 지도</button>
+    <button role="tab" aria-selected="false" data-p="cards">Cards · 카드</button>
+    <button role="tab" aria-selected="false" data-p="transport">Transport</button>
+    <button role="tab" aria-selected="false" data-p="check">Checklist</button>
+  </nav>
+</header>
+
+<main>
+  <section class="panel on" id="p-map">
+    <div style="position:relative; height:100%">
+      <div id="map"></div>
+      <div class="legend" id="legend">Green: Jeju City · terracotta: Seogwipo · brown: east coast<br>Tap a pin · pinch to separate</div>
+      <div class="mapbar">
+        <button data-city="all" class="on">All 12</button>
+        <button data-city="Jeju City">Jeju City</button>
+        <button data-city="Seogwipo">Seogwipo</button>
+        <button data-city="East coast">East</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="panel" id="p-cards">
+    <div class="wrap">
+      <p class="intro">Tap any card to show it full screen, then turn the phone round. Staff read the Korean,
+        not your accent — that is the whole trick. All twenty cards work offline once this page has loaded.</p>
+      <div class="grid" id="grid"></div>
+    </div>
+    <footer>20 phrases · from <em>Beyond Seoul Vol.2: Jeju Island, South Korea</em>, edition 2026–27.
+      Korean used descriptively; no affiliation with any shop or app named.</footer>
+  </section>
+
+  <section class="panel" id="p-transport">
+    <div class="wrap">
+      <div class="tbox">
+        <h2>Buses — cashless since 1 October 2024</h2>
+        <div id="fares"></div>
+        <div class="tnote">Tag on <b>and off</b>. Within 40 minutes of tagging off you can transfer up to
+          twice with a discount. On express buses, no tag-off means no distance fare — you may be charged the maximum.</div>
+      </div>
+      <div class="tbox">
+        <h2>Jeju Airport boarding points</h2>
+        <div id="stops"></div>
+        <div class="tnote">Confirm the route on the airport displays — assignments change. The 600 limousine
+          boards in front of Gate 5 and is the only bus with real suitcase space.</div>
+      </div>
+      <div class="tbox">
+        <h2>Rental car — the rules that get foreign drivers refused</h2>
+        <div class="trow"><b>Age</b><span>21+ standard; 26+ for premium, SUV/RV and 9-seaters</span></div>
+        <div class="trow"><b>Licence</b><span>Paper International Driving Permit (Geneva or Vienna), original — digital ones are refused</span></div>
+        <div class="trow"><b>Payment</b><span>Credit card in the driver's own name</span></div>
+        <div class="trow"><b>Bring</b><span>Permit, home licence, passport</span></div>
+        <div class="trow"><b>Pickup</b><span>Gate 5, 1st floor → Rental Car House shuttle</span></div>
+        <div class="tnote"><b>Google Maps will not give driving directions in South Korea.</b> Use Naver Map
+          or KakaoMap.</div>
+      </div>
+      <div class="tbox">
+        <h2>Airport to the old town</h2>
+        <div class="trow"><b>Express bus</b><span>Stop 1 or 2 · 1,150–2,000 won · 15–20 min + walk</span></div>
+        <div class="trow"><b>Taxi</b><span>Metered · about 15 min from the old town</span></div>
+        <div class="trow"><b>Car hire</b><span>Gate 5 → Rental Car House shuttle</span></div>
+        <div class="tnote">No transport card yet? Buy and charge one at the convenience store in arrivals —
+          drivers cannot sell you a ticket.</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="panel" id="p-check">
+    <div class="wrap">
+      <p class="intro">Ticks are saved on this device only.</p>
+      <h3>Before you fly</h3><div class="cl"><label class="cl-row"><input type="checkbox" data-k="c0-0">
+              <span class="cl-t">Paper international driving permit (Geneva or Vienna) if renting</span><span class="cl-n k">IDP</span></label><label class="cl-row"><input type="checkbox" data-k="c0-1">
+              <span class="cl-t">Transport card: buy at the airport convenience store</span><span class="cl-n k">교통카드</span></label><label class="cl-row"><input type="checkbox" data-k="c0-2">
+              <span class="cl-t">Naver Map + KakaoMap + Kakao T + Papago installed</span><span class="cl-n k">앱 설치</span></label><label class="cl-row"><input type="checkbox" data-k="c0-3">
+              <span class="cl-t">Offline map areas downloaded; this page added to home screen</span><span class="cl-n k">오프라인</span></label><label class="cl-row"><input type="checkbox" data-k="c0-4">
+              <span class="cl-t">Hotel + three restaurant addresses saved in Korean</span><span class="cl-n k">주소 저장</span></label><label class="cl-row"><input type="checkbox" data-k="c0-5">
+              <span class="cl-t">Closing days noted: Mon, Wed, Thu, Sun</span><span class="cl-n k">휴무일</span></label><label class="cl-row"><input type="checkbox" data-k="c0-6">
+              <span class="cl-t">Five-day market planned if your dates end in 2 or 7</span><span class="cl-n k">오일장</span></label></div><h3>At the airport</h3><div class="cl"><label class="cl-row"><input type="checkbox" data-k="c1-0">
+              <span class="cl-t">Buy and charge a transport card in arrivals</span><span class="cl-n k">교통카드</span></label><label class="cl-row"><input type="checkbox" data-k="c1-1">
+              <span class="cl-t">Bus Stop 1 or 2 for express routes into Jeju City</span><span class="cl-n k">버스 정류장</span></label><label class="cl-row"><input type="checkbox" data-k="c1-2">
+              <span class="cl-t">Gate 5, 1st floor → Rental Car House for a car</span><span class="cl-n k">렌터카</span></label><label class="cl-row"><input type="checkbox" data-k="c1-3">
+              <span class="cl-t">Cash for markets (notes, not coins)</span><span class="cl-n k">현금</span></label></div><h3>Every morning</h3><div class="cl"><label class="cl-row"><input type="checkbox" data-k="c2-0">
+              <span class="cl-t">Check today&#x27;s hours on the map listing</span><span class="cl-n k">영업시간</span></label><label class="cl-row"><input type="checkbox" data-k="c2-1">
+              <span class="cl-t">Check the break time: 14:20–16:30 in several kitchens</span><span class="cl-n k">브레이크</span></label><label class="cl-row"><input type="checkbox" data-k="c2-2">
+              <span class="cl-t">Card balance: 20,000 won covers a bus day</span><span class="cl-n k">잔액</span></label><label class="cl-row"><input type="checkbox" data-k="c2-3">
+              <span class="cl-t">Screenshot the order cards you will need</span><span class="cl-n k">캡처</span></label></div>
+    </div>
+    <footer>Emergency: 112 police · 119 fire and ambulance · 1330 Korea Travel Hotline (English, 24h) · 1345 immigration.</footer>
+  </section>
+</main>
+
+<div id="big" role="dialog" aria-modal="true">
+  <button class="bclose" id="bclose">Close ✕</button>
+  <div class="bcat" id="bcat"></div>
+  <div class="bko k" id="bko"></div>
+  <div class="brom" id="brom"></div>
+  <div class="ben" id="ben"></div>
+  <div class="bnav"><button id="bprev">← Previous</button><button id="bnext">Next →</button></div>
+</div>
+
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script>
+const PLACES = [{"no": 1, "city": "Jeju City", "ko": "신설오름", "en": "Sinseol Oreum", "roman": "Sinseol Oreum", "cat_en": "Momguk & dombe pork", "cat_ko": "몸국 · 돔베고기", "area_en": "Ildo-dong, Jeju City", "area_ko": "제주시 일도동 (고마로)", "addr_ko": "제주특별자치도 제주시 고마로17길 2", "addr_en": "2, Goma-ro 17-gil, Jeju-si, Jeju-do", "lat": 33.505402, "lng": 126.541614, "phone": "+82 64-758-0143", "hours": ["Tue–Sun: 08:00 – 04:00 (next day)", "Last order: 03:00"], "break": "No break — the kitchen runs across the night.", "closed": "Mondays.", "solo": "Great", "solo_note": "One bowl and one board-sized plate is a full meal for two; alone, order the momguk and a half portion of dombe. Tables turn fast at 21:00.", "menu": [{"ko": "몸국", "rom": "Momguk", "en": "Pork and seaweed soup with buckwheat", "price": "₩10,000"}, {"ko": "돔베고기", "rom": "Dombe-gogi", "en": "Boiled pork belly, sliced on a wooden board", "price": "₩20,000"}], "dish": {"ko": "몸국", "rom": "momguk", "text": "Pork broth thickened with buckwheat and seaweed. It is a Jeju dish first and a soup second: rich, faintly sour, and served with rice on the side or in the bowl."}, "order_ko": "몸국 하나 주세요. 돔베고기도 하나 주세요.", "order_rom": "Momguk hana juseyo. Dombe-gogi-do hana juseyo.", "order_en": "One momguk, please. And one dombe pork too.", "tip": "The rare Jeju kitchen that covers breakfast, dinner and the small hours with the island's two defining pork dishes. Momguk is hard to find done well outside Jeju; here it is the headline, not a side. After 22:00 the room fills with people coming off shifts — that is the hour to come.", "naver_term": "신설오름", "naver": "https://map.naver.com/p/search/%EC%8B%A0%EC%84%A4%EC%98%A4%EB%A6%84", "google": "https://maps.google.com/?cid=10579837245739456319"}, {"no": 2, "city": "Jeju City", "ko": "자매국수", "en": "Jamae Guksu", "roman": "Jamae Guksu", "cat_en": "Pork noodle soup in two short shifts", "cat_ko": "고기국수", "area_en": "Hanggol, Jeju City", "area_ko": "제주시 항골", "addr_ko": "제주특별자치도 제주시 항골남길 46", "addr_en": "46, Hanggol-nam-gil, Jeju-si, Jeju-do", "lat": 33.498621, "lng": 126.458766, "phone": "+82 64-746-2222", "hours": ["Mon–Tue, Thu–Sun: 09:00 – 14:20", "Second shift: 16:10 – 18:00"], "break": "14:20 – 16:10. The door is shut; do not queue at it.", "closed": "Wednesdays.", "solo": "Great", "solo_note": "Counter seats, one bowl, fifteen minutes. Arrive at the start of a shift, not the end — the pot is refreshed, not topped up.", "menu": [{"ko": "고기국수", "rom": "Gogi-guksu", "en": "Pork noodle soup", "price": "₩10,000"}], "dish": {"ko": "고기국수", "rom": "gogi-guksu", "text": "Jeju's pork noodle soup: a clear, peppery pork broth, thin wheat noodles, sliced pork on top, and a spoonful of salted shrimp or chilli to add yourself."}, "order_ko": "고기국수 한 그릇 주세요.", "order_rom": "Gogi-guksu han geureut juseyo.", "order_en": "One pork noodle soup, please.", "tip": "A specialist doing one thing in two short shifts. The narrow 16:10–18:00 window tells you everything about demand: locals take the early dinner here and are gone by seven. Add the salted shrimp a little at a time; it is the salt of the whole bowl.", "naver_term": "자매국수", "naver": "https://map.naver.com/p/search/%EC%9E%90%EB%A7%A4%EA%B5%AD%EC%88%98", "google": "https://maps.google.com/?cid=5208259541805555820"}, {"no": 3, "city": "Jeju City", "ko": "국수대표", "en": "Guksu Daepyo", "roman": "Guksu Daepyo", "cat_en": "Pork noodles, soup and spicy mixed", "cat_ko": "고기국수 · 고기비빔국수", "area_en": "Nohyeong-dong, Jeju City", "area_ko": "제주시 노형동", "addr_ko": "제주특별자치도 제주시 노형14길 12", "addr_en": "12, Nohyeong 14-gil, Jeju-si, Jeju-do", "lat": 33.484596, "lng": 126.479278, "phone": "+82 64-805-5011", "hours": ["Daily: 10:00 – 21:00", "Note: Korean listings show a 16:00–17:00 break; the live listing shows none"], "break": "16:00 – 17:00 per Korean listings — if the door is open at 16:30, walk in.", "closed": "No closing day listed on the live listing.", "solo": "Great", "solo_note": "The most schedule-friendly noodle stop in this book: no queue culture, no closing day, open from late morning to late evening.", "menu": [{"ko": "고기국수", "rom": "Gogi-guksu", "en": "Pork noodle soup", "price": "₩10,000"}, {"ko": "고기비빔국수", "rom": "Gogi-bibim-guksu", "en": "Spicy mixed pork noodles", "price": "₩10,000"}], "dish": {"ko": "고기비빔국수", "rom": "gogi-bibim-guksu", "text": "The same pork and noodles, drained and tossed in a sweet-hot gochujang sauce. Order it beside the soup, not instead of it: they are different dishes, not variations."}, "order_ko": "고기국수 하나, 고기비빔국수 하나 주세요.", "order_rom": "Gogi-guksu hana, gogi-bibim-guksu hana juseyo.", "order_en": "One pork noodle soup and one spicy mixed pork noodles, please.", "tip": "In the Nohyeong residential grid on the airport side of the city, which makes it the right first or last meal of a trip. Order both bowls for two people and split them; the bibim is sweet before it is hot.", "naver_term": "국수대표 제주", "naver": "https://map.naver.com/p/search/%EA%B5%AD%EC%88%98%EB%8C%80%ED%91%9C%20%EC%A0%9C%EC%A3%BC", "google": "https://maps.google.com/?cid=12060519081249137655"}, {"no": 4, "city": "Jeju City", "ko": "제주돔베고기집", "en": "Jeju Dombe Gogijip", "roman": "Jeju Dombe Gogijip", "cat_en": "Dombe pork as a full meal", "cat_ko": "돔베고기", "area_en": "Nohyeong-dong, Jeju City", "area_ko": "제주시 노형동", "addr_ko": "제주특별자치도 제주시 월랑로4길 6", "addr_en": "6, Wollang-ro 4-gil, Jeju-si, Jeju-do", "lat": 33.487794, "lng": 126.478554, "phone": "+82 64-713-9949 · 0503-7154-1285", "hours": ["Daily: 11:30 – 23:00"], "break": "15:00 – 16:30.", "closed": "No closing day listed on the live listing.", "solo": "Possible", "solo_note": "The lunch set is built for one; the board alone is built for two or three. Go at lunch if you are alone.", "menu": [{"ko": "점심 돔베 세트", "rom": "Jeomsim dombe set", "en": "Lunch dombe pork set with rice and soup", "price": "₩15,000"}, {"ko": "돔베고기", "rom": "Dombe-gogi", "en": "Boiled pork belly, board-served", "price": "price on the board"}], "dish": {"ko": "돔베고기", "rom": "dombe-gogi", "text": "Thick slices of boiled pork belly, named for the wooden board (dombe) it is served on. Dip in salted shrimp sauce, wrap in lettuce with kimchi, or eat it over rice."}, "order_ko": "점심 돔베 세트 하나 주세요.", "order_rom": "Jeomsim dombe set hana juseyo.", "order_en": "One lunch dombe pork set, please.", "tip": "Dombe pork as a meal rather than a drinking snack, with a lunch set that makes it an easy midday anchor. The 0503 number is a virtual number used by Korean map platforms and connects normally inside Korea; 064-713-9949 is the shop's own line.", "naver_term": "제주돔베고기집", "naver": "https://map.naver.com/p/search/%EC%A0%9C%EC%A3%BC%EB%8F%94%EB%B2%A0%EA%B3%A0%EA%B8%B0%EC%A7%91", "google": "https://maps.google.com/?cid=11431475376045329352"}, {"no": 5, "city": "Jeju City", "ko": "은희네해장국 본점", "en": "Eunhuine Haejangguk — Main Store", "roman": "Eunhuine Haejangguk Bonjeom", "cat_en": "Pork hangover soup from 06:00", "cat_ko": "해장국", "area_en": "Ildo 2-dong, Jeju City", "area_ko": "제주시 일도2동", "addr_ko": "제주특별자치도 제주시 고마로13길 8", "addr_en": "8, Goma-ro 13-gil, Jeju-si, Jeju-do", "lat": 33.508523, "lng": 126.540804, "phone": "+82 64-726-5622", "hours": ["Mon–Wed, Fri: 06:00 – 15:00", "Sat–Sun: 06:00 – 14:00"], "break": "No break — a single shift that ends mid-afternoon.", "closed": "Thursdays.", "solo": "Great", "solo_note": "A four-table room at six in the morning: workers, taxi drivers, one tourist. Order, eat, leave — nobody lingers.", "menu": [{"ko": "해장국", "rom": "Haejangguk", "en": "Pork hangover soup with rice", "price": "price not published"}], "dish": {"ko": "해장국", "rom": "haejangguk", "text": "Pork-based hangover soup: a milky, peppery broth with pork, cabbage and bean sprouts, rice served alongside. At 06:00 it is simply breakfast."}, "order_ko": "해장국 하나 주세요. 공기밥 하나 추가해 주세요.", "order_rom": "Haejangguk hana juseyo. Gonggibap hana chugahae juseyo.", "order_en": "One hangover soup, please. And one extra bowl of rice.", "tip": "A 6 a.m. soup kitchen in the truest sense. Haejangguk here is pork-based — not the beef and bracken version you may have read about — and it is breakfast, whatever you did the night before. Go before 09:00 or expect to share a table.", "naver_term": "은희네해장국 본점", "naver": "https://map.naver.com/p/search/%EC%9D%80%ED%9D%AC%EB%84%A4%ED%95%B4%EC%9E%A5%EA%B5%AD%20%EB%B3%B8%EC%A0%90", "google": "https://maps.google.com/?cid=3903090351692845615"}, {"no": 6, "city": "Jeju City", "ko": "동문시장", "en": "Dongmun Market", "roman": "Dongmun Sijang", "cat_en": "Daily market & winter night market", "cat_ko": "전통시장", "area_en": "Ildo-il-dong, Jeju City", "area_ko": "제주시 일도일동", "addr_ko": "제주특별자치도 제주시 관덕로14길 20", "addr_en": "20, Gwanduk-ro 14-gil, Jeju-si, Jeju-do", "lat": 33.511513, "lng": 126.526256, "phone": "+82 64-752-3001", "hours": ["Market: 07:00 – 21:00 daily", "Night market (winter): 18:00 – 24:00"], "break": "None; individual stalls set their own hours.", "closed": "None listed — stalls vary, and a few close on Sundays.", "solo": "Excellent", "solo_note": "The best solo eating on the island: buy one small thing, eat it standing, decide again. No table service and no minimum.", "menu": [{"ko": "생선회 (횟감)", "rom": "Saengseon-hoe", "en": "Sliced raw fish, sold by weight in set packs", "price": "varies"}, {"ko": "감귤", "rom": "Gyul", "en": "Jeju tangerines, by the bag or box", "price": "varies"}, {"ko": "야시장 꼬치", "rom": "Night-market skewers", "en": "Evening stalls, winter season only", "price": "varies"}], "dish": {"ko": "동문시장", "rom": "Dongmun Sijang", "text": "Jeju City's central market: raw fish, tangerines, snack food and souvenirs under one roof, steps from the old town. The morning market and the night market are different experiences."}, "order_ko": "이거 얼마예요? 두 개 주세요.", "order_rom": "Igeo eolmayeyo? Du gae juseyo.", "order_en": "How much is this? Two, please.", "tip": "Come twice: once in the morning for the working market, once after 18:00 in winter for the night stalls — they are not the same place. Cash still moves faster than a card at the small stalls even though every bus on the island is cashless.", "naver_term": "동문시장", "naver": "https://map.naver.com/p/search/%EB%8F%99%EB%AC%B8%EC%8B%9C%EC%9E%A5", "google": "https://maps.google.com/?cid=16401896872364028838"}, {"no": 7, "city": "Seogwipo", "ko": "서귀포매일올레시장", "en": "Seogwipo Maeil Olle Market", "roman": "Seogwipo Maeil Olle Sijang", "cat_en": "The south coast's daily market", "cat_ko": "전통시장", "area_en": "Jungang-dong, Seogwipo", "area_ko": "서귀포시 중앙동", "addr_ko": "제주특별자치도 서귀포시 중앙로62번길 18", "addr_en": "18, Jungang-ro 62beon-gil, Seogwipo-si, Jeju-do", "lat": 33.25015, "lng": 126.563232, "phone": "+82 64-762-1949", "hours": ["Summer: 07:00 – 21:00", "Winter: 07:00 – 20:00"], "break": "None; individual stalls vary.", "closed": "None listed — stalls vary.", "solo": "Excellent", "solo_note": "Covered, walkable, and built for eating on your feet. One round of three stalls is a meal.", "menu": [{"ko": "시장 먹거리", "rom": "Sijang meokgeori", "en": "Market food — graze one stall at a time", "price": "varies"}, {"ko": "갈치·옥돔 건어물", "rom": "Dried cutlassfish & tilefish", "en": "Gift packs, vacuum-sealed", "price": "varies"}], "dish": {"ko": "올레시장", "rom": "Olle Sijang", "text": "Covered alleys of food stalls and produce in the middle of Seogwipo. It is the natural centre of a south-coast food day and the reliable fallback when a kitchen is shut."}, "order_ko": "이거 얼마예요? 카드 돼요?", "order_rom": "Igeo eolmayeyo? Kadeu dwaeyo?", "order_en": "How much is this? Can I pay by card?", "tip": "Pair a market graze with a sit-down cutlassfish meal ten minutes away at Negeori Sikdang (page 20) — that is the Seogwipo day locals actually eat. The market phone number is the market office, not a stall.", "naver_term": "서귀포매일올레시장", "naver": "https://map.naver.com/p/search/%EC%84%9C%EA%B7%80%ED%8F%AC%EB%A7%A4%EC%9D%BC%EC%98%AC%EB%A0%88%EC%8B%9C%EC%9E%A5", "google": "https://maps.google.com/?cid=14504502809294506565"}, {"no": 8, "city": "Jeju City", "ko": "제주시민속오일시장", "en": "Jeju City Folk Five-Day Market", "roman": "Jeju Sijang Minseok Oiljang", "cat_en": "Five-day market — dates ending in 2 or 7", "cat_ko": "오일장", "area_en": "Orai-dong, west Jeju City", "area_ko": "제주시 오라이동", "addr_ko": "제주특별자치도 제주시 오일장서길 26", "addr_en": "26, Oiljang-seo-gil, Jeju-si, Jeju-do", "lat": 33.497241, "lng": 126.475484, "phone": "+82 64-743-5985", "hours": ["Market days: 2nd, 7th, 12th, 17th, 22nd, 27th of each month", "Best: Morning"], "break": "Not applicable.", "closed": "Every date that does not end in 2 or 7.", "solo": "Excellent", "solo_note": "Stools at a stall, one bowl, no menu in English. Point at what the person next to you is eating.", "menu": [{"ko": "시장 식당", "rom": "Sijang sikdang", "en": "Vendor food stalls — sit where the sellers eat", "price": "varies"}, {"ko": "감귤·건어물", "rom": "Tangerines & dried fish", "en": "Bought direct from producers", "price": "varies"}], "dish": {"ko": "오일장", "rom": "oiljang", "text": "Jeju's rotating five-day market. Produce, dried goods, tools, snacks and food stalls feeding the vendors themselves — the closest thing to the island's old trading day."}, "order_ko": "얼마예요? 하나 주세요.", "order_rom": "Eolmayeyo? Hana juseyo.", "order_en": "How much is it? One, please.", "tip": "If your dates include a 2 or a 7, protect that morning. Vendors rotate around the island on the same digit pattern, so the market is either on or it is a car park. Confirm the date on the market's map listing before you drive out — schedules shift around holidays.", "naver_term": "제주시민속오일시장", "naver": "https://map.naver.com/p/search/%EC%A0%9C%EC%A3%BC%EC%8B%9C%EB%AF%BC%EC%86%8D%EC%98%A4%EC%9D%BC%EC%8B%9C%EC%9E%A5", "google": "https://maps.google.com/?cid=14657608303508809352"}, {"no": 9, "city": "East coast", "ko": "백기해녀의 집", "en": "Baekgi Haenyeo-ui Jip", "roman": "Baekgi Haenyeo-ui Jip", "cat_en": "Haenyeo kitchen — mulhoe on the east coast", "cat_ko": "물회", "area_en": "Goseong-ri, Seongsan-eup (east coast)", "area_ko": "서귀포시 성산읍 고성리", "addr_ko": "제주특별자치도 서귀포시 성산읍 일출로 88-19", "addr_en": "88-19, Ilchul-ro, Seongsan-eup, Seogwipo-si, Jeju-do", "lat": 33.449969, "lng": 126.922406, "phone": "+82 64-782-0673", "hours": ["Mon–Tue, Thu–Sun: 07:30 – 17:00"], "break": "Not confirmed — the kitchen closes when the fish runs out.", "closed": "Wednesdays.", "solo": "Great", "solo_note": "One bowl per person, and haenyeo kitchens are used to people eating alone at 10 a.m. after a dive.", "menu": [{"ko": "물회", "rom": "Mulhoe", "en": "Raw fish in chilled spicy broth", "price": "price not published — call ahead"}], "dish": {"ko": "물회", "rom": "mulhoe", "text": "Raw fish in an icy, spicy, vinegary broth with vegetables and sesame — the defining summer dish of the east coast. It arrives cold enough to hurt."}, "order_ko": "물회 하나 주세요. 덜 맵게 해 주세요.", "order_rom": "Mulhoe hana juseyo. Deol maepge hae juseyo.", "order_en": "One mulhoe, please. Less spicy, please.", "tip": "A haenyeo (women divers') kitchen in the Seongsan area, serving what came out of the water that morning. Small, weather-dependent operations like this change hours without notice — call before you drive out, and take the price from the board.", "naver_term": "백기해녀의 집", "naver": "https://map.naver.com/p/search/%EB%B0%B1%EA%B8%B0%ED%95%B4%EB%85%80%EC%9D%98%20%EC%A7%91", "google": "https://maps.google.com/?cid=14115509932820944409"}, {"no": 10, "city": "Jeju City", "ko": "우진해장국", "en": "Ujin Haejangguk", "roman": "Ujin Haejangguk", "cat_en": "Bracken beef soup & momguk", "cat_ko": "고사리육개장 · 몸국", "area_en": "Seosa-ro, Jeju City", "area_ko": "제주시 서사로", "addr_ko": "제주특별자치도 제주시 서사로 11", "addr_en": "11, Seosa-ro, Jeju-si, Jeju-do", "lat": 33.511517, "lng": 126.520001, "phone": "+82 64-757-3393", "hours": ["Main hall: 06:00 – 22:00 daily", "Annex: 08:00 – 16:00, closed Tuesdays"], "break": "No break listed for the main hall.", "closed": "None listed for the main hall; some sources report Seollal and Chuseok closures. The annex is reported closed on Tuesdays.", "solo": "Great", "solo_note": "Long hours and single bowls — the flexible haejangguk option when the 06:00 kitchens have already closed.", "menu": [{"ko": "고사리육개장", "rom": "Gosari-yukgaejang", "en": "Bracken and shredded beef soup", "price": "₩11,000"}, {"ko": "몸국", "rom": "Momguk", "en": "Pork and seaweed soup", "price": "₩11,000"}], "dish": {"ko": "고사리육개장", "rom": "gosari-yukgaejang", "text": "Shredded beef and bracken in a thick, dark, long-simmered broth — a Jeju original, and not the red mainland yukgaejang of the same name."}, "order_ko": "고사리육개장 하나 주세요. 몸국 하나도 주세요.", "order_rom": "Gosari-yukgaejang hana juseyo. Momguk hanado juseyo.", "order_en": "One bracken beef soup, please. And one momguk too.", "tip": "Six in the morning to ten at night, which makes it the safety net of this route: whenever you land, something here is still on the stove. Both versions of the annex hours are shown because Korean listings disagree — the main hall is the sure thing.", "naver_term": "우진해장국", "naver": "https://map.naver.com/p/search/%EC%9A%B0%EC%A7%84%ED%95%B4%EC%9E%A5%EA%B5%AD", "google": "https://maps.google.com/?cid=14739884371409034274"}, {"no": 11, "city": "Jeju City", "ko": "올래국수 본점", "en": "Ollae Guksu — Main Store", "roman": "Ollae Guksu Bonjeom", "cat_en": "Morning-only pork noodles", "cat_ko": "고기국수", "area_en": "Gwiarang-gil, Jeju City", "area_ko": "제주시 귀아랑길", "addr_ko": "제주특별자치도 제주시 귀아랑길 24", "addr_en": "24, Gwiarang-gil, Jeju-si, Jeju-do", "lat": 33.491519, "lng": 126.497258, "phone": "+82 64-742-7355", "hours": ["Mon–Sat: 08:00 – 15:00"], "break": "None — one shift, and it ends when the pot does.", "closed": "Sundays.", "solo": "Great", "solo_note": "The queue is the only social pressure. Take a number, stand outside, eat in twelve minutes.", "menu": [{"ko": "고기국수", "rom": "Gogi-guksu", "en": "Pork noodle soup", "price": "₩11,000"}], "dish": {"ko": "고기국수", "rom": "gogi-guksu", "text": "The same pork noodle soup as everywhere else on this island, and the reason the queue exists: a broth that tastes of long boiling rather than seasoning."}, "order_ko": "고기국수 한 그릇 주세요. 곱빼기로 주세요.", "order_rom": "Gogi-guksu han geureut juseyo. Gopbaegi-ro juseyo.", "order_en": "One pork noodle soup, please. A double portion.", "tip": "A morning-only institution: closed Sundays and shut by mid-afternoon, it is not chasing tourists — it is feeding a neighbourhood. Join the queue early, before 10:00 if you can.", "naver_term": "올래국수 본점", "naver": "https://map.naver.com/p/search/%EC%98%AC%EB%9E%98%EA%B5%AD%EC%88%98%20%EB%B3%B8%EC%A0%90", "google": "https://maps.google.com/?cid=15838363858055011314"}, {"no": 12, "city": "Seogwipo", "ko": "네거리식당", "en": "Negeori Sikdang", "roman": "Negeori Sikdang", "cat_en": "Cutlassfish soup & braise, Seogwipo", "cat_ko": "갈치국 · 갈치조림", "area_en": "Seomun-dong, Seogwipo", "area_ko": "서귀포시 서문동", "addr_ko": "제주특별자치도 서귀포시 서문로29번길 20", "addr_en": "20, Seomun-ro 29beon-gil, Seogwipo-si, Jeju-do", "lat": 33.24853, "lng": 126.559324, "phone": "+82 64-762-5513", "hours": ["Daily: 07:00 – 21:40", "Last order: 20:40"], "break": "None listed — the kitchen runs all day.", "closed": "Open year-round per listings; confirm holiday opening.", "solo": "Good", "solo_note": "The soup is one person's; the braise is not. Alone, order the soup and a bowl of rice and watch a table of four argue over the middle.", "menu": [{"ko": "갈치국", "rom": "Galchi-guk", "en": "Cutlassfish soup, one serving", "price": "₩16,000"}, {"ko": "갈치조림 (중)", "rom": "Galchi-jorim, medium", "en": "Braised cutlassfish, serves 2", "price": "₩55,000"}], "dish": {"ko": "갈치국", "rom": "galchi-guk", "text": "Clear cutlassfish soup: radish-sweet broth, whole sections of silver fish, no chilli. The braise (갈치조림) is the same fish in a red sauce, and it is a table dish for two."}, "order_ko": "갈치국 하나 주세요. 갈치조림은 중자로 주세요.", "order_rom": "Galchi-guk hana juseyo. Galchi-jorim-eun jungja-ro juseyo.", "order_en": "One cutlassfish soup, please. And a medium braised cutlassfish.", "tip": "Seogwipo's cutlassfish reference point, five minutes from the Olle Market. The clear soup is what residents order; the braise is the shared centrepiece and the reason a family books a table. Long hours make it easy to fit around market wandering.", "naver_term": "네거리식당", "naver": "https://map.naver.com/p/search/%EB%84%A4%EA%B1%B0%EB%A6%AC%EC%8B%9D%EB%8B%B9", "google": "https://maps.google.com/?cid=10983077343795409993"}];
+const CARDS = [{"t": "Order one", "ko": "고기국수 한 그릇 주세요", "rom": "gogi-guksu han geureut juseyo", "en": "One pork noodle soup, please", "n": "Card 1"}, {"t": "Order one", "ko": "몸국 하나 주세요", "rom": "momguk hana juseyo", "en": "One momguk, please", "n": "Card 2"}, {"t": "Order one", "ko": "돔베고기 하나 주세요", "rom": "dombe-gogi hana juseyo", "en": "One dombe pork, please", "n": "Card 3"}, {"t": "Order one", "ko": "해장국 하나 주세요", "rom": "haejangguk hana juseyo", "en": "One hangover soup, please", "n": "Card 4"}, {"t": "Order one", "ko": "갈치국 하나 주세요", "rom": "galchi-guk hana juseyo", "en": "One cutlassfish soup, please", "n": "Card 5"}, {"t": "Order one", "ko": "물회 하나 주세요", "rom": "mulhoe hana juseyo", "en": "One mulhoe, please", "n": "Card 6"}, {"t": "Spice", "ko": "덜 맵게 해주세요", "rom": "deol maepge haejuseyo", "en": "Please make it less spicy", "n": "Card 7"}, {"t": "Spice", "ko": "맵지 않게 해주세요", "rom": "maepji anke haejuseyo", "en": "Please make it not spicy", "n": "Card 8"}, {"t": "Allergy", "ko": "고수 빼주세요", "rom": "gosu ppaejuseyo", "en": "No cilantro, please", "n": "Card 9"}, {"t": "Allergy", "ko": "땅콩 알레르기가 있어요", "rom": "ttangkong allereugiga isseoyo", "en": "I have a peanut allergy", "n": "Card 10"}, {"t": "Allergy", "ko": "해산물 알레르기가 있어요", "rom": "haesanmul allereugiga isseoyo", "en": "I have a seafood allergy", "n": "Card 11"}, {"t": "Table", "ko": "물 주세요", "rom": "mul juseyo", "en": "Water, please", "n": "Card 12"}, {"t": "Table", "ko": "반찬 더 주세요", "rom": "banchan deo juseyo", "en": "More side dishes, please", "n": "Card 13"}, {"t": "Table", "ko": "공기밥 하나 추가해 주세요", "rom": "gonggibap hana chugahae juseyo", "en": "One extra bowl of rice, please", "n": "Card 14"}, {"t": "Market", "ko": "포장해 주세요", "rom": "pojanghae juseyo", "en": "To go, please", "n": "Card 15"}, {"t": "Market", "ko": "얼마예요?", "rom": "eolmayeyo?", "en": "How much is it?", "n": "Card 16"}, {"t": "Market", "ko": "카드 돼요?", "rom": "kadeu dwaeyo?", "en": "Can I pay by card?", "n": "Card 17"}, {"t": "Paying", "ko": "계산해 주세요", "rom": "gyesanhae juseyo", "en": "The bill, please", "n": "Card 18"}, {"t": "Paying", "ko": "몇 시까지 해요?", "rom": "myeot sikkaji haeyo?", "en": "What time are you open until?", "n": "Card 19"}, {"t": "Leaving", "ko": "감사합니다, 잘 먹었습니다", "rom": "gamsahamnida, jal meogeotseumnida", "en": "Thank you, that was delicious", "n": "Card 20"}];
+const FARES = [{"k": "Trunk / branch bus (간선·지선)", "v": "1,150 won flat"}, {"k": "Express bus (급행)", "v": "2,000 won to 20 km, up to 3,000 won beyond 40 km"}, {"k": "Airport limousine 600", "v": "1,300 – 5,500 won by distance"}, {"k": "Airport buses 800 / 800-1", "v": "1,300 – 5,000 won by distance"}, {"k": "Transfer", "v": "free within 40 minutes of tagging off, up to 2 transfers"}, {"k": "Boarding", "v": "cashless since 1 October 2024 — transport card, postpaid card or QR"}];
+const STOPS = [{"k": "111 · 121 · 131 · 132 (express)", "v": "Stop 1"}, {"k": "101 · 181 (express)", "v": "Stop 2"}, {"k": "102 · 151 (express)", "v": "Stop 4"}, {"k": "182 · 800", "v": "Stop 5"}, {"k": "600 (airport limousine)", "v": "In front of Gate 5"}];
+const AIRPORT = {"ko": "제주국제공항", "en": "Jeju International Airport", "lat": 33.510414, "lng": 126.491353, "note": "Gate 5, 1st floor → cross to the Rental Car House"};
+
+/* ---------- tabs ---------- */
+const tabs = [...document.querySelectorAll('nav button')];
+const panels = { map:'p-map', cards:'p-cards', transport:'p-transport', check:'p-check' };
+tabs.forEach(b=>b.addEventListener('click',()=>{
+  tabs.forEach(x=>x.setAttribute('aria-selected', x===b));
+  Object.values(panels).forEach(id=>document.getElementById(id).classList.remove('on'));
+  document.getElementById(panels[b.dataset.p]).classList.add('on');
+  if(b.dataset.p==='map' && window.__map) setTimeout(()=>window.__map.invalidateSize(),60);
+  if(b.dataset.p!=='cards') document.getElementById('big').classList.remove('on');
+}));
+
+/* ---------- cards grid ---------- */
+const grid = document.getElementById('grid');
+CARDS.forEach((c,i)=>{
+  const b = document.createElement('button');
+  b.className='kcard'; b.dataset.i=i;
+  b.innerHTML = `<span class="kn">${c.n} · ${c.t}</span><span class="kko k">${c.ko}</span>`+
+                `<span class="krom">${c.rom}</span><span class="ken">${c.en}</span>`;
+  grid.appendChild(b);
+});
+
+/* ---------- transport tables ---------- */
+const fares = document.getElementById('fares');
+FARES.forEach(f=>{ fares.insertAdjacentHTML('beforeend', `<div class="trow"><b>${f.k}</b><span>${f.v}</span></div>`); });
+const stops = document.getElementById('stops');
+STOPS.forEach(s=>{ stops.insertAdjacentHTML('beforeend', `<div class="trow"><b>${s.k}</b><span>${s.v}</span></div>`); });
+
+/* ---------- map ---------- */
+const map = L.map('map', { zoomControl:true, scrollWheelZoom:true }).setView([33.44,126.60], 10);
+window.__map = map;
+L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+  maxZoom:19, attribution:'&copy; OpenStreetMap contributors'
+}).addTo(map);
+
+function popupHtml(p){
+  const hours = p.hours.map((h,i)=>`<div class="pop-row"><b>${i===0?'Hours':''}</b><span>${h}</span></div>`).join('');
+  const menu = p.menu.map((m,i)=>`<div class="pop-row"><b>${i===0?'Menu':''}</b><span><span class="k">${m.ko}</span> — ${m.price}<br><span style="color:#5f6b78;font-size:11.5px">${m.en}</span></span></div>`).join('');
+  return `
+    <div class="pop-name k">${p.ko}</div>
+    <div class="pop-en">${p.en}</div>
+    <div class="pop-cat">${p.cat_en} · ${p.area_en}</div>
+    <div class="pop-order">
+      <div class="ko k">${p.order_ko}</div>
+      <div class="rom">${p.order_rom}</div>
+      <div class="en">${p.order_en}</div>
+    </div>
+    ${hours}
+    ${menu}
+    <div class="pop-row"><b>Break</b><span>${p.break}</span></div>
+    <div class="pop-row"><b>Closed</b><span>${p.closed}</span></div>
+    <div class="pop-row"><b>Alone</b><span>${p.solo}</span></div>
+    <div class="pop-row"><b>Address</b><span class="k">${p.addr_ko}</span></div>
+    <div class="pop-row"><b>Phone</b><span>${p.phone}</span></div>
+    <div class="pop-row"><b>Why go</b><span>${p.tip.length>170 ? p.tip.slice(0,168)+'…' : p.tip}</span></div>
+    <div class="pop-links">
+      <a class="pri" href="${p.naver}" target="_blank" rel="noopener">Naver Map</a>
+      <a href="${p.google}" target="_blank" rel="noopener">Google</a>
+      <button onclick="showBig('${p.order_ko.replace(/'/g,'’')}','${p.order_rom.replace(/'/g,'’')}','${p.order_en.replace(/'/g,'’')}','Order at ${p.en.replace(/'/g,'’')}')">Show card</button>
+    </div>`;
+}
+
+PLACES.forEach(p=>{
+  const cls = p.city==='Seogwipo' ? 'sw' : (p.city==='East coast' ? 'ec' : '');
+  const icon = L.divIcon({ className:'', html:`<div class="pin ${cls}">${p.no}</div>`,
+                           iconSize:[26,26], iconAnchor:[13,13] });
+  L.marker([p.lat,p.lng], { icon, title:p.ko }).addTo(map)
+    .bindPopup(popupHtml(p), { maxWidth:330, minWidth:262, autoPan:true,
+                                autoPanPaddingTopLeft:[10,92], autoPanPaddingBottomRight:[10,112] });
+});
+
+L.marker([AIRPORT.lat, AIRPORT.lng], {
+  icon: L.divIcon({ className:'', html:'<div class="plane">✈</div>', iconSize:[26,26], iconAnchor:[13,13] }),
+  title: AIRPORT.ko
+}).addTo(map).bindPopup(`<div class="pop-name k">${AIRPORT.ko}</div>
+  <div class="pop-en">${AIRPORT.en}</div>
+  <div class="pop-row"><b>Car hire</b><span>${AIRPORT.note}</span></div>
+  <div class="pop-row"><b>Bus</b><span>Stops 1, 2, 4, 5 — see the Transport tab</span></div>`, { maxWidth:280, minWidth:240 });
+
+const cityButtons = [...document.querySelectorAll('.mapbar button')];
+function fit(city){
+  cityButtons.forEach(b=>b.classList.toggle('on', b.dataset.city===city));
+  const sel = city==='all' ? PLACES : PLACES.filter(p=>p.city===city);
+  const b = L.latLngBounds(sel.map(p=>[p.lat,p.lng]));
+  if(city==='all'){ map.fitBounds(b, { padding:[40,40] }); }
+  else { map.fitBounds(b, { padding:[36,36], maxZoom:14 }); }
+}
+cityButtons.forEach(b=>b.addEventListener('click',()=>fit(b.dataset.city)));
+window.addEventListener('resize', ()=>map.invalidateSize());
+window.addEventListener('orientationchange', ()=>setTimeout(()=>map.invalidateSize(),300));
+setTimeout(()=>{ map.invalidateSize(); fit('all'); }, 300);
+fit('all');
+map.on('popupopen', ()=>document.getElementById('legend').style.display='none');
+map.on('popupclose', ()=>document.getElementById('legend').style.display='');
+
+/* ---------- full screen card ---------- */
+let ci = 0;
+function showBig(ko, rom, en, cat){
+  document.getElementById('bcat').textContent = cat || '';
+  document.getElementById('bko').textContent = ko;
+  document.getElementById('brom').textContent = rom;
+  document.getElementById('ben').textContent = en;
+  document.getElementById('big').classList.add('on');
+}
+function showCard(n){
+  ci = (n + CARDS.length) % CARDS.length;
+  const c = CARDS[ci];
+  showBig(c.ko, c.rom, c.en, c.n + ' · ' + c.t);
+}
+grid.addEventListener('click', e=>{
+  const b = e.target.closest('.kcard'); if(!b) return;
+  showCard(+b.dataset.i);
+});
+document.getElementById('bclose').addEventListener('click', ()=>document.getElementById('big').classList.remove('on'));
+document.getElementById('bprev').addEventListener('click', ()=>showCard(ci-1));
+document.getElementById('bnext').addEventListener('click', ()=>showCard(ci+1));
+document.addEventListener('keydown', e=>{
+  if(!document.getElementById('big').classList.contains('on')) return;
+  if(e.key==='Escape') document.getElementById('big').classList.remove('on');
+  if(e.key==='ArrowRight') showCard(ci+1);
+  if(e.key==='ArrowLeft') showCard(ci-1);
+});
+
+/* ---------- checklist ---------- */
+document.querySelectorAll('.cl-row input').forEach(inp=>{
+  const key = 'jeju-'+inp.dataset.k;
+  inp.checked = localStorage.getItem(key)==='1';
+  inp.addEventListener('change',()=>localStorage.setItem(key, inp.checked?'1':'0'));
+});
+</script>
+</body>
+</html>

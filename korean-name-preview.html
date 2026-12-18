@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Free Korean Name Preview — Your Name in Hangul with Pronunciation</title>
+<meta name="description" content="Type your name and preview it in Korean Hangul with romanization, syllable-by-syllable pronunciation, and a friendly meaning-feel note. Free, instant, copy-ready.">
+<meta name="keywords" content="Korean name, Hangul name, name in Korean, Korean calligraphy, Hangul transliteration, Korean seal stamp">
+<link rel="canonical" href="https://xhakr007-stack.github.io/mind-tools/korean-name-preview.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Free Korean Name Preview — Your Name in Hangul">
+<meta property="og:description" content="Preview your name in Korean Hangul with pronunciation and romanization, then copy it in one tap.">
+<meta property="og:url" content="https://xhakr007-stack.github.io/mind-tools/korean-name-preview.html">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Free Korean Name Preview — Your Name in Hangul">
+<meta name="twitter:description" content="Preview your name in Korean Hangul with pronunciation and romanization, then copy it in one tap.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='20' fill='%233b82f6'/%3E%3Ctext x='50' y='68' font-size='55' text-anchor='middle' fill='white' font-family='sans-serif' font-weight='bold'%3EM%3C/text%3E%3C/svg%3E">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-XTN2TZX3ZQ"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-XTN2TZX3ZQ');</script>
+<style>
+:root{--bg:#f6f7fb;--card:#fff;--text:#1d2433;--muted:#667085;--line:#e2e6f0;--brand:#2563eb;--brand2:#1d4ed8;--seal:#c0392b;--shadow:0 4px 18px rgba(30,50,100,.08)}
+@media(prefers-color-scheme:dark){:root{--bg:#10131c;--card:#1a1f2e;--text:#eef1fb;--muted:#a3adc4;--line:#2c3449;--brand:#6ea8ff;--brand2:#9cc2ff;--shadow:none}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;line-height:1.55}
+.mt-bar{display:flex;justify-content:space-between;align-items:center;background:#0b1020;color:#eef1fb;padding:10px 16px}
+.mt-brand{display:flex;align-items:center;gap:8px;color:#eef1fb;text-decoration:none;font-weight:800;font-size:1.05rem}
+.mt-icon{width:20px;height:20px;border-radius:5px;background:#3b82f6;display:inline-flex;align-items:center;justify-content:center;color:#fff;font-size:.8rem;font-weight:800}
+.mt-all{color:#9aa5c4;text-decoration:none;font-size:.92rem;font-weight:600}.mt-all:hover{color:#eef1fb}
+.wrap{max-width:680px;margin:0 auto;padding:8px 16px 48px}h1{font-size:1.7rem;line-height:1.2;margin:14px 0 8px}.sub{color:var(--muted);margin:0 0 20px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px;margin-bottom:16px;box-shadow:var(--shadow)}
+label{display:block;font-weight:700;margin-bottom:6px}input{width:100%;font-size:18px;padding:13px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--text)}
+input:focus,button:focus-visible,a:focus-visible{outline:2px solid var(--brand);outline-offset:2px}
+.examples{margin-top:10px;color:var(--muted);font-size:.9rem}.examples button{border:1px solid var(--line);background:var(--bg);color:var(--text);border-radius:999px;padding:5px 12px;margin:3px;cursor:pointer;font-size:.9rem}
+.preview{position:relative;text-align:center;padding:34px 16px 26px;border:1px dashed var(--line);border-radius:14px;background:var(--bg);overflow:hidden}
+.hangul{font-size:clamp(2.6rem,11vw,4.4rem);line-height:1.15;font-weight:700;word-break:keep-all}
+.style-serif .hangul{font-family:"Nanum Myeongjo","Apple SD Gothic Neo","Malgun Gothic",serif;letter-spacing:.04em}
+.style-brush .hangul{font-family:"Nanum Brush Script","Brush Script MT","Apple SD Gothic Neo",cursive;font-weight:400;transform:rotate(-1.5deg);letter-spacing:.02em;text-shadow:1px 1px 0 rgba(0,0,0,.12)}
+.style-sans .hangul{font-family:"Apple SD Gothic Neo","Malgun Gothic",sans-serif;font-weight:800;letter-spacing:-.01em}
+.roman{font-size:1.25rem;font-weight:700;margin-top:8px}.pron{color:var(--muted)}
+.seal{position:absolute;right:16px;bottom:14px;width:52px;min-height:52px;background:var(--seal);color:#fff;border-radius:8px;display:flex;align-items:center;justify-content:center;writing-mode:vertical-rl;font-family:"Nanum Myeongjo",serif;font-size:1.05rem;padding:6px 0;opacity:.92;transform:rotate(2deg)}
+.seal-note{position:absolute;right:12px;bottom:2px;font-size:.62rem;color:var(--muted)}
+.styles{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0}.styles button{flex:1;min-width:100px;padding:10px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--text);cursor:pointer;font-weight:600}
+.styles button[aria-pressed="true"]{background:var(--brand);color:#fff;border-color:var(--brand)}
+.row{display:flex;gap:8px;flex-wrap:wrap}.row button{flex:1;min-width:150px;padding:12px;border-radius:10px;border:0;background:var(--brand);color:#fff;font-weight:700;cursor:pointer;font-size:1rem}
+.row button.secondary{background:var(--bg);color:var(--text);border:1px solid var(--line)}
+table{width:100%;border-collapse:collapse;font-size:.95rem}th,td{border-bottom:1px solid var(--line);padding:8px 6px;text-align:left;vertical-align:top}
+.cta-box{text-align:center;border:2px solid var(--brand)}.cta{display:block;margin-top:12px;background:var(--brand);color:#fff;text-decoration:none;font-weight:700;padding:15px;border-radius:12px}
+.fine{color:var(--muted);font-size:.8rem}.tools a{color:var(--brand)}
+@media(max-width:420px){.seal{width:44px;font-size:.95rem}.hangul{padding-right:44px}}
+</style>
+</head>
+<body>
+<header class="mt-bar"><a class="mt-brand" href="https://xhakr007-stack.github.io/mind-tools/"><span class="mt-icon">M</span>Mind Tools</a><a class="mt-all" href="https://xhakr007-stack.github.io/mind-tools/">All free tools →</a></header>
+<main class="wrap">
+<h1>Your Name in Korean Hangul — Free Preview</h1>
+<p class="sub">Type your name and see how it is written and pronounced in Korean, the language of 🇰🇷 South Korea. Copy the Hangul, try three lettering styles, and learn what each syllable feels like.</p>
+
+<section class="card">
+<label for="name">Your name (English letters)</label>
+<input id="name" type="text" value="Emma" maxlength="30" autocomplete="off" placeholder="e.g. Emma, Liam, Sophia">
+<div class="examples">Try: <span id="examples"></span></div>
+</section>
+
+<section class="card" aria-live="polite">
+<div class="preview style-serif" id="preview">
+<div class="hangul" id="hangul">에마</div>
+<div class="roman" id="roman">Ema</div>
+<div class="pron" id="pron">Pronounced EM-ma</div>
+<div class="seal" id="seal" aria-hidden="true">에마</div>
+<div class="seal-note">seal: decorative</div>
+</div>
+<div class="styles" role="group" aria-label="Lettering style">
+<button type="button" data-style="style-serif" aria-pressed="true">Classic Serif</button>
+<button type="button" data-style="style-brush" aria-pressed="false">Brush Script</button>
+<button type="button" data-style="style-sans" aria-pressed="false">Modern Sans</button>
+</div>
+<div class="row">
+<button type="button" id="copyHangul">Copy Hangul</button>
+<button type="button" id="copyRoman" class="secondary">Copy Romanization</button>
+</div>
+<p class="fine" id="msg"></p>
+<h2>Syllable by syllable</h2>
+<table><thead><tr><th>Syllable</th><th>Sounds like</th><th>Feel</th></tr></thead><tbody id="syllables"></tbody></table>
+<p id="feel"></p>
+<p class="fine">The feel note is a friendly impression of the sounds, not an official meaning. Korean names usually gain meaning from chosen Chinese characters (hanja), which a sound-based spelling does not include.</p>
+</section>
+
+<section class="card cta-box">
+<h2>Want it as real calligraphy art?</h2>
+<p>Get a custom-made set: real brush-texture SVG vector, high-resolution transparent PNG, a traditional Korean seal stamp design (nakgwan), and a name story PDF explaining every syllable choice.</p>
+<a class="cta" id="cta" href="https://www.fiverr.com/mindlovestudio/write-your-name-in-korean-calligraphy-with-a-hangul-seal-stamp" target="_blank" rel="noopener">Order custom Korean calligraphy on Fiverr →</a>
+</section>
+
+<section class="card tools">
+<h2>More free tools</h2>
+<p><a href="index.html">Browse all Mind Tools →</a></p>
+</section>
+
+<p class="fine">Disclaimer: This preview is for culture and entertainment. The Hangul spelling is a sound-based transliteration, not a legal name, not an official romanization, and not a government-registered Korean name. For passports or official documents, confirm the correct spelling with the issuing authority or a qualified professional. The red seal shown here is decorative only.</p>
+</main>
+<script>
+"use strict";
+var DICT={"cecilia": ["세실리아", "se-sil-lee-a"], "kaylee": ["케일리", "kay-il-lee"], "riley": ["라일리", "ra-il-lee"], "moore": ["무어", "mu-eo"], "phoebe": ["피비", "pee-bee"], "emma": ["에마", "EM-ma"], "liam": ["리암", "REE-am"], "sophia": ["소피아", "so-PEE-a"], "noah": ["노아", "NO-a"], "olivia": ["올리비아", "ol-LIB-ee-a"], "ethan": ["이선", "EE-seon"], "chloe": ["클로이", "KEUL-lo-i"], "daniel": ["다니엘", "da-nee-EL"], "ava": ["에이바", "e-i-ba"], "lucas": ["루카스", "LOO-ka-seu"], "mia": ["미아", "MEE-a"], "james": ["제임스", "JAY-im-seu"], "isabella": ["이사벨라", "ee-sa-BEL-la"], "benjamin": ["벤자민", "ben-JA-min"], "amelia": ["아멜리아", "a-MEL-lee-a"], "henry": ["헨리", "HEN-ree"], "evelyn": ["에블린", "EB-eul-lin"], "alexander": ["알렉산더", "al-lek-SAN-deo"], "harper": ["하퍼", "HA-peo"], "michael": ["마이클", "MA-i-keul"], "camila": ["카밀라", "ka-MIL-la"], "william": ["윌리엄", "WIL-lee-eom"], "gianna": ["지아나", "JEE-a-na"], "elijah": ["일라이자", "il-LA-i-ja"], "abigail": ["애비게일", "AE-bi-ge-il"], "oliver": ["올리버", "OL-lee-beo"], "luna": ["루나", "LOO-na"], "theodore": ["시오도어", "see-o-DO-eo"], "ella": ["엘라", "EL-la"], "jack": ["잭", "jaek"], "scarlett": ["스칼렛", "seu-KAL-let"], "levi": ["리바이", "REE-ba-i"], "grace": ["그레이스", "geu-RAY-ee-seu"], "owen": ["오언", "O-eon"], "victoria": ["빅토리아", "bik-TO-ree-a"], "caleb": ["케일럽", "KAY-leop"], "aria": ["아리아", "A-ree-a"], "isaac": ["아이작", "A-i-jak"], "lily": ["릴리", "LIL-lee"], "ryan": ["라이언", "RA-i-eon"], "aubrey": ["오브리", "O-beu-ree"], "nathan": ["네이선", "ne-i-seon"], "zoey": ["조이", "JO-i"], "adam": ["아담", "A-dam"], "hannah": ["한나", "HAN-na"], "luke": ["루크", "LOO-keu"], "nora": ["노라", "NO-ra"], "aaron": ["아론", "A-ron"], "camille": ["카미유", "ka-MEE-yu"], "david": ["데이비드", "de-i-bi-deu"], "sarah": ["사라", "SA-ra"], "joseph": ["조셉", "JO-sep"], "anna": ["안나", "AN-na"], "samuel": ["사무엘", "SA-mu-el"], "julia": ["줄리아", "JUL-lee-a"], "john": ["존", "jon"], "maria": ["마리아", "MA-ree-a"], "paul": ["폴", "pol"], "laura": ["로라", "RO-ra"], "peter": ["피터", "PEE-teo"], "emily": ["에밀리", "EM-il-lee"], "andrew": ["앤드루", "AEN-deu-ru"], "sophie": ["소피", "SO-pee"], "thomas": ["토머스", "TO-meo-seu"], "alice": ["앨리스", "AEL-li-seu"], "george": ["조지", "JO-ji"], "clara": ["클라라", "KEUL-la-ra"], "arthur": ["아서", "A-seo"], "rose": ["로즈", "RO-jeu"], "charles": ["찰스", "CHAL-seu"], "ruby": ["루비", "ROO-bee"], "leo": ["레오", "RE-o"], "ivy": ["아이비", "A-i-bee"], "max": ["맥스", "MAEK-seu"], "stella": ["스텔라", "seu-TEL-la"], "felix": ["펠릭스", "PEL-lik-seu"], "hazel": ["헤이즐", "he-i-jeul"], "oscar": ["오스카", "O-seu-ka"], "violet": ["바이올렛", "BA-i-ol-let"], "hugo": ["휴고", "HYU-go"], "freya": ["프레야", "PEU-re-ya"], "eli": ["일라이", "IL-la-i"], "maya": ["마야", "MA-ya"], "sofia": ["소피아", "so-PEE-a"], "mateo": ["마테오", "MA-te-o"], "valentina": ["발렌티나", "bal-len-TEE-na"], "santiago": ["산티아고", "san-tee-A-go"], "catalina": ["카탈리나", "ka-tal-LEE-na"], "kenji": ["겐지", "GEN-ji"], "yuki": ["유키", "YU-kee"], "hiro": ["히로", "HEE-ro"], "aiko": ["아이코", "A-i-ko"], "priya": ["프리야", "PEU-ree-ya"], "arjun": ["아르준", "A-reu-jun"], "anya": ["아냐", "AN-ya"], "ivan": ["이반", "EE-ban"], "olga": ["올가", "OL-ga"], "pierre": ["피에르", "pi-e-reu"], "marie": ["마리", "MA-ree"], "hans": ["한스", "HAN-seu"], "greta": ["그레타", "GEU-re-ta"], "lars": ["라르스", "RA-reu-seu"], "ingrid": ["잉그리드", "ing-geu-ri-deu"], "ahmed": ["아메드", "A-me-deu"], "fatima": ["파티마", "PA-tee-ma"], "omar": ["오마르", "O-ma-reu"], "layla": ["라일라", "RA-il-la"], "diego": ["디에고", "dee-E-go"], "carmen": ["카르멘", "KA-reu-men"], "lucia": ["루시아", "LOO-see-a"], "marco": ["마르코", "MA-reu-ko"], "giulia": ["줄리아", "JUL-lee-a"], "kevin": ["케빈", "ke-bin"], "rachel": ["레이첼", "re-i-chel"], "jessica": ["제시카", "je-si-ka"], "amanda": ["아만다", "a-man-da"], "jackson": ["잭슨", "jaek-seun"], "aiden": ["에이든", "e-i-deun"], "justin": ["저스틴", "jeo-seu-tin"], "lucy": ["루시", "ru-si"], "sean": ["숀", "syon"], "zoe": ["조이", "jo-i"], "mason": ["메이슨", "me-i-seun"], "logan": ["로건", "ro-geon"], "yuna": ["유나", "yu-na"], "minji": ["민지", "min-ji"], "natalie": ["나탈리", "na-tal-ri"], "ashley": ["애슐리", "ae-syul-ri"], "eric": ["에릭", "e-rik"], "carter": ["카터", "ka-teo"], "wyatt": ["와이엇", "wa-i-eot"], "julian": ["줄리언", "jul-ri-eon"], "nolan": ["놀란", "nol-ran"], "mary": ["메리", "me-ri"], "jane": ["제인", "je-in"], "anne": ["앤", "aen"], "emile": ["에밀", "e-mil"], "jason": ["제이슨", "je-i-seun"], "jacob": ["제이콥", "je-i-kop"], "joshua": ["조슈아", "jo-syu-a"], "matthew": ["매튜", "mae-tyu"], "christopher": ["크리스토퍼", "keu-ri-seu-to-peo"], "nicholas": ["니콜라스", "ni-kol-ra-seu"], "jonathan": ["조너선", "jo-neo-seon"], "anthony": ["앤서니", "aen-seo-ni"], "robert": ["로버트", "ro-beo-teu"], "richard": ["리처드", "ri-cheo-deu"], "donald": ["도널드", "do-neol-deu"], "ronald": ["로널드", "ro-neol-deu"], "kenneth": ["케네스", "ke-ne-seu"], "steven": ["스티븐", "seu-ti-beun"], "edward": ["에드워드", "e-deu-wo-deu"], "brian": ["브라이언", "beu-ra-i-eon"], "jeffrey": ["제프리", "je-peu-ri"], "gary": ["게리", "ge-ri"], "timothy": ["티머시", "ti-meo-si"], "jose": ["호세", "ho-se"], "larry": ["래리", "rae-ri"], "scott": ["스콧", "seu-kot"], "frank": ["프랭크", "peu-raeng-keu"], "brandon": ["브랜든", "beu-raen-deun"], "stephen": ["스티븐", "seu-ti-beun"], "raymond": ["레이먼드", "re-i-meon-deu"], "gregory": ["그레고리", "geu-re-go-ri"], "patrick": ["패트릭", "pae-teu-rik"], "alex": ["알렉스", "al-rek-seu"], "dennis": ["데니스", "de-ni-seu"], "jerry": ["제리", "je-ri"], "tyler": ["타일러", "ta-il-reo"], "douglas": ["더글러스", "deo-geul-reo-seu"], "zachary": ["재커리", "jae-keo-ri"], "kyle": ["카일", "ka-il"], "jeremy": ["제러미", "je-reo-mi"], "harold": ["해럴드", "hae-reol-deu"], "keith": ["키스", "ki-seu"], "christian": ["크리스천", "keu-ri-seu-cheon"], "roger": ["로저", "ro-jeo"], "terry": ["테리", "te-ri"], "austin": ["오스틴", "o-seu-tin"], "lawrence": ["로런스", "ro-reon-seu"], "dylan": ["딜런", "dil-reon"], "jordan": ["조던", "jo-deon"], "bryan": ["브라이언", "beu-ra-i-eon"], "billy": ["빌리", "bil-ri"], "bruce": ["브루스", "beu-ru-seu"], "gabriel": ["가브리엘", "ga-beu-ri-el"], "alan": ["앨런", "ael-reon"], "juan": ["후안", "hu-an"], "albert": ["앨버트", "ael-beo-teu"], "willie": ["윌리", "wil-ri"], "philip": ["필립", "pil-rip"], "wayne": ["웨인", "we-in"], "randy": ["랜디", "raen-di"], "vincent": ["빈센트", "bin-sen-teu"], "russell": ["러셀", "reo-sel"], "louis": ["루이", "ru-i"], "bobby": ["바비", "ba-bi"], "johnny": ["조니", "jo-ni"], "bradley": ["브래들리", "beu-rae-deul-ri"], "roy": ["로이", "ro-i"], "eugene": ["유진", "yu-jin"], "patricia": ["패트리샤", "pae-teu-ri-sya"], "jennifer": ["제니퍼", "je-ni-peo"], "linda": ["린다", "rin-da"], "elizabeth": ["엘리자베스", "el-ri-ja-be-seu"], "barbara": ["바버라", "ba-beo-ra"], "susan": ["수전", "su-jeon"], "karen": ["캐런", "kae-reon"], "nancy": ["낸시", "naen-si"], "lisa": ["리사", "ri-sa"], "betty": ["베티", "be-ti"], "margaret": ["마거릿", "ma-geo-rit"], "sandra": ["샌드라", "saen-deu-ra"], "kimberly": ["킴벌리", "kim-beol-ri"], "michelle": ["미셸", "mi-syel"], "dorothy": ["도로시", "do-ro-si"], "melissa": ["멀리사", "meol-ri-sa"], "deborah": ["데버라", "de-beo-ra"], "stephanie": ["스테퍼니", "seu-te-peo-ni"], "rebecca": ["레베카", "re-be-ka"], "sharon": ["섀런", "syae-reon"], "cynthia": ["신시아", "sin-si-a"], "kathleen": ["캐슬린", "kae-seul-rin"], "amy": ["에이미", "e-i-mi"], "angela": ["앤절라", "aen-jeol-ra"], "shirley": ["셜리", "syeol-ri"], "brenda": ["브렌다", "beu-ren-da"], "pamela": ["패멀라", "pae-meol-ra"], "nicole": ["니콜", "ni-kol"], "helen": ["헬렌", "hel-ren"], "samantha": ["서맨사", "seo-maen-sa"], "katherine": ["캐서린", "kae-seo-rin"], "christine": ["크리스틴", "keu-ri-seu-tin"], "debra": ["데브라", "de-beu-ra"], "carolyn": ["캐럴린", "kae-reol-rin"], "christina": ["크리스티나", "keu-ri-seu-ti-na"], "janet": ["재닛", "jae-nit"], "virginia": ["버지니아", "beo-ji-ni-a"], "joyce": ["조이스", "jo-i-seu"], "kelly": ["켈리", "kel-ri"], "lauren": ["로런", "ro-reon"], "ruth": ["루스", "ru-seu"], "joan": ["조앤", "jo-aen"], "judith": ["주디스", "ju-di-seu"], "andrea": ["앤드리아", "aen-deu-ri-a"], "megan": ["메건", "me-geon"], "cheryl": ["셰릴", "sye-ril"], "jacqueline": ["재클린", "jae-keul-rin"], "martha": ["마사", "ma-sa"], "madison": ["매디슨", "mae-di-seun"], "teresa": ["테레사", "te-re-sa"], "gloria": ["글로리아", "geul-ro-ri-a"], "sara": ["세라", "se-ra"], "janice": ["재니스", "jae-ni-seu"], "judy": ["주디", "ju-di"], "theresa": ["테레사", "te-re-sa"], "beverly": ["비벌리", "bi-beol-ri"], "denise": ["드니즈", "deu-ni-jeu"], "marilyn": ["매릴린", "mae-ril-rin"], "amber": ["앰버", "aem-beo"], "danielle": ["다니엘", "da-ni-el"], "brittany": ["브리트니", "beu-ri-teu-ni"], "diana": ["다이애나", "da-i-ae-na"], "alexis": ["알렉시스", "al-rek-si-seu"], "lori": ["로리", "ro-ri"], "kayla": ["케일라", "ke-il-ra"], "travis": ["트래비스", "teu-rae-bi-seu"], "gavin": ["개빈", "gae-bin"], "vanessa": ["버네사", "beo-ne-sa"], "simon": ["사이먼", "sa-i-meon"], "victor": ["빅터", "bik-teo"], "esther": ["에스더", "e-seu-deo"], "yvonne": ["이본", "i-bon"], "gerald": ["제럴드", "je-reol-deu"], "gina": ["지나", "ji-na"], "seoyeon": ["서연", "seo-yeon"], "jiwoo": ["지우", "ji-u"], "haeun": ["하은", "ha-eun"], "dohyun": ["도현", "do-hyeon"], "seojun": ["서준", "seo-jun"], "jimin": ["지민", "ji-min"], "isla": ["아일라", "a-il-ra"], "leah": ["레아", "re-a"], "iris": ["아이리스", "a-i-ri-seu"], "kylie": ["카일리", "ka-il-ri"], "elena": ["엘레나", "el-re-na"], "avery": ["에이버리", "e-i-beo-ri"], "xander": ["잰더", "jaen-deo"], "ximena": ["히메나", "hi-me-na"], "jasmine": ["재스민", "jae-seu-min"], "giselle": ["지젤", "ji-jel"], "cameron": ["캐머런", "kae-meo-reon"], "quentin": ["퀜틴", "kwen-tin"], "brianna": ["브리아나", "beu-ri-a-na"], "finn": ["핀", "pin"], "quinn": ["퀸", "kwin"], "nina": ["니나", "ni-na"], "wendy": ["웬디", "wen-di"], "sienna": ["시에나", "si-e-na"], "tessa": ["테사", "te-sa"], "vivian": ["비비언", "bi-bi-eon"], "wesley": ["웨슬리", "we-seul-ri"], "naomi": ["나오미", "na-o-mi"], "harrison": ["해리슨", "hae-ri-seun"], "dominic": ["도미닉", "do-mi-nik"], "elaine": ["일레인", "il-re-in"], "willow": ["윌로", "wil-ro"], "brooke": ["브룩", "beu-ruk"], "chase": ["체이스", "che-i-seu"], "daisy": ["데이지", "de-i-ji"], "hector": ["헥터", "hek-teo"], "jasper": ["재스퍼", "jae-seu-peo"], "landon": ["랜던", "raen-deon"], "aubree": ["오브리", "o-beu-ri"], "brielle": ["브리엘", "beu-ri-el"], "cora": ["코라", "ko-ra"], "delilah": ["델라일라", "del-ra-il-la"], "eden": ["이든", "i-deun"], "fiona": ["피오나", "pi-o-na"], "gwen": ["그웬", "geu-wen"], "holden": ["홀든", "hol-deun"], "juniper": ["주니퍼", "ju-ni-peo"], "kai": ["카이", "ka-i"], "leona": ["레오나", "re-o-na"], "milo": ["마일로", "ma-il-ro"], "nova": ["노바", "no-ba"], "opal": ["오팔", "o-pal"], "roman": ["로만", "ro-man"], "serena": ["세레나", "se-re-na"], "thea": ["테아", "te-a"], "vera": ["베라", "be-ra"], "zane": ["제인", "je-in"]};
+var FEEL={"에":"bright and open","마":"warm and friendly","리":"clear and light","암":"calm and steady","소":"gentle and soft","피":"fresh and lively","아":"open and kind","노":"calm and warm","올":"round and complete","비":"bright like light rain","아2":"open","이":"clear and thoughtful","선":"fresh and new","클":"crisp and modern","로":"smooth and flowing","다":"generous and warm","니":"neat and precise","엘":"elegant","루":"clear and flowing","카":"bright and open","스":"neat finish","미":"beautiful","제":"polished","임":"steady","사":"thoughtful","벨":"bright bell-like","벤":"steady","자":"confident","민":"quick and bright","멜":"sweet","헨":"classic","블":"soft","린":"clear","알":"bright","렉":"sharp","산":"mountain-like, steady","더":"warm","하":"bright sky","퍼":"soft","마2":"warm","클2":"crisp","밀":"close and warm","윌":"strong","엄":"gentle","지":"wise","나":"gentle","라":"light and joyful","일":"bright day","게":"neat","오":"complete","버":"warm","네":"kind","빅":"bold","토":"earthy and steady","케":"fresh","럽":"lovely","릴":"fresh","언":"warm words","조":"harmonious","담":"calm","한":"big and warm, also echoes Korea","크":"crisp","론":"clear","유":"soft and flowing","데":"bright","드":"steady","폴":"classic","피2":"fresh","터":"open","앤":"kind","루2":"flowing","메":"bright","머스":"classic","앨":"bright","조2":"harmonious","서":"calm writing feel","찰":"polished","즈":"lively","레":"bright","맥":"bold","텔":"bright","펠":"lucky-feeling","릭":"sharp","헤":"bright","즐":"joyful","스카":"open sky","바":"bright","올2":"complete","렛":"neat","휴":"restful","고":"high and clear","프":"fresh","레2":"bright","야":"lively","테":"neat","발":"bright","렌":"clear","티":"neat","산2":"steady","고2":"clear","겐":"steady","키":"bright","히":"bright","코":"neat","리2":"clear","르":"flowing","준":"handsome and prepared","냐":"soft","반":"half-moon calm","가":"good and open","에르":"classic","리3":"clear","스2":"neat","그":"warm","타":"open","잉":"clear","리드":"leading","메드":"steady","파":"bright wave","마르":"warm","일라":"bright","에고":"open","르멘":"warm","시아":"elegant","르코":"classic"};
+var INITIAL=["g","kk","n","d","tt","r","m","b","pp","s","ss","","j","jj","ch","k","t","p","h"];
+var MEDIAL=["a","ae","ya","yae","eo","e","yeo","ye","o","wa","wae","oe","yo","u","wo","we","wi","yu","eu","ui","i"];
+var FINAL=["","k","k","k","n","n","n","t","l","k","m","l","l","l","p","l","m","p","p","t","t","ng","t","t","k","t","p","t"];
+function romanize(hangul){
+  var out="";
+  for(var i=0;i<hangul.length;i++){
+    var code=hangul.charCodeAt(i)-0xAC00;
+    if(code<0||code>11171){out+=hangul[i];continue;}
+    var ini=Math.floor(code/588), med=Math.floor((code%588)/28), fin=code%28;
+    var iniR=INITIAL[ini];if(ini===5&&i>0){var pc=hangul.charCodeAt(i-1)-0xAC00;if(pc>=0&&pc<=11171&&pc%28===8)iniR="l";}out+=iniR+MEDIAL[med]+FINAL[fin];
+  }
+  return out?out.charAt(0).toUpperCase()+out.slice(1):"";
+}
+function syllableInfo(hangul){
+  var rows=[];
+  for(var i=0;i<hangul.length;i++){
+    var ch=hangul[i], code=ch.charCodeAt(0)-0xAC00;
+    if(code<0||code>11171)continue;
+    var ini=Math.floor(code/588), med=Math.floor((code%588)/28), fin=code%28;
+    var sound=(INITIAL[ini]||"")+MEDIAL[med]+FINAL[fin];
+    var feel=FEEL[ch]||"a pleasant, natural Korean sound";
+    rows.push({syllable:ch,sound:sound,feel:feel});
+  }
+  return rows;
+}
+// Rule-based fallback transliteration
+var CONS={b:7,c:15,d:3,f:17,g:0,h:18,j:12,k:15,l:5,m:6,n:2,p:17,q:15,r:5,s:9,t:16,v:7,w:11,x:15,y:11,z:12};
+var VOW={a:0,e:5,i:20,o:8,u:13,y:20};
+function compose(ini,med,fin){return String.fromCharCode(0xAC00+(ini*21+med)*28+(fin||0));}
+function normalizeName(s){var t=(s||"");if(t.normalize)t=t.normalize("NFD").replace(/[\u0300-\u036f]/g,"").normalize("NFC");return t;}
+var CONSINFO={b:[7,17],d:[3,7],f:[17,17],g:[0,1],h:[18,27],j:[12,22],k:[15,1],l:[5,8],m:[6,16],n:[2,4],p:[17,17],q:[15,1],r:[5,8],s:[9,19],t:[16,7],v:[7,17],z:[12,22],ch:[14,23],sh:[9,19],th:[9,19],ph:[17,17],ck:[15,1],ng:[11,21]};
+function ruleTransliterate(raw){
+  var s=normalizeName(raw).toLowerCase().replace(/[^a-z]/g,"");
+  // v3: initial x -> z/h handled as j/h sound units via rewrite
+  if(s[0]==="x")s=(s[1]==="i"?"h":"j")+s.slice(1);
+  // v3: -ah ending -> a (Leah pattern), double consonant final collapse handled in unit loop
+  if(/ah$/.test(s))s=s.slice(0,-1);
+  s=s.replace(/(.)\1$/,"$1");
+  if(/elle$/.test(s))s=s.slice(0,-2);
+  if(/ine$/.test(s))s=s.slice(0,-1);
+  if(/ea$/.test(s))s=s.replace(/ea$/,"ea");
+  // v3: is/ir initial -> ai, y in middle -> ai for Kylie/Avery patterns via vowel handling below
+  if(!s)return "";
+  var units=[],i=0;
+  function C(key){var v=CONSINFO[key];units.push({t:"c",ini:v[0],fin:v[1],key:key});}
+  function V(meds){units.push({t:"v",meds:meds});}
+  while(i<s.length){
+    var two=s.slice(i,i+2),ch=s[i],nx=s[i+1]||"";
+    if(two==="ch"&&"lr".indexOf(s[i+2]||"")>=0){C("k");i+=2;continue;}
+    if(two==="wy"){V([9,20]);i+=2;continue;}
+    if(["ch","sh","th","ph","ck","ng"].indexOf(two)>=0){C(two);i+=2;continue;}
+    if(two==="qu"){C("k");V([16]);i+=(s[i+2]==="i"?3:2);continue;}
+    if(ch==="x"){C("k");C("s");i++;continue;}
+    if(two==="ee"){V([20]);i+=2;continue;}
+    if(two==="ea"){V(s[i+2]?[20]:[5,0]);i+=2;continue;}
+    if(two==="ie"){V(s[i+2]?[20,5]:[20]);i+=2;continue;}
+    if(two==="oe"&&!s[i+2]){V([8,20]);i+=2;continue;}
+    if(two==="oo"||two==="ue"){V([13]);i+=2;continue;}
+    if(two==="ey"&&!s[i+2]){V([20]);i+=2;continue;}
+    if(two==="ay"||two==="ey"||two==="ai"||two==="ei"){V([5,20]);i+=2;continue;}
+    if(two==="au"||two==="aw"||two==="oa"||two==="ow"){V([8]);i+=2;continue;}
+    if(two==="ou"){V([8,13]);i+=2;continue;}
+    if(two==="ia"){V([20,0]);i+=2;continue;}
+    if(two==="io"){V([20,8]);i+=2;continue;}
+    if(two==="iu"){V([17]);i+=2;continue;}
+    if(two==="ua"){V([9]);i+=2;continue;}
+    if(two==="uo"){V([14]);i+=2;continue;}
+    if(ch==="y"&&nx&&"aeiou".indexOf(nx)>=0){V([{a:2,e:7,i:20,o:12,u:17}[nx]]);i+=2;continue;}
+    if(ch==="w"&&nx&&"aeiou".indexOf(nx)>=0){V([{a:9,e:15,i:16,o:14,u:13}[nx]]);i+=2;continue;}
+    if(ch==="i"&&i===0&&(nx==="s"||nx==="r")){V([0,20]);i++;continue;}
+    if("aeiou".indexOf(ch)>=0){V([{a:0,e:5,i:20,o:8,u:13}[ch]]);i++;continue;}
+    if(ch==="y"){V((nx==="l"||nx==="r")?[0,20]:[20]);i++;continue;}
+    if(ch==="c"){C(nx&&"eiy".indexOf(nx)>=0?"s":"k");i++;continue;}
+    if(ch==="g"&&nx&&"eiy".indexOf(nx)>=0){C("j");i++;continue;}
+    if(CONSINFO[ch]){
+      // doubled consonants: l/n/m keep both (final+initial), others single
+      if(nx===ch&&"lnm".indexOf(ch)>=0){C(ch);C(ch);i+=2;continue;}
+      if(nx===ch){C(ch);i+=2;continue;}
+      C(ch);i++;continue;
+    }
+    i++;
+  }
+  for(var ri=units.length-2;ri>=1;ri--){if(units[ri].key==="r"&&units[ri-1].t==="v"&&["t","d","th"].indexOf(units[ri+1].key)>=0)units.splice(ri,1);}
+  if(units.length&&units[units.length-1].t==="c"&&units[units.length-1].key==="h")units.pop();
+  if(/(er|or|ur|ar)$/.test(s)&&units.length>=2&&units[units.length-1].key==="r"&&units[units.length-2].t==="v"){
+    units.pop();var ev=units[units.length-1];if(s.slice(-2)!=="ar")ev.meds=[4];
+  }
+  for(var li=units.length-2;li>=1;li--){if(units[li].t==="c"&&units[li].key==="l"&&units[li-1].t==="v"&&units[li+1].t==="v"&&units[li+1].meds[0]===20)units.splice(li,0,{t:"c",ini:5,fin:8,key:"l"});}
+  // silent final e after consonant (but keep -ee/-ie handled above; Zoe etc. are dictionary)
+  if(s.length>2&&s[s.length-1]==="e"&&units.length>=3&&units[units.length-1].t==="v"&&units[units.length-1].meds[0]===5&&units[units.length-2].t==="c"&&units[units.length-3].t==="v"&&units[units.length-3].meds.length===1&&"aeiou".indexOf(s[s.length-3])>=0&&(s.length<4||"aeiou".indexOf(s[s.length-4])<0)){
+    var mv=units[units.length-3].meds[0];
+    if(mv===0)units[units.length-3].meds=[5,20];
+    else if(mv===20)units[units.length-3].meds=[0,20];
+    else if(mv===5)units[units.length-3].meds=[20];
+    else if(mv===13&&units[units.length-4]&&units[units.length-4].t==="c"&&"lr".indexOf(units[units.length-4].key)<0)units[units.length-3].meds=[17];
+    units.pop();
+  }else if(s.length>2&&s[s.length-1]==="e"&&units.length>=2&&units[units.length-1].t==="v"&&units[units.length-1].meds[0]===5&&units[units.length-2].t==="c")units.pop();
+  var syl=[];var vowelCount=0; // {ini,med,fin}
+  function addSyl(ini,med,fin){syl.push({ini:ini,med:med,fin:fin||0});}
+  function euSyl(c){addSyl(c.ini,18,0);}
+  var idx=0;
+  while(idx<units.length){
+    var cons=[];
+    while(idx<units.length&&units[idx].t==="c"){cons.push(units[idx]);idx++;}
+    if(idx>=units.length){
+      // trailing consonants: first may become 받침, rest 으 syllables
+      cons.forEach(function(c,ci){
+        var last=syl[syl.length-1];
+        var canFinal=[1,4,8,16,17,21].indexOf(c.fin)>=0;
+        if(ci===0&&last&&!last.fin&&c.key==="t"&&/tt$/.test(s))last.fin=19;
+        else if(ci===0&&last&&!last.fin&&canFinal)last.fin=c.fin;
+        else euSyl(c);
+      });
+      break;
+    }
+    var vowel=units[idx];idx++;
+    // consonants before this vowel except the last: 받침 or 으
+    var ini=11;
+    if(cons.length){
+      ini=cons[cons.length-1].ini;
+      for(var ci=0;ci<cons.length-1;ci++){
+        var c=cons[ci],last=syl[syl.length-1];
+        var canFinal=[1,4,8,16,21,17].indexOf(c.fin)>=0&&c.key!=="r";
+        if(ci===cons.length-2&&cons[cons.length-1].key==="l"&&(c.key==="sh"||c.key==="ch"))addSyl(c.ini,17,0);
+        else if(ci===cons.length-2&&cons[cons.length-1].key==="l"&&"kpgtdfb".indexOf(c.key)>=0)addSyl(c.ini,18,8);
+        else if(last&&!last.fin&&canFinal)last.fin=c.fin;
+        else euSyl(c);
+      }
+    }
+    var meds=vowel.meds.slice();
+    // count following consonants / whether a vowel follows them
+    var folCons=0;while(idx+folCons<units.length&&units[idx+folCons].t==="c")folCons++;
+    var folVowel=idx+folCons<units.length;
+    if(meds.length===1&&meds[0]===0){
+      var nextCons=folCons?units[idx]:null;
+      if(nextCons&&(nextCons.key==="s"||nextCons.key==="ch")&&folCons===1)meds=[5,20]; // Mason, Rachel pattern
+      else if(vowelCount===0&&!(nextCons&&nextCons.key==="r")&&(folCons>=2||(!folVowel&&folCons>=1)))meds=[1]; // Jackson, Jack pattern
+    }
+    // unstressed final -an/-on/-en reduction
+    if(meds.length>1&&meds[meds.length-1]===0&&folCons===1&&!folVowel&&units[idx].key==="n")meds[meds.length-1]=4;
+    if(meds.length===1&&syl.length>=1&&folCons===1&&!folVowel&&(units[idx].key==="n")){
+      if(meds[0]===0)meds=[4];
+      else if(meds[0]===8)meds=[18];
+      else if(meds[0]===5&&(ini===3||ini===7))meds=[18];
+    }
+    addSyl(ini,meds[0],0);vowelCount++;
+    for(var mi=1;mi<meds.length;mi++)addSyl(11,meds[mi],0);
+  }
+  return syl.map(function(x){return compose(x.ini,x.med,x.fin);}).join("");
+}
+function convertWord(word){
+  var key=normalizeName(word).toLowerCase().replace(/[^a-z]/g,"");
+  if(!key)return null;
+  if(DICT[key])return {hangul:DICT[key][0],pron:DICT[key][1],source:"dictionary"};
+  var hangul=ruleTransliterate(word);
+  if(!hangul)return null;
+  var rows=syllableInfo(hangul);
+  return {hangul:hangul,pron:rows.map(function(r){return r.sound;}).join("-"),source:"rules"};
+}
+function convert(raw){
+  var clean=normalizeName(raw||"").trim().replace(/\s+/g," ");
+  if(!clean)return null;
+  if(/[가-힣]/.test(clean)&&!/[A-Za-z]/.test(clean)){
+    var h=clean.replace(/[^가-힣\s-]/g,"").trim();
+    if(!h)return null;
+    var rows=syllableInfo(h.replace(/[\s-]/g,""));
+    return {input:clean,hangul:h,pron:rows.map(function(r){return r.sound;}).join("-"),roman:h.split(/(\s|-)/).map(function(p){return /[\s-]/.test(p)?p:romanize(p);}).join(""),source:"hangul"};
+  }
+  var parts=clean.split(/(\s+|-)/).filter(function(p){return p!=="";});
+  var hanguls=[],prons=[],romans=[],sources=[];
+  for(var i=0;i<parts.length;i++){
+    var part=parts[i];
+    if(/^(\s+|-)$/.test(part)){hanguls.push(part.indexOf("-")>=0?"-":" ");prons.push(part.indexOf("-")>=0?"-":" ");romans.push(part.indexOf("-")>=0?"-":" ");continue;}
+    var r=convertWord(part);
+    if(!r)continue;
+    hanguls.push(r.hangul);prons.push(r.pron);romans.push(romanize(r.hangul));sources.push(r.source);
+  }
+  if(!hanguls.join("").trim())return null;
+  return {input:clean,hangul:hanguls.join(""),pron:prons.join(""),roman:romans.join(""),source:sources.indexOf("rules")>=0?"rules":"dictionary"};
+}
+if(typeof module!=="undefined"&&module.exports){module.exports={convert:convert,romanize:romanize,syllableInfo:syllableInfo,DICT:DICT,ruleTransliterate:ruleTransliterate};}
+if(typeof document!=="undefined"){
+  var input=document.getElementById("name"),hangulEl=document.getElementById("hangul"),romanEl=document.getElementById("roman"),pronEl=document.getElementById("pron"),sealEl=document.getElementById("seal"),tbody=document.getElementById("syllables"),feelEl=document.getElementById("feel"),msg=document.getElementById("msg"),preview=document.getElementById("preview");
+  var current=convert(input.value);
+  function render(){
+    current=convert(input.value);
+    if(!current){hangulEl.textContent="—";romanEl.textContent="Type a name to preview";pronEl.textContent="";sealEl.textContent="";tbody.innerHTML="";feelEl.textContent="";return;}
+    hangulEl.textContent=current.hangul;romanEl.textContent=current.roman;pronEl.textContent="Pronounced "+current.pron;sealEl.textContent=current.hangul;
+    var rows=syllableInfo(current.hangul);
+    tbody.innerHTML=rows.map(function(r){return "<tr><td>"+r.syllable+"</td><td>"+r.sound+"</td><td>"+r.feel+"</td></tr>";}).join("");
+    feelEl.textContent="Overall feel: "+rows.map(function(r){return r.feel;}).join(", ")+". A friendly sound impression only — not an official meaning.";
+  }
+  input.addEventListener("input",render);
+  var ex=["Emma","Liam","Sophia","Noah","Olivia","Ethan","Chloe","Daniel"];
+  document.getElementById("examples").innerHTML=ex.map(function(n){return '<button type="button" data-name="'+n+'">'+n+"</button>";}).join("");
+  document.getElementById("examples").addEventListener("click",function(e){var n=e.target.getAttribute("data-name");if(n){input.value=n;render();}});
+  document.querySelector(".styles").addEventListener("click",function(e){
+    var st=e.target.getAttribute("data-style");if(!st)return;
+    preview.className="preview "+st;
+    var btns=document.querySelectorAll(".styles button");
+    for(var i=0;i<btns.length;i++)btns[i].setAttribute("aria-pressed",btns[i]===e.target?"true":"false");
+  });
+  function copyText(text,label){
+    function done(){msg.textContent="Copied! "+label+" copied to clipboard.";}
+    if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(text).then(done,function(){fallback();});}
+    else fallback();
+    function fallback(){var ta=document.createElement("textarea");ta.value=text;document.body.appendChild(ta);ta.select();try{document.execCommand("copy");done();}catch(err){msg.textContent=text;}document.body.removeChild(ta);}
+  }
+  document.getElementById("copyHangul").addEventListener("click",function(){if(current)copyText(current.hangul,"Hangul");});
+  document.getElementById("copyRoman").addEventListener("click",function(){if(current)copyText(current.roman,"Romanization");});
+  document.getElementById("cta").addEventListener("click",function(){if(typeof gtag==="function")gtag("event","cta_click",{event_category:"fiverr",event_label:"gig3_korean_calligraphy"});});
+  render();
+}
+</script>
+</body>
+</html>

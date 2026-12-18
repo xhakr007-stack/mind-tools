@@ -1,0 +1,415 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Korean Saju Four Pillars Calculator — Five Elements Preview | Mind Tools</title>
+<meta name="description" content="Free Korean Saju (Four Pillars) preview: eight characters, Day Master, and Five Elements balance from South Korea's traditional calendar. Optional full self-reflection report.">
+<meta name="keywords" content="Korean saju calculator, four pillars, five elements, day master, Korean fortune, saju chart">
+<link rel="canonical" href="https://xhakr007-stack.github.io/mind-tools/saju-calculator.html">
+<meta property="og:title" content="Korean Saju Four Pillars Calculator | Mind Tools">
+<meta property="og:description" content="See your eight characters, Day Master, and Five Elements balance in seconds.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://xhakr007-stack.github.io/mind-tools/saju-calculator.html">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='20' fill='%233b82f6'/%3E%3Ctext x='50' y='68' font-size='52' text-anchor='middle' fill='white'%3E%E5%9B%9B%3C/text%3E%3C/svg%3E">
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-XTN2TZX3ZQ"></script>
+<script>
+window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}
+gtag('js',new Date());gtag('config','G-XTN2TZX3ZQ');
+</script>
+<script>
+/* ================= CONFIG =================
+   After payment on Payhip, buyers are redirected back to this page with
+   ?unlock=CODE (or #unlock=CODE) — and the unlock guide PDF in their receipt
+   repeats the link and code. Codes are checked client-side only: this lock
+   can be bypassed and is NOT server verification (accepted for a low-price
+   report; see verification notes). */
+const CONFIG = {
+  PAYHIP_PRODUCT_URL: "https://payhip.com/b/nuRyU",
+  GUMROAD_PRODUCT_URL: "",
+  FIVERR_GIG4_URL: "https://www.fiverr.com/mindlovestudio/write-your-korean-saju-four-pillars-reading-in-english",
+  PRICE_LABEL: "$4.99"
+};
+</script>
+<style>
+:root{--bg:#f6f7fb;--card:#fff;--text:#172033;--muted:#5b657a;--line:#dde2ee;--accent:#2563eb;--accent2:#b91c1c}
+@media(prefers-color-scheme:dark){:root{--bg:#0d1220;--card:#161d31;--text:#eef1fb;--muted:#a7b0c6;--line:#2a3452;--accent:#60a5fa}}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",sans-serif;background:var(--bg);color:var(--text);line-height:1.55}
+.mt-bar{background:#0b1020;color:#eef1fb;padding:10px 16px;display:flex;justify-content:space-between;align-items:center;gap:12px}
+.mt-brand{color:#eef1fb;text-decoration:none;font-weight:700;display:flex;align-items:center;gap:9px}
+.mt-icon{width:26px;height:26px;border-radius:7px;background:#3b82f6;display:inline-flex;align-items:center;justify-content:center;color:#fff;font-weight:800}
+.mt-all{color:#c7d2fe;text-decoration:none;font-size:.92rem;white-space:nowrap}
+main{max-width:880px;margin:0 auto;padding:24px 16px 48px}
+h1{font-size:clamp(1.6rem,4vw,2.3rem);line-height:1.2;margin:.4em 0}
+.sub{color:var(--muted)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px;margin:18px 0;box-shadow:0 4px 20px rgba(0,0,0,.05)}
+label{display:block;font-weight:600;margin:14px 0 6px}
+input,select{width:100%;padding:11px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--text);font-size:1rem}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media(max-width:560px){.grid{grid-template-columns:1fr}}
+.check{display:flex;gap:9px;align-items:flex-start;font-weight:500}
+.check input{width:auto;margin-top:4px}
+button,.btn{display:inline-block;background:var(--accent);color:#fff;border:0;border-radius:11px;padding:12px 20px;font-size:1rem;font-weight:700;cursor:pointer;text-decoration:none;margin:8px 8px 0 0}
+.btn.secondary{background:transparent;color:var(--accent);border:2px solid var(--accent)}
+table{width:100%;border-collapse:collapse;text-align:center}
+th,td{border:1px solid var(--line);padding:10px 6px}
+.hanja{font-size:1.7rem;font-weight:700;letter-spacing:.08em}
+.small{font-size:.88rem;color:var(--muted)}
+.bar-row{display:grid;grid-template-columns:92px 1fr 58px;gap:10px;align-items:center;margin:8px 0}
+.bar-track{height:18px;background:var(--line);border-radius:99px;overflow:hidden}
+.bar-fill{height:100%;border-radius:99px}
+.locked-preview{position:relative;overflow:hidden}
+.blur{filter:blur(5px);user-select:none;pointer-events:none}
+.lock-note{text-align:center;padding:14px}
+.error{color:#dc2626;font-weight:600}
+.hidden{display:none!important}
+.disclaimer{font-size:.88rem;color:var(--muted);border-top:1px solid var(--line);margin-top:28px;padding-top:16px}
+.timeline{overflow-x:auto}
+@media print{
+  .mt-bar,#inputCard,#lockCard,.no-print,button,.btn{display:none!important}
+  body{background:#fff;color:#000}main{max-width:none;padding:0}
+  .card{box-shadow:none;border-color:#999;break-inside:avoid}
+  @page{size:A4;margin:15mm}
+}
+</style>
+</head>
+<body>
+<header class="mt-bar">
+  <a class="mt-brand" href="index.html"><span class="mt-icon">四</span> Mind Tools</a>
+  <a class="mt-all" href="index.html">All free tools →</a>
+</header>
+<main>
+  <p class="sub">🇰🇷 South Korea · Korean traditional calendar</p>
+  <h1>Korean Saju Four Pillars Calculator</h1>
+  <p class="sub">Enter your birth date and time to see your eight characters (사주팔자), your Day Master, and your Five Elements (오행) balance — free preview, calculated instantly in your browser. No data leaves this page.</p>
+
+  <section class="card" id="inputCard">
+    <div class="grid">
+      <div><label for="birthDate">Birth date</label><input type="date" id="birthDate" min="1900-01-01" max="2050-12-31" value="1992-05-14"></div>
+      <div><label for="birthTime">Birth time (Korea time, KST)</label><input type="time" id="birthTime" value="09:30"></div>
+      <div><label for="calendar">Calendar</label>
+        <select id="calendar"><option value="solar">Solar (양력)</option><option value="lunar">Lunar (음력)</option></select></div>
+      <div><label for="gender">Gender (for 10-year luck direction)</label>
+        <select id="gender"><option value="female">Female</option><option value="male">Male</option></select></div>
+    </div>
+    <label class="check"><input type="checkbox" id="timeUnknown"> I don't know my birth time (hour pillar excluded — six characters)</label>
+    <label class="check"><input type="checkbox" id="leapMonth"> Lunar leap month (윤달) — only for lunar dates</label>
+    <button id="calcBtn" type="button">Calculate my chart</button>
+    <p class="error hidden" id="errorBox" role="alert"></p>
+    <p class="small">Supported range: 1900–2050. Year and month pillars change at solar terms (Ipchun 입춘 and the 12 jeol); term times are approximate (±15 minutes), so births very close to a term boundary should be cross-checked. Lunar conversion uses the KASI (Korea Astronomy and Space Science Institute) standard table. 23:00–23:59 is treated as the next day's 子 hour (야자시 convention; schools differ).</p>
+  </section>
+
+  <section class="card hidden" id="resultCard">
+    <h2>Your Four Pillars</h2>
+    <p class="small" id="birthSummary"></p>
+    <div style="overflow-x:auto"><table id="pillarTable"></table></div>
+    <h3>Day Master</h3>
+    <p id="dayMaster"></p>
+    <h3>Five Elements balance</h3>
+    <div id="elementBars"></div>
+    <p id="elementComment"></p>
+    <p class="small" id="notes"></p>
+  </section>
+
+  <section class="card locked-preview hidden" id="lockCard">
+    <h2>Full report</h2>
+    <div class="blur" aria-hidden="true">
+      <p><strong>Personality in depth</strong> — Day Master and Ten Gods structure…</p>
+      <p><strong>Work and money tendencies</strong> — strengths to lean on…</p>
+      <p><strong>Relationships</strong> — connection points and friction patterns…</p>
+      <p><strong>10-year luck timeline</strong> — decade by decade…</p>
+      <p><strong>This year's flow</strong> — themes to reflect on…</p>
+    </div>
+    <div class="lock-note">
+      <p>🔒 The full self-reflection report is locked. Unlock it for <strong id="priceLabel"></strong>, or order a personal PDF reading.</p>
+      <a class="btn" id="fiverrCta" href="#" target="_blank" rel="noopener">Order a 1:1 PDF reading on Fiverr</a>
+      <button type="button" id="unlockBtn">Unlock full report</button>
+      <p class="small">Already paid? Open the link from your receipt (it contains your unlock code), or enter your code:</p>
+      <div style="max-width:340px;margin:0 auto"><input id="unlockInput" placeholder="Unlock code" autocomplete="off"></div>
+      <button type="button" id="unlockSubmit">Apply code</button>
+      <p class="error hidden" id="unlockError">That code was not accepted. Please check the link from your receipt.</p>
+    </div>
+  </section>
+
+  <section class="card hidden" id="fullCard">
+    <h2>Your full report</h2>
+    <p class="small no-print">Unlocked ✓ — bookmark this page's link (it carries your unlock code) so you can return to your report anytime. Your PDF unlock guide is in your receipt email.</p>
+    <p class="small">Generated by template combinations from your chart — this is not a human consultation.</p>
+    <h3>Personality in depth</h3><div id="fullPersonality"></div>
+    <h3>Work and money tendencies</h3><div id="fullWork"></div>
+    <h3>Relationships</h3><div id="fullLove"></div>
+    <h3>10-year luck timeline (대운)</h3><div class="timeline"><table id="daeunTable"></table></div>
+    <h3>This year's flow</h3><div id="fullYear"></div>
+    <button type="button" class="no-print" onclick="window.print()">Print / save as PDF</button>
+  </section>
+
+  <p class="disclaimer">For cultural, entertainment and self-reflection purposes only — not medical, legal, investment or financial advice. Interpretations describe tendencies and reflection prompts, not fixed outcomes. <a href="index.html">More free Mind Tools →</a></p>
+</main>
+
+<script>
+"use strict";
+/* ENGINE START — pure calculation, mirrors Gig 4 saju.py rules */
+const STEMS="甲乙丙丁戊己庚辛壬癸", BRANCHES="子丑寅卯辰巳午未申酉戌亥";
+const STEM_EN=["Jia","Yi","Bing","Ding","Wu","Ji","Geng","Xin","Ren","Gui"];
+const BRANCH_EN=["Zi","Chou","Yin","Mao","Chen","Si","Wu","Wei","Shen","You","Xu","Hai"];
+const ANIMAL=["Rat","Ox","Tiger","Rabbit","Dragon","Snake","Horse","Goat","Monkey","Rooster","Dog","Pig"];
+const ELEMENTS=["Wood","Fire","Earth","Metal","Water"];
+const ELEMENT_HANJA=["木","火","土","金","水"];
+const STEM_EL=[0,0,1,1,2,2,3,3,4,4], BRANCH_EL=[4,2,0,0,2,1,1,2,3,3,2,4];
+const HIDDEN={0:[9],1:[5,9,7],2:[0,2,4],3:[1],4:[4,1,9],5:[2,4,6],6:[3,5],7:[5,3,1],8:[6,8,4],9:[7],10:[4,7,3],11:[8,0]};
+const HIDDEN_W={1:[1.0],2:[0.7,0.3],3:[0.6,0.25,0.15]};
+const LUNAR_INFO=[0x04bd8,0x04ae0,0x0a570,0x054d5,0x0d260,0x0d950,0x16554,0x056a0,0x09ad0,0x055d2,0x04ae0,0x0a5b6,0x0a4d0,0x0d250,0x0da95,0x0b550,0x056a0,0x0ada2,0x095d0,0x04bb7,0x049b0,0x0a4b0,0x0b4b5,0x06a90,0x0ad40,0x0bb54,0x02b60,0x095b0,0x05372,0x04970,0x06566,0x0e4a0,0x0ea50,0x16a95,0x05b50,0x02b60,0x18ae3,0x092e0,0x1c8d7,0x0c950,0x0d4a0,0x1d8a6,0x0b690,0x056d0,0x125b4,0x025d0,0x092d0,0x0d2b2,0x0a950,0x0d557,0x0b4a0,0x0b550,0x15555,0x04db0,0x025b0,0x18573,0x052b0,0x0a9b8,0x06950,0x06aa0,0x0aea6,0x0ab50,0x04b60,0x0aae4,0x0a570,0x05270,0x07263,0x0d950,0x06b57,0x056a0,0x09ad0,0x04dd5,0x04ae0,0x0a4e0,0x0d4d4,0x0d250,0x0d598,0x0b540,0x0d6a0,0x195a6,0x095b0,0x049b0,0x0a9b4,0x0a4b0,0x0b27a,0x06a50,0x06d40,0x0b756,0x02b60,0x095b0,0x04b75,0x04970,0x064b0,0x074a3,0x0ea50,0x06d98,0x05ad0,0x02b60,0x096e5,0x092e0,0x0c960,0x0e954,0x0d4a0,0x0da50,0x07552,0x056c0,0x0abb7,0x025d0,0x092d0,0x0cab5,0x0a950,0x0b4a0,0x1b4a3,0x0b550,0x055d9,0x04ba0,0x0a5b0,0x05575,0x052b0,0x0a950,0x0b954,0x06aa0,0x0ad50,0x06b52,0x04b60,0x0a6e6,0x0a570,0x05270,0x06a65,0x0d930,0x05aa0,0x0b6a3,0x096d0,0x04afb,0x04ae0,0x0a4d0,0x1d0d6,0x0d250,0x0d520,0x0dd45,0x0b6a0,0x096d0,0x055b2,0x049b0,0x0a577,0x0a4b0,0x0b250,0x1b255,0x06d40,0x0ada0];
+const DAY_MS=86400000;
+function utc(y,m,d,h=0,mi=0){return Date.UTC(y,m-1,d,h,mi);}
+function leapMonth(y){return LUNAR_INFO[y-1900]&0xF;}
+function monthDays(y,m){return (LUNAR_INFO[y-1900]&(0x10000>>m))?30:29;}
+function leapDays(y){return leapMonth(y)===0?0:((LUNAR_INFO[y-1900]&0x10000)?30:29);}
+function lunarYearDays(y){let d=348;for(let i=0;i<12;i++)if(LUNAR_INFO[y-1900]&(0x8000>>i))d++;return d+leapDays(y);}
+function lunarToSolar(y,m,d,isLeap){
+  if(y<1900||y>2049)throw new Error("Lunar year outside supported range 1900–2049.");
+  const lm=leapMonth(y);
+  if(isLeap&&lm!==m)throw new Error("Lunar "+y+" has no leap month "+m+".");
+  const max=isLeap?leapDays(y):monthDays(y,m);
+  if(d<1||d>max)throw new Error("That lunar month has "+max+" days.");
+  let off=0;for(let yy=1900;yy<y;yy++)off+=lunarYearDays(yy);
+  for(let mm=1;mm<m;mm++){off+=monthDays(y,mm);if(lm===mm)off+=leapDays(y);}
+  if(isLeap)off+=monthDays(y,m);
+  const t=new Date(utc(1900,1,31)+(off+d-1)*DAY_MS);
+  return {y:t.getUTCFullYear(),m:t.getUTCMonth()+1,d:t.getUTCDate()};
+}
+function solarToLunar(y,m,d){
+  let off=Math.round((utc(y,m,d)-utc(1900,1,31))/DAY_MS);
+  if(off<0)throw new Error("Date before 1900-01-31 is outside the supported range.");
+  let year=1900;
+  while(true){const yd=lunarYearDays(year);if(off<yd)break;off-=yd;year++;
+    if(year>2049)throw new Error("Date beyond supported range (2050).");}
+  const lm=leapMonth(year);let month=1,isLeap=false;
+  while(true){const md=isLeap?leapDays(year):monthDays(year,month);
+    if(off<md)return{y:year,m:month,d:off+1,leap:isLeap};
+    off-=md;
+    if(lm===month&&!isLeap)isLeap=true;else{isLeap=false;month++;}}
+}
+const JEOL=[["Ipchun","立春",315,2,4,2],["Gyeongchip","驚蟄",345,3,6,3],["Cheongmyeong","淸明",15,4,5,4],
+["Ipha","立夏",45,5,6,5],["Mangjong","芒種",75,6,6,6],["Soseo","小暑",105,7,7,7],
+["Ipchu","立秋",135,8,7,8],["Baengno","白露",165,9,8,9],["Hanro","寒露",195,10,8,10],
+["Ipdong","立冬",225,11,7,11],["Daeseol","大雪",255,12,7,0],["Sohan","小寒",285,1,6,1]];
+function sunLongitude(msUtc){
+  const n=(msUtc-utc(2000,1,1,12))/DAY_MS;
+  const mean=(280.460+0.9856474*n)%360;
+  const an=((357.528+0.9856003*n)%360)*Math.PI/180;
+  return ((mean+1.915*Math.sin(an)+0.020*Math.sin(2*an)-0.00569)%360+360)%360;
+}
+function jeolKstMs(year,idx){ /* returns KST wall-clock as pseudo-UTC ms */
+  const lon=JEOL[idx][2],m=JEOL[idx][3],d=JEOL[idx][4];
+  let lo=utc(year,m,d,12)-9*3600000-3*DAY_MS, hi=lo+6*DAY_MS;
+  const diff=t=>(((sunLongitude(t)-lon+180)%360)+360)%360-180;
+  for(let i=0;i<60;i++){const mid=(lo+hi)/2;if(diff(mid)<0)lo=mid;else hi=mid;}
+  return (lo+hi)/2+9*3600000;
+}
+function pillar(stem,branch){return{stem:((stem%10)+10)%10,branch:((branch%12)+12)%12};}
+function hanja(p){return STEMS[p.stem]+BRANCHES[p.branch];}
+function shifted(p,n){return pillar(p.stem+n,p.branch+n);}
+const TEN_GODS={"same,1":["Peer (Bijian)","比肩"],"same,0":["Rob Wealth (Geopjae)","劫財"],
+"output,1":["Eating God (Siksin)","食神"],"output,0":["Hurting Officer (Sanggwan)","傷官"],
+"wealth,1":["Indirect Wealth (Pyeonjae)","偏財"],"wealth,0":["Direct Wealth (Jeongjae)","正財"],
+"power,1":["Seven Killings (Pyeongwan)","偏官"],"power,0":["Direct Officer (Jeonggwan)","正官"],
+"resource,1":["Indirect Resource (Pyeonin)","偏印"],"resource,0":["Direct Resource (Jeongin)","正印"]};
+function tenGod(dayStem,other){
+  const de=STEM_EL[dayStem],oe=STEM_EL[other];let rel;
+  if(oe===de)rel="same";else if(oe===(de+1)%5)rel="output";
+  else if(oe===(de+2)%5)rel="wealth";else if(oe===(de+3)%5)rel="power";else rel="resource";
+  return TEN_GODS[rel+","+((dayStem%2)===(other%2)?1:0)];
+}
+function computeSaju(input){
+  let {y,m,d}=input;const timeKnown=input.timeKnown!==false;
+  if(input.calendar==="lunar"){const s=lunarToSolar(y,m,d,!!input.leap);y=s.y;m=s.m;d=s.d;}
+  if(y<1900||y>2050)throw new Error("Please enter a year between 1900 and 2050.");
+  const hh=timeKnown?input.hour:12, mm=timeKnown?input.minute:0;
+  const dt=utc(y,m,d,hh,mm), notes=[];
+  if(!timeKnown)notes.push("Birth time unknown: hour pillar omitted (six characters); noon used only for year/month boundary and luck start-age estimate.");
+  const schedule=[];
+  for(const yy of[y-1,y,y+1])for(let i=0;i<12;i++)schedule.push({t:jeolKstMs(yy,i),idx:i});
+  schedule.sort((a,b)=>a.t-b.t);
+  const prev=schedule.filter(s=>s.t<=dt), next=schedule.filter(s=>s.t>dt);
+  const last=prev[prev.length-1];
+  const monthBranch=JEOL[last.idx][5];
+  const sajuYear=dt>=jeolKstMs(y,0)?y:y-1;
+  const yearP=pillar(sajuYear-4,sajuYear-4);
+  const yinStem=((yearP.stem%5)*2+2)%10;
+  const monthP=pillar(yinStem+((monthBranch-2)%12+12)%12,monthBranch);
+  let nearest=schedule[0];for(const s of schedule)if(Math.abs(s.t-dt)<Math.abs(nearest.t-dt))nearest=s;
+  if(Math.abs(nearest.t-dt)<3600000)notes.push("Birth is within 1 hour of "+JEOL[nearest.idx][0]+" (approx. ±15 min): year/month pillar is boundary-sensitive.");
+  let eff={y,m,d};
+  if(timeKnown&&hh===23){const t=new Date(utc(y,m,d)+DAY_MS);
+    eff={y:t.getUTCFullYear(),m:t.getUTCMonth()+1,d:t.getUTCDate()};
+    notes.push("23:00–23:59 treated as next day's 子 hour (야자시 convention; schools differ).");}
+  const dayDiff=Math.round((utc(eff.y,eff.m,eff.d)-utc(2000,1,1))/DAY_MS);
+  const dayP=shifted(pillar(4,6),dayDiff); /* anchor 2000-01-01 = 戊午 */
+  let hourP=null;
+  if(timeKnown){const hb=Math.floor((hh+1)/2)%12;
+    hourP=pillar(((dayP.stem%5)*2)%10+hb,hb);}
+  const pillars={year:yearP,month:monthP,day:dayP,hour:hourP};
+  const scores=[0,0,0,0,0];
+  for(const k in pillars){const p=pillars[k];if(!p)continue;
+    scores[STEM_EL[p.stem]]+=1.0;
+    const hid=HIDDEN[p.branch];
+    hid.forEach((hs,i)=>{scores[STEM_EL[hs]]+=HIDDEN_W[hid.length][i];});}
+  const total=scores.reduce((a,b)=>a+b,0);
+  const pct=scores.map(v=>{const x=1000*v/total,f=Math.floor(x),diff=x-f;const r=diff>0.5?f+1:diff<0.5?f:(f%2===0?f:f+1);return r/10;}); /* round-half-even, matches saju.py */
+  const tg={};
+  for(const k in pillars){const p=pillars[k];if(!p)continue;
+    tg[k+"_stem"]=k==="day"?["Day Master","日干"]:tenGod(dayP.stem,p.stem);
+    tg[k+"_branch"]=tenGod(dayP.stem,HIDDEN[p.branch][0]);}
+  const yangYear=yearP.stem%2===0;
+  const forward=(yangYear&&input.gender==="male")||(!yangYear&&input.gender==="female");
+  const gapDays=forward?(next[0].t-dt)/DAY_MS:(dt-last.t)/DAY_MS;
+  const startAge=Math.round(gapDays*4)/12;
+  const daeun=[];
+  for(let k=0;k<10;k++){const p=shifted(monthP,forward?k+1:-(k+1));
+    const ageFrom=startAge+10*k;
+    daeun.push({pillar:p,ageFrom:Math.round(ageFrom*10)/10,ageTo:Math.round((ageFrom+10)*10)/10,
+      yearFrom:Math.round(y+ageFrom),tenGod:tenGod(dayP.stem,p.stem)[0]});}
+  let birthLunar=null;try{birthLunar=solarToLunar(y,m,d);}catch(e){notes.push('Lunar date display unavailable at the edge of the KASI table (1900–2049 lunar years); pillars are unaffected.');}
+  return{birthSolar:{y,m,d},birthLunar,timeKnown,gender:input.gender,
+    pillars,scores:scores.map(v=>Math.round(v*100)/100),pct,tenGods:tg,
+    daeunDirection:forward?"forward":"reverse",daeunStartAge:Math.round(startAge*100)/100,daeun,notes,
+    eight:[yearP,monthP,dayP,hourP].map(p=>p?hanja(p):"??").join(" ")};
+}
+function validUnlockCode(code){
+  if(!code)return false;
+  code=String(code).trim().toUpperCase();
+  const m=code.match(/^SAJU-([A-Z0-9]{5})([A-Z0-9])$/);if(!m)return false;
+  let s=0;for(const c of m[1])s+=c.charCodeAt(0);
+  return "0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ"[s%36]===m[2];
+}
+if(typeof module!=="undefined"&&module.exports){module.exports={computeSaju,lunarToSolar,solarToLunar,jeolKstMs,validUnlockCode,hanja};}
+/* ENGINE END */
+
+/* ---------- Interpretation templates (tendencies, not fixed outcomes) ---------- */
+const DAY_MASTER_TEXT=[
+"甲 Jia Wood — like a tall tree: tends to grow toward a clear direction and value integrity.",
+"乙 Yi Wood — like a vine or flower: tends to adapt flexibly and connect people gently.",
+"丙 Bing Fire — like the sun: tends to be warm, visible, and energizing to others.",
+"丁 Ding Fire — like a candle flame: tends to focus quietly and notice fine detail.",
+"戊 Wu Earth — like a mountain: tends to be steady, patient, and hard to move once decided.",
+"己 Ji Earth — like garden soil: tends to nurture, organize, and make things practical.",
+"庚 Geng Metal — like raw ore or a blade: tends to be direct, decisive, and resilient.",
+"辛 Xin Metal — like refined jewelry: tends to value precision, taste, and clear standards.",
+"壬 Ren Water — like a river or sea: tends to think broadly and move with ideas.",
+"癸 Gui Water — like rain or dew: tends to be perceptive, subtle, and intuitive."];
+const ELEMENT_TEXT={
+Wood:{strong:"Wood is prominent: growth, planning, and starting new things may feel natural; watch for impatience when progress is slow.",
+weak:"Wood is light: building momentum may take deliberate routines; small, regular starts can help."},
+Fire:{strong:"Fire is prominent: expression and visibility may come easily; pacing rest can keep energy sustainable.",
+weak:"Fire is light: warmth may show quietly rather than loudly; sharing ideas in small settings can build confidence."},
+Earth:{strong:"Earth is prominent: stability and follow-through may be strengths; staying open to change can prevent rigidity.",
+weak:"Earth is light: grounding habits — sleep, budgets, tidy systems — may be especially supportive."},
+Metal:{strong:"Metal is prominent: standards and structure may be clear; softening self-criticism can help relationships.",
+weak:"Metal is light: decisions may benefit from written criteria and deadlines you set for yourself."},
+Water:{strong:"Water is prominent: reflection and adaptability may be strengths; choosing one direction at a time can prevent drift.",
+weak:"Water is light: rest and unstructured thinking time may need to be scheduled on purpose."}};
+const GOD_TEXT={
+"Peer (Bijian)":"independence and standing on your own feet",
+"Rob Wealth (Geopjae)":"drive, competition, and learning through peers",
+"Eating God (Siksin)":"enjoyment, craft, and steady creative output",
+"Hurting Officer (Sanggwan)":"originality, questioning rules, and sharp expression",
+"Indirect Wealth (Pyeonjae)":"opportunity-spotting and flexible resourcefulness",
+"Direct Wealth (Jeongjae)":"steady earning, saving, and practical management",
+"Seven Killings (Pyeongwan)":"courage under pressure and appetite for challenge",
+"Direct Officer (Jeonggwan)":"responsibility, reputation, and orderly progress",
+"Indirect Resource (Pyeonin)":"unusual interests, intuition, and self-taught depth",
+"Direct Resource (Jeongin)":"learning, support from mentors, and careful preparation"};
+const EL_COLORS=["#22c55e","#ef4444","#d97706","#94a3b8","#3b82f6"];
+let lastResult=null, unlocked=false;
+const $=id=>document.getElementById(id);
+function esc(s){return String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));}
+function dominantGods(r){
+  const counts={};
+  for(const k in r.tenGods){const g=r.tenGods[k][0];if(g==="Day Master")continue;counts[g]=(counts[g]||0)+1;}
+  return Object.entries(counts).sort((a,b)=>b[1]-a[1]);
+}
+function render(r){
+  lastResult=r;
+  const cols=[["Year",r.pillars.year],["Month",r.pillars.month],["Day",r.pillars.day],["Hour",r.pillars.hour]];
+  $("pillarTable").innerHTML="<tr>"+cols.map(c=>"<th>"+c[0]+"</th>").join("")+"</tr><tr>"+
+    cols.map(c=>c[1]?"<td><div class='hanja'>"+hanja(c[1])+"</div><div class='small'>"+
+      STEM_EN[c[1].stem]+"-"+BRANCH_EN[c[1].branch]+"<br>"+ANIMAL[c[1].branch]+"</div></td>"
+      :"<td><div class='hanja'>—</div><div class='small'>unknown</div></td>").join("")+"</tr>";
+  const L=r.birthLunar;
+  $("birthSummary").textContent="Solar "+r.birthSolar.y+"-"+r.birthSolar.m+"-"+r.birthSolar.d+
+    (L?" · Lunar "+L.y+"-"+L.m+"-"+L.d+(L.leap?" (leap month)":""):"")+" · Eight characters: "+r.eight;
+  $("dayMaster").textContent=DAY_MASTER_TEXT[r.pillars.day.stem];
+  $("elementBars").innerHTML=ELEMENTS.map((e,i)=>
+    "<div class='bar-row'><span>"+ELEMENT_HANJA[i]+" "+e+"</span>"+
+    "<span class='bar-track'><span class='bar-fill' style='display:block;width:"+r.pct[i]+"%;background:"+EL_COLORS[i]+"'></span></span>"+
+    "<span>"+r.pct[i].toFixed(1)+"%</span></div>").join("");
+  const maxI=r.pct.indexOf(Math.max(...r.pct)), minI=r.pct.indexOf(Math.min(...r.pct));
+  $("elementComment").textContent=ELEMENT_TEXT[ELEMENTS[maxI]].strong+" "+ELEMENT_TEXT[ELEMENTS[minI]].weak;
+  $("notes").textContent=r.notes.join(" ");
+  $("resultCard").classList.remove("hidden");
+  if(unlocked)renderFull(r);else $("lockCard").classList.remove("hidden");
+}
+function renderFull(r){
+  const gods=dominantGods(r);
+  const top=gods.slice(0,3).map(g=>"<li><strong>"+esc(g[0])+"</strong> ×"+g[1]+" — "+esc(GOD_TEXT[g[0]]||"")+".</li>").join("");
+  $("fullPersonality").innerHTML="<p>"+esc(DAY_MASTER_TEXT[r.pillars.day.stem])+"</p><p>Most present themes in your chart:</p><ul>"+top+"</ul>"+
+    "<p>Reflection prompt: where do these tendencies help you, and where might they be overused?</p>";
+  const wealth=gods.filter(g=>/Wealth/.test(g[0])).reduce((a,g)=>a+g[1],0);
+  const output=gods.filter(g=>/Eating|Hurting/.test(g[0])).reduce((a,g)=>a+g[1],0);
+  $("fullWork").innerHTML="<p>Wealth themes appear "+wealth+" time(s) and output/creativity themes "+output+
+    " time(s) among the counted positions. This suggests reflecting on whether steady systems or flexible opportunities suit your current season — it is not a prediction about income. Consider testing small, reversible steps and reviewing results.</p>";
+  const power=gods.filter(g=>/Officer|Killings/.test(g[0])).reduce((a,g)=>a+g[1],0);
+  $("fullLove").innerHTML="<p>Structure/commitment themes appear "+power+" time(s). In relationships, it may help to discuss expectations early, keep promises visible, and leave room for the other person's pace. Compatibility is built by behavior, not decided by a chart.</p>";
+  $("daeunTable").innerHTML="<tr><th>Ages</th><th>From</th><th>Pillar</th><th>Theme</th></tr>"+
+    r.daeun.map(dn=>"<tr><td>"+dn.ageFrom+"–"+dn.ageTo+"</td><td>~"+dn.yearFrom+"</td><td class='hanja' style='font-size:1.2rem'>"+
+      hanja(dn.pillar)+"</td><td>"+esc(dn.tenGod)+"</td></tr>").join("");
+  const now=new Date(), cy=now.getFullYear();
+  const yearP=pillar(cy-4,cy-4);
+  const god=tenGod(r.pillars.day.stem,yearP.stem)[0];
+  $("fullYear").innerHTML="<p>"+cy+" carries the "+hanja(yearP)+" ("+STEM_EN[yearP.stem]+"-"+BRANCH_EN[yearP.branch]+
+    ") year pillar, which reads as <strong>"+esc(god)+"</strong> relative to your Day Master — themes of "+
+    esc(GOD_TEXT[god]||"reflection")+" may be worth noticing this year. Treat this as a journaling prompt, not a forecast.</p>";
+  $("fullCard").classList.remove("hidden");
+  $("lockCard").classList.add("hidden");
+}
+function calculate(){
+  $("errorBox").classList.add("hidden");
+  try{
+    const v=$("birthDate").value;if(!v)throw new Error("Please enter your birth date.");
+    const [y,m,d]=v.split("-").map(Number);
+    const t=($("birthTime").value||"12:00").split(":").map(Number);
+    const r=computeSaju({y,m,d,hour:t[0],minute:t[1]||0,calendar:$("calendar").value,
+      leap:$("leapMonth").checked,gender:$("gender").value,timeKnown:!$("timeUnknown").checked});
+    render(r);
+  }catch(e){$("errorBox").textContent=e.message;$("errorBox").classList.remove("hidden");}
+}
+function tryUnlock(code){
+  if(validUnlockCode(code)){unlocked=true;$("unlockError").classList.add("hidden");
+    if(lastResult)renderFull(lastResult);else{$("lockCard").classList.add("hidden");}
+    return true;}
+  $("unlockError").classList.remove("hidden");return false;
+}
+document.addEventListener("DOMContentLoaded",()=>{
+  $("priceLabel").textContent=CONFIG.PRICE_LABEL;
+  const fiverr=$("fiverrCta");
+  if(CONFIG.FIVERR_GIG4_URL.startsWith("http"))fiverr.href=CONFIG.FIVERR_GIG4_URL;
+  else fiverr.addEventListener("click",e=>{e.preventDefault();alert("Fiverr link placeholder — replace CONFIG.FIVERR_GIG4_URL before publishing.");});
+  $("calcBtn").addEventListener("click",calculate);
+  $("unlockSubmit").addEventListener("click",()=>tryUnlock($("unlockInput").value));
+  $("unlockBtn").addEventListener("click",()=>{
+    const url=CONFIG.PAYHIP_PRODUCT_URL.startsWith("http")?CONFIG.PAYHIP_PRODUCT_URL:
+      (CONFIG.GUMROAD_PRODUCT_URL.startsWith("http")?CONFIG.GUMROAD_PRODUCT_URL:null);
+    if(url)window.open(url,"_blank","noopener");
+    else alert("Payment link placeholder — replace CONFIG.PAYHIP_PRODUCT_URL / GUMROAD_PRODUCT_URL ("+CONFIG.PRICE_LABEL+") before publishing.");
+  });
+  const params=new URLSearchParams(location.search);
+  let code=params.get("unlock");
+  if(!code&&location.hash.includes("unlock="))code=decodeURIComponent(location.hash.split("unlock=")[1].split("&")[0]);
+  if(code)tryUnlock(code);
+  calculate();
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cooking Measurement Converter — Cups to Grams, ml, Tbsp &amp; °F to °C | Mind Tools</title>
+<meta name="description" content="Free cooking measurement converter: cups to grams and ml by ingredient, tablespoons, teaspoons, ounces, and oven temperature °F to °C. English and 한국어, no sign-up, works in your browser.">
+<meta name="keywords" content="cooking measurement converter, cups to grams, cups to ml, tablespoons to ml, oven temperature converter, 요리 계량 변환기">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta name="theme-color" content="#fff7ed">
+<link rel="canonical" href="https://xhakr007-stack.github.io/mind-tools/cooking-measurement-converter.html">
+<meta property="og:site_name" content="Mind Tools">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Cooking Measurement Converter — Cups to Grams, ml, Tbsp &amp; °F to °C">
+<meta property="og:description" content="Convert cups to grams and ml for 20 common ingredients, spoons, ounces, and oven temperature — in English or Korean.">
+<meta property="og:url" content="https://xhakr007-stack.github.io/mind-tools/cooking-measurement-converter.html">
+<meta property="og:locale" content="en_US">
+<meta property="og:image" content="https://xhakr007-stack.github.io/mind-tools/assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Cooking Measurement Converter — Cups to Grams, ml, Tbsp">
+<meta name="twitter:description" content="Cups to grams and ml by ingredient, spoons, ounces, and oven temperature °F ↔ °C.">
+<meta name="twitter:image" content="https://xhakr007-stack.github.io/mind-tools/assets/og.png">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%235b4bff'/%3E%3Cpath d='M16 7l2.6 5.6 6.1.8-4.5 4.2 1.2 6-5.4-2.9-5.4 2.9 1.2-6L7.3 13.4l6.1-.8z' fill='%23ffffff' opacity='.95'/%3E%3C/svg%3E">
+<!-- Google Analytics 4 -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-XTN2TZX3ZQ"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-XTN2TZX3ZQ');
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Cooking Measurement Converter",
+  "url": "https://xhakr007-stack.github.io/mind-tools/cooking-measurement-converter.html",
+  "applicationCategory": "LifestyleApplication",
+  "operatingSystem": "Web",
+  "inLanguage": ["en", "ko"],
+  "description": "Free bilingual (English / Korean) cooking measurement converter: cups to grams and ml for 20 ingredients, volume and weight units, spoons, ounces, and oven temperature °F to °C.",
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
+}
+</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Noto Sans KR",sans-serif;background:linear-gradient(160deg,#fff7ed,#fef3c7);color:#1f2937;min-height:100vh;padding:16px}
+.wrap{max-width:640px;margin:0 auto}
+header{text-align:center;padding:20px 0 8px}
+h1{font-size:1.55rem;line-height:1.3}
+.sub{color:#6b7280;margin-top:6px;font-size:.95rem}
+.lang{display:flex;gap:8px;justify-content:center;margin:14px 0}
+.lang button{padding:8px 18px;border:2px solid #f59e0b;background:#fff;border-radius:999px;font-size:.95rem;cursor:pointer;font-weight:600}
+.lang button.on{background:#f59e0b;color:#fff}
+.card{background:#fff;border-radius:16px;padding:20px;box-shadow:0 4px 20px rgba(0,0,0,.08);margin-bottom:16px}
+.card h2{font-size:1.1rem;margin-bottom:14px}
+.row{display:flex;gap:10px;flex-wrap:wrap}
+.field{flex:1;min-width:130px}
+label{display:block;font-size:.85rem;color:#6b7280;margin-bottom:5px;font-weight:600}
+input,select{width:100%;padding:13px;font-size:1.05rem;border:2px solid #e5e7eb;border-radius:10px;background:#fff}
+input:focus,select:focus{outline:none;border-color:#f59e0b}
+.result{margin-top:16px;background:#fffbeb;border:2px dashed #f59e0b;border-radius:12px;padding:16px;text-align:center}
+.result .big{font-size:1.7rem;font-weight:800;color:#b45309;word-break:break-word}
+.result .detail{color:#6b7280;margin-top:6px;font-size:.92rem;line-height:1.6}
+.quick{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.quick button{flex:1;min-width:64px;padding:10px 4px;border:1px solid #e5e7eb;background:#f9fafb;border-radius:10px;cursor:pointer;font-size:.9rem}
+.quick button:active{background:#fef3c7}
+.copy{width:100%;margin-top:12px;padding:13px;background:#f59e0b;color:#fff;border:none;border-radius:10px;font-size:1rem;font-weight:700;cursor:pointer}
+table{width:100%;border-collapse:collapse;font-size:.92rem}
+th,td{padding:9px 6px;text-align:left;border-bottom:1px solid #f3f4f6}
+th{color:#6b7280;font-size:.82rem}
+td:last-child,th:last-child{text-align:right;font-weight:700}
+.note{font-size:.82rem;color:#9ca3af;line-height:1.6;text-align:center;padding:4px 8px 24px}
+a{color:#b45309}
+.faq p{margin:0 0 10px;font-size:.93rem;line-height:1.65;color:#374151}
+.faq p:last-child{margin-bottom:0}
+/* Mind Tools chrome — prefixed so it cannot collide with the tool's own CSS */
+.mt-bar{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 16px;background:#0b1020;color:#eef1fb;font:600 13px/1.4 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;letter-spacing:.01em;border-radius:0 0 10px 10px;margin:-16px -16px 16px}
+.mt-bar a{color:#eef1fb;text-decoration:none;opacity:.92}
+.mt-bar a:hover{text-decoration:underline;opacity:1}
+.mt-bar .mt-brand{display:inline-flex;align-items:center;gap:8px;font-weight:800}
+.mt-bar .mt-brand i{width:20px;height:20px;border-radius:6px;background:#5b4bff;display:inline-block;position:relative;flex:0 0 auto}
+.mt-bar .mt-brand i::after{content:"";position:absolute;inset:5px;border-radius:2px;background:#fff;opacity:.9}
+.mt-bar .mt-all{font-weight:600;opacity:.72;white-space:nowrap}
+@media(max-width:420px){.mt-bar{font-size:12px}.mt-bar .mt-all{font-size:12px}}
+.mt-related{margin:18px 0 0;padding:14px 16px;background:#fff;border:1px dashed #f1c26b;border-radius:12px;color:#6b7280;font-size:.9rem;line-height:1.75}
+.mt-related a{color:#b45309;font-weight:700;text-decoration:underline;text-underline-offset:2px}
+.mt-cta{border:2px solid #f59e0b;background:#fff;border-radius:16px;padding:20px;margin:18px 0 0}
+.mt-cta h2{margin:0 0 8px;font-size:1.15rem;color:#1f2937}
+.mt-cta p{margin:0 0 14px;font-size:.94rem;line-height:1.6;color:#374151}
+.mt-cta b{color:#92400e}
+.mt-cta .mt-cta-link{display:block;background:#d97706;color:#fff;text-align:center;text-decoration:none;font-weight:800;padding:15px 14px;border-radius:12px;font-size:1rem;line-height:1.35}
+.mt-cta .mt-cta-link:hover{background:#b45309}
+.mt-fine{margin:10px 0 0;font-size:.78rem;color:#9ca3af;text-align:center}
+.mt-links{margin:22px 0 0;text-align:center;font-size:.8rem;line-height:1.8;color:#9ca3af}
+.mt-links a{color:#b45309;text-decoration:underline;text-underline-offset:2px}
+.mt-links span{opacity:.45;margin:0 6px}
+</style>
+</head>
+<body>
+<div class="mt-bar"><a class="mt-brand" href="index.html"><i aria-hidden="true"></i>Mind Tools</a><a class="mt-all" href="index.html">All free tools →</a></div>
+<div class="wrap">
+<header>
+<h1 id="t-title">🍳 Cooking Measurement Converter</h1>
+<p class="sub" id="t-sub">Cups to grams &amp; ml, spoons, ounces, oven temperature — instantly.</p>
+</header>
+<div class="lang">
+<button id="btn-en" class="on" onclick="setLang('en')">English</button>
+<button id="btn-ko" onclick="setLang('ko')">한국어</button>
+</div>
+
+<section class="card">
+<h2 id="t-h1">🥄 Ingredient: cups → grams / ml</h2>
+<div class="row">
+<div class="field"><label id="t-ing">Ingredient</label><select id="ing" onchange="calcIng()"></select></div>
+<div class="field"><label id="t-cups">Cups</label><input id="cups" type="number" inputmode="decimal" min="0" step="0.25" value="1" oninput="calcIng()"></div>
+</div>
+<div class="quick">
+<button onclick="setCups(0.25)" data-en="¼ cup" data-ko="¼ 컵">¼ cup</button>
+<button onclick="setCups(0.333)" data-en="⅓ cup" data-ko="⅓ 컵">⅓ cup</button>
+<button onclick="setCups(0.5)" data-en="½ cup" data-ko="½ 컵">½ cup</button>
+<button onclick="setCups(0.75)" data-en="¾ cup" data-ko="¾ 컵">¾ cup</button>
+<button onclick="setCups(1)" data-en="1 cup" data-ko="1 컵">1 cup</button>
+<button onclick="setCups(2)" data-en="2 cups" data-ko="2 컵">2 cups</button>
+</div>
+<div class="result"><div class="big" id="ing-big">—</div><div class="detail" id="ing-detail"></div></div>
+<button class="copy" id="t-copy1" onclick="copyText('ing-big',this)">📋 Copy result</button>
+</section>
+
+<section class="card">
+<h2 id="t-h2">🔄 Volume &amp; weight converter</h2>
+<div class="row">
+<div class="field"><label id="t-amt">Amount</label><input id="amt" type="number" inputmode="decimal" min="0" step="any" value="1" oninput="calcUnit()"></div>
+<div class="field"><label id="t-from">From</label><select id="from" onchange="calcUnit()"></select></div>
+<div class="field"><label id="t-to">To</label><select id="to" onchange="calcUnit()"></select></div>
+</div>
+<div class="result"><div class="big" id="unit-big">—</div><div class="detail" id="unit-detail"></div></div>
+</section>
+
+<section class="card">
+<h2 id="t-h3">🌡️ Oven temperature °F ↔ °C</h2>
+<div class="row">
+<div class="field"><label id="t-flg">°F (Fahrenheit)</label><input id="f" type="number" inputmode="decimal" value="350" oninput="fromF()"></div>
+<div class="field"><label id="t-clg">°C (Celsius)</label><input id="c" type="number" inputmode="decimal" value="177" oninput="fromC()"></div>
+</div>
+<div class="result"><div class="big" id="temp-big">350°F = 177°C</div><div class="detail" id="temp-detail"></div></div>
+</section>
+
+<section class="card">
+<h2 id="t-h4">📌 Quick reference (1 US cup = 240 ml)</h2>
+<table><thead><tr><th id="t-th1">Ingredient</th><th id="t-th2">1 cup</th><th id="t-th3">1 Tbsp</th></tr></thead><tbody id="ref"></tbody></table>
+</section>
+
+<section class="card faq">
+<h2 id="t-h5">❓ Common questions</h2>
+<p id="t-q1"><b>Is a US cup the same as a metric cup?</b> No. This tool uses the 240 ml US cup (the nutrition-label cup used by many recipe sites), so 1 cup shows about 8.1 US fl oz. A US customary cup is 8 fl oz (236.6 ml) and a metric cup is 250 ml — a difference of a few percent that rarely matters in home cooking.</p>
+<p id="t-q2"><b>How many grams are in a cup of flour?</b> About 120 g for all-purpose flour, 127 g for bread flour and 114 g for cake flour. A cup of granulated sugar is about 200 g and a cup of butter is 227 g (2 US sticks). The table above lists each ingredient.</p>
+<p id="t-q3"><b>Why do the weights differ from another converter?</b> How you scoop matters: a packed or sifted cup of flour can vary by 10–20%. The values here are standard spoon-and-level references; for baking, weighing on a kitchen scale is the most accurate.</p>
+</section>
+
+<p class="note" id="t-note">Values are standard kitchen approximations (US cup = 240 ml, Tbsp = 15 ml, tsp = 5 ml). Actual weight varies with packing and brand — for baking, a kitchen scale is most accurate. Free tool by Mind Tools.</p>
+<p class="mt-related" id="t-related">Also handy in the kitchen: <a href="index.html">all free Mind Tools</a>, <a href="50-30-20-budget-rule-calculator.html">a 50/30/20 budget split for your grocery bill</a>, and <a href="tip-calculator-bill-splitter.html">a tip &amp; bill splitter when you eat out</a>.</p>
+
+<section class="mt-cta">
+<h2 id="t-ctah">Cook more, spend less — plan the month</h2>
+<p id="t-ctap">The <b>2027 Ultimate Life &amp; Finance Reset Bundle</b> adds the monthly side: a 20-page Budget &amp; Spending Tracker with savings and debt payoff trackers, a bills and subscription tracker, and a 2027 Goals &amp; Habits Tracker with 30-day challenges. 3 printable PDFs, 50 pages, instant download.</p>
+<a class="mt-cta-link" id="cta" href="https://xhakr.gumroad.com/l/2027-life-reset-bundle" target="_blank" rel="noopener">Get the 2027 Reset Bundle — $14.99</a>
+<p class="mt-fine" id="t-ctaf">Digital download, nothing ships. Self-guided tracking workbook, not financial advice.</p>
+</section>
+
+<p class="mt-links">More from Mind Tools: <a href="index.html">all free tools</a><span>·</span><a href="https://xhakr007-stack.github.io/love-quiz/" target="_blank" rel="noopener">Love Survival Quiz</a><span>·</span><a href="https://xhakr.gumroad.com" target="_blank" rel="noopener">Ebooks &amp; guides</a><br>Free to use, no sign-up, nothing you type leaves your device.</p>
+</div>
+
+<script>
+// grams per 1 US cup (standard reference values)
+var ING=[
+ {en:"All-purpose flour",ko:"밀가루 (중력분)",g:120},
+ {en:"Bread flour",ko:"강력분",g:127},
+ {en:"Cake flour",ko:"박력분",g:114},
+ {en:"Granulated sugar",ko:"백설탕",g:200},
+ {en:"Brown sugar (packed)",ko:"흑설탕 (꽉 채움)",g:220},
+ {en:"Powdered sugar",ko:"슈가파우더",g:120},
+ {en:"Butter",ko:"버터",g:227},
+ {en:"Milk",ko:"우유",g:245},
+ {en:"Water",ko:"물",g:240},
+ {en:"Honey",ko:"꿀",g:340},
+ {en:"Cocoa powder",ko:"코코아 파우더",g:100},
+ {en:"Rolled oats",ko:"오트밀 (롤드 오츠)",g:90},
+ {en:"White rice (uncooked)",ko:"쌀 (생)",g:185},
+ {en:"Cooked rice",ko:"밥",g:195},
+ {en:"Vegetable oil",ko:"식용유",g:218},
+ {en:"Soy sauce",ko:"간장",g:255},
+ {en:"Chopped onion",ko:"다진 양파",g:160},
+ {en:"Shredded cheese",ko:"슈레드 치즈",g:113},
+ {en:"Peanut butter",ko:"땅콩버터",g:258},
+ {en:"Cornstarch",ko:"옥수수전분",g:128}
+];
+// base unit: ml for volume, g for weight
+var UNITS=[
+ {id:"cup",en:"cup",ko:"컵",type:"v",f:240},
+ {id:"tbsp",en:"Tbsp (tablespoon)",ko:"큰술 (Tbsp)",type:"v",f:15},
+ {id:"tsp",en:"tsp (teaspoon)",ko:"작은술 (tsp)",type:"v",f:5},
+ {id:"ml",en:"ml",ko:"ml",type:"v",f:1},
+ {id:"l",en:"liter (L)",ko:"리터 (L)",type:"v",f:1000},
+ {id:"floz",en:"fl oz",ko:"fl oz (액량온스)",type:"v",f:29.5735},
+ {id:"g",en:"gram (g)",ko:"그램 (g)",type:"w",f:1},
+ {id:"kg",en:"kilogram (kg)",ko:"킬로그램 (kg)",type:"w",f:1000},
+ {id:"oz",en:"ounce (oz)",ko:"온스 (oz)",type:"w",f:28.3495},
+ {id:"lb",en:"pound (lb)",ko:"파운드 (lb)",type:"w",f:453.592}
+];
+var lang="en";
+var T={
+ en:{
+  docTitle:"Cooking Measurement Converter — Cups to Grams, ml, Tbsp & °F to °C | Mind Tools",
+  title:"🍳 Cooking Measurement Converter",
+  sub:"Cups to grams & ml, spoons, ounces, oven temperature — instantly.",
+  h1:"🥄 Ingredient: cups → grams / ml",ing:"Ingredient",cups:"Cups",
+  copy:"📋 Copy result",copied:"✅ Copied!",
+  h2:"🔄 Volume & weight converter",amt:"Amount",from:"From",to:"To",
+  h3:"🌡️ Oven temperature °F ↔ °C",flg:"°F (Fahrenheit)",clg:"°C (Celsius)",
+  h4:"📌 Quick reference (1 US cup = 240 ml)",th1:"Ingredient",th2:"1 cup",th3:"1 Tbsp",cupWord:"cup",
+  h5:"❓ Common questions",
+  q1:"<b>Is a US cup the same as a metric cup?</b> No. This tool uses the 240 ml US cup (the nutrition-label cup used by many recipe sites), so 1 cup shows about 8.1 US fl oz. A US customary cup is 8 fl oz (236.6 ml) and a metric cup is 250 ml — a difference of a few percent that rarely matters in home cooking.",
+  q2:"<b>How many grams are in a cup of flour?</b> About 120 g for all-purpose flour, 127 g for bread flour and 114 g for cake flour. A cup of granulated sugar is about 200 g and a cup of butter is 227 g (2 US sticks). The table above lists each ingredient.",
+  q3:"<b>Why do the weights differ from another converter?</b> How you scoop matters: a packed or sifted cup of flour can vary by 10–20%. The values here are standard spoon-and-level references; for baking, weighing on a kitchen scale is the most accurate.",
+  gas:"Gas Mark",gasBelow:"below Gas Mark 1",gasAbove:"above Gas Mark 9",
+  note:"Values are standard kitchen approximations (US cup = 240 ml, Tbsp = 15 ml, tsp = 5 ml). Actual weight varies with packing and brand — for baking, a kitchen scale is most accurate. Free tool by Mind Tools.",
+  same:"Pick two volume units or two weight units. For cups → grams, use the ingredient converter above.",
+  related:"Also handy in the kitchen: <a href=\"index.html\">all free Mind Tools</a>, <a href=\"50-30-20-budget-rule-calculator.html\">a 50/30/20 budget split for your grocery bill</a>, and <a href=\"tip-calculator-bill-splitter.html\">a tip & bill splitter when you eat out</a>.",
+  ctah:"Cook more, spend less — plan the month",
+  ctap:"The <b>2027 Ultimate Life &amp; Finance Reset Bundle</b> adds the monthly side: a 20-page Budget &amp; Spending Tracker with savings and debt payoff trackers, a bills and subscription tracker, and a 2027 Goals &amp; Habits Tracker with 30-day challenges. 3 printable PDFs, 50 pages, instant download.",
+  ctaf:"Digital download, nothing ships. Self-guided tracking workbook, not financial advice."
+ },
+ ko:{
+  docTitle:"요리 계량 변환기 — 컵·그램·ml·큰술·온도 변환 | Mind Tools",
+  title:"🍳 요리 계량 변환기",
+  sub:"컵을 그램·ml로, 큰술·작은술·온스·오븐 온도까지 바로 변환하세요.",
+  h1:"🥄 재료: 컵 → 그램 / ml",ing:"재료",cups:"컵",
+  copy:"📋 결과 복사",copied:"✅ 복사됐어요!",
+  h2:"🔄 부피·무게 변환기",amt:"양",from:"변환 전",to:"변환 후",
+  h3:"🌡️ 오븐 온도 °F ↔ °C",flg:"°F (화씨)",clg:"°C (섭씨)",
+  h4:"📌 빠른 참고표 (미국 1컵 = 240ml)",th1:"재료",th2:"1컵",th3:"1큰술",cupWord:"컵",
+  h5:"❓ 자주 묻는 질문",
+  q1:"<b>미국 컵과 미터 컵은 같은가요?</b> 아닙니다. 이 도구는 240ml 미국 컵(영양성분 표시와 많은 레시피 사이트에서 쓰는 기준)을 사용하므로 1컵은 약 8.1 US fl oz로 표시됩니다. 미국 관습 컵은 8 fl oz(236.6ml), 미터 컵은 250ml로 몇 퍼센트 차이가 나지만 가정 요리에서는 거의 영향이 없습니다.",
+  q2:"<b>밀가루 1컵은 몇 그램인가요?</b> 중력분 약 120g, 강력분 127g, 박력분 114g입니다. 백설탕 1컵은 약 200g, 버터 1컵은 227g(미국 버터 2개)입니다. 위 참고표에 재료별 값이 있습니다.",
+  q3:"<b>다른 변환기와 무게가 다른 이유는 무엇인가요?</b> 뜨는 방식에 따라 차이가 납니다. 꽉 담거나 체에 친 밀가루 1컵은 10~20%까지 달라질 수 있습니다. 이 값들은 표준 계량스푼 기준이며, 베이킹에는 주방 저울로 무게를 재는 것이 가장 정확합니다.",
+  gas:"가스 마크",gasBelow:"가스 마크 1 미만",gasAbove:"가스 마크 9 초과",
+  note:"표준 주방 계량 기준 근삿값입니다 (미국 컵=240ml, 큰술=15ml, 작은술=5ml). 담는 방식과 제품에 따라 실제 무게는 달라질 수 있으니 베이킹에는 주방 저울을 쓰는 것이 가장 정확합니다. Mind Tools 무료 도구.",
+  same:"부피끼리 또는 무게끼리 골라주세요. 컵→그램은 위 재료 변환기를 쓰세요.",
+  related:"주방에서 함께 쓰기 좋은 도구: <a href=\"index.html\">Mind Tools 무료 도구 전체</a>, <a href=\"50-30-20-budget-rule-calculator.html\">장보기 예산을 위한 50/30/20 계산기</a>, <a href=\"tip-calculator-bill-splitter.html\">외식할 때 팁·더치페이 계산기</a>.",
+  ctah:"덜 쓰고 더 많이 요리하려면 — 한 달을 계획하세요",
+  ctap:"<b>2027 Ultimate Life &amp; Finance Reset Bundle</b>은 한 달 살림을 돕는 도구 모음입니다: 저축·부채 상환 트래커가 들어간 20쪽 예산·지출 트래커, 고지서·구독료 트래커, 30일 챌린지가 포함된 2027 목표·습관 트래커. 인쇄용 PDF 3종, 총 50쪽, 즉시 다운로드.",
+  ctaf:"디지털 다운로드 상품으로 배송은 없습니다. 셀프 추적 워크북이며 재무 조언이 아닙니다."
+ }
+};
+var tracked=false;
+function track(name,params){try{if(typeof gtag==="function")gtag("event",name,params||{});}catch(e){}}
+function trackUse(){if(!tracked){tracked=true;track("calculator_use",{tool:"cooking_measurement_converter"});}}
+function fmt(n){if(!isFinite(n))return"—";var r=Math.round(n*100)/100;return r.toLocaleString(lang==="ko"?"ko-KR":"en-US",{maximumFractionDigits:2});}
+function fillSelects(){
+ var ing=document.getElementById("ing"),cur=ing.value||"0";ing.innerHTML="";
+ ING.forEach(function(x,i){var o=document.createElement("option");o.value=i;o.textContent=x[lang];ing.appendChild(o);});
+ ing.value=cur;
+ ["from","to"].forEach(function(id){
+  var s=document.getElementById(id),v=s.value;s.innerHTML="";
+  UNITS.forEach(function(u){var o=document.createElement("option");o.value=u.id;o.textContent=u[lang];s.appendChild(o);});
+  if(v)s.value=v;
+ });
+ var ref=document.getElementById("ref");ref.innerHTML="";
+ ING.forEach(function(x){var tr=document.createElement("tr");tr.innerHTML="<td>"+x[lang]+"</td><td>"+x.g+" g</td><td>"+fmt(x.g/16)+" g</td>";ref.appendChild(tr);});
+}
+function calcIng(){
+ var x=ING[+document.getElementById("ing").value||0];
+ var cups=parseFloat(document.getElementById("cups").value);
+ if(!(cups>=0)){document.getElementById("ing-big").textContent="—";document.getElementById("ing-detail").textContent="";return;}
+ var g=x.g*cups,ml=240*cups,oz=g/28.3495;
+ var cw = (lang==="en" && cups!==1) ? "cups" : T[lang].cupWord;
+ document.getElementById("ing-big").textContent=fmt(cups)+" "+cw+" "+x[lang]+" = "+fmt(g)+" g";
+ document.getElementById("ing-detail").innerHTML="= "+fmt(ml)+" ml · "+fmt(oz)+" oz · "+fmt(cups*16)+" Tbsp · "+fmt(cups*48)+" tsp";
+}
+function setCups(v){trackUse();document.getElementById("cups").value=v;calcIng();}
+function unit(id){return UNITS.filter(function(u){return u.id===id;})[0];}
+function calcUnit(){
+ var amt=parseFloat(document.getElementById("amt").value);
+ var a=unit(document.getElementById("from").value),b=unit(document.getElementById("to").value);
+ var big=document.getElementById("unit-big"),det=document.getElementById("unit-detail");
+ if(!(amt>=0)||!a||!b){big.textContent="—";det.textContent="";return;}
+ if(a.type!==b.type){big.textContent="⚠️";det.textContent=T[lang].same;return;}
+ var out=amt*a.f/b.f;
+ big.textContent=fmt(amt)+" "+a[lang]+" = "+fmt(out)+" "+b[lang];
+ det.textContent="1 "+a[lang]+" = "+fmt(a.f/b.f)+" "+b[lang];
+}
+function gasLabel(c){
+ var t=T[lang];
+ if(c<135)return t.gasBelow;
+ if(c>250)return t.gasAbove;
+ var table=[[140,"1"],[150,"2"],[165,"3"],[180,"4"],[190,"5"],[200,"6"],[220,"7"],[230,"8"],[245,"9"]];
+ var best=table[0];
+ table.forEach(function(r){if(Math.abs(r[0]-c)<Math.abs(best[0]-c))best=r;});
+ return t.gas+" "+best[1];
+}
+function showTemp(f,c){
+ document.getElementById("temp-big").textContent=fmt(Math.round(f))+"°F = "+fmt(Math.round(c))+"°C";
+ document.getElementById("temp-detail").textContent=gasLabel(c);
+}
+function fromF(){var f=parseFloat(document.getElementById("f").value);if(!isFinite(f))return;var c=(f-32)*5/9;document.getElementById("c").value=Math.round(c);showTemp(f,c);}
+function fromC(){var c=parseFloat(document.getElementById("c").value);if(!isFinite(c))return;var f=c*9/5+32;document.getElementById("f").value=Math.round(f);showTemp(f,c);}
+function copyText(id,btn){
+ var txt=document.getElementById(id).textContent;
+ function done(){btn.textContent=T[lang].copied;setTimeout(function(){btn.textContent=T[lang].copy;},1500);}
+ function fallback(){var ta=document.createElement("textarea");ta.value=txt;ta.setAttribute("readonly","");ta.style.position="fixed";ta.style.opacity="0";document.body.appendChild(ta);ta.select();try{document.execCommand("copy");}catch(e){}document.body.removeChild(ta);done();}
+ if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(txt).then(done,fallback);}else{fallback();}
+}
+function setLang(l){
+ lang=l;document.documentElement.lang=l;document.title=T[l].docTitle;
+ document.getElementById("btn-en").className=l==="en"?"on":"";
+ document.getElementById("btn-ko").className=l==="ko"?"on":"";
+ var t=T[l];
+ document.getElementById("t-title").textContent=t.title;
+ document.getElementById("t-sub").textContent=t.sub;
+ document.getElementById("t-h1").textContent=t.h1;
+ document.getElementById("t-ing").textContent=t.ing;
+ document.getElementById("t-cups").textContent=t.cups;
+ document.getElementById("t-copy1").textContent=t.copy;
+ document.getElementById("t-h2").textContent=t.h2;
+ document.getElementById("t-amt").textContent=t.amt;
+ document.getElementById("t-from").textContent=t.from;
+ document.getElementById("t-to").textContent=t.to;
+ document.getElementById("t-h3").textContent=t.h3;
+ document.getElementById("t-flg").textContent=t.flg;
+ document.getElementById("t-clg").textContent=t.clg;
+ document.getElementById("t-h4").textContent=t.h4;
+ document.getElementById("t-th1").textContent=t.th1;
+ document.getElementById("t-th2").textContent=t.th2;
+ document.getElementById("t-th3").textContent=t.th3;
+ document.getElementById("t-h5").textContent=t.h5;
+ document.getElementById("t-q1").innerHTML=t.q1;
+ document.getElementById("t-q2").innerHTML=t.q2;
+ document.getElementById("t-q3").innerHTML=t.q3;
+ document.getElementById("t-note").textContent=t.note;
+ document.getElementById("t-related").innerHTML=t.related;
+ document.getElementById("t-ctah").textContent=t.ctah;
+ document.getElementById("t-ctap").innerHTML=t.ctap;
+ document.getElementById("t-ctaf").textContent=t.ctaf;
+ var qb=document.querySelectorAll(".quick button");
+ for(var i=0;i<qb.length;i++){qb[i].textContent=qb[i].getAttribute(l==="ko"?"data-ko":"data-en");}
+ fillSelects();calcIng();calcUnit();fromF();
+}
+// apply language-specific text once on load (the English strings are already in the markup)
+setLang("en");
+document.getElementById("from").value="tbsp";document.getElementById("to").value="ml";
+calcIng();calcUnit();fromF();
+document.addEventListener("input",function(e){if(e.target&&(e.target.id==="cups"||e.target.id==="amt"||e.target.id==="f"||e.target.id==="c")){trackUse();}});
+document.addEventListener("change",function(e){if(e.target&&(e.target.id==="ing"||e.target.id==="from"||e.target.id==="to")){trackUse();}});
+var ctaEl=document.getElementById("cta");
+if(ctaEl){ctaEl.addEventListener("click",function(){track("cta_click",{tool:"cooking_measurement_converter",product:"2027_life_reset_bundle",value:14.99});});}
+</script>
+</body>
+</html>

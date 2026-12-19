@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Profit Margin &amp; Markup Calculator — Price, Cost, Break-Even | Mind Tools</title>
+<meta name="description" content="Free profit margin and markup calculator. Find your margin %, markup %, profit per sale, the price you need for a target margin, and break-even units. No sign-up, works in your browser.">
+<meta name="keywords" content="profit margin calculator, markup calculator, gross margin, target margin price, break-even units">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta name="theme-color" content="#0f172a">
+<link rel="canonical" href="https://xhakr007-stack.github.io/mind-tools/profit-margin-markup-calculator.html">
+<meta property="og:site_name" content="Mind Tools">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Profit Margin &amp; Markup Calculator — Price, Cost, Break-Even">
+<meta property="og:description" content="Find your margin %, markup %, profit per sale, the price you need for a target margin, and how many units cover your fixed costs.">
+<meta property="og:url" content="https://xhakr007-stack.github.io/mind-tools/profit-margin-markup-calculator.html">
+<meta property="og:locale" content="en_US">
+<meta property="og:image" content="https://xhakr007-stack.github.io/mind-tools/assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Profit Margin &amp; Markup Calculator">
+<meta name="twitter:description" content="Margin or markup? Get both, plus the price for your target margin and your break-even units.">
+<meta name="twitter:image" content="https://xhakr007-stack.github.io/mind-tools/assets/og.png">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%235b4bff'/%3E%3Cpath d='M16 7l2.6 5.6 6.1.8-4.5 4.2 1.2 6-5.4-2.9-5.4 2.9 1.2-6L7.3 13.4l6.1-.8z' fill='%23ffffff' opacity='.95'/%3E%3C/svg%3E">
+<!-- Google Analytics 4 -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-XTN2TZX3ZQ"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-XTN2TZX3ZQ');
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Profit Margin & Markup Calculator",
+  "url": "https://xhakr007-stack.github.io/mind-tools/profit-margin-markup-calculator.html",
+  "applicationCategory": "BusinessApplication",
+  "operatingSystem": "Web",
+  "inLanguage": "en",
+  "description": "Free profit margin and markup calculator: margin %, markup %, profit per sale, the price needed for a target margin, and monthly break-even units from fixed costs.",
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
+}
+</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;background:#0f172a;color:#e2e8f0;min-height:100vh;padding:20px 14px 48px}
+.wrap{max-width:640px;margin:0 auto}
+h1{font-size:1.65rem;line-height:1.2;margin-bottom:8px}
+.sub{color:#94a3b8;font-size:.95rem;line-height:1.5;margin-bottom:20px}
+.card{background:#1e293b;border:1px solid #334155;border-radius:16px;padding:20px;margin-bottom:16px}
+label{display:block;font-size:.85rem;color:#cbd5e1;margin:14px 0 6px;font-weight:600}
+label:first-child{margin-top:0}
+input{width:100%;padding:14px;font-size:1.05rem;border-radius:10px;border:1px solid #475569;background:#0f172a;color:#f8fafc}
+input:focus{outline:2px solid #38bdf8;border-color:transparent}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media(max-width:480px){.grid{grid-template-columns:1fr}}
+.results{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media(max-width:420px){.results{grid-template-columns:1fr}}
+.stat{background:#0f172a;border:1px solid #334155;border-radius:12px;padding:16px;text-align:center}
+.stat .v{font-size:1.55rem;font-weight:800;color:#38bdf8;word-break:break-all}
+.stat .k{font-size:.78rem;color:#94a3b8;margin-top:4px;text-transform:uppercase;letter-spacing:.04em}
+.verdict{margin-top:14px;padding:14px;border-radius:10px;background:#082f49;color:#bae6fd;font-size:.95rem;line-height:1.55}
+button{width:100%;padding:15px;font-size:1rem;font-weight:700;border:0;border-radius:12px;background:#0284c7;color:#fff;cursor:pointer;margin-top:16px}
+button:active{background:#0369a1}
+h2{font-size:1.1rem;margin-bottom:10px}
+p,li{color:#cbd5e1;line-height:1.65;font-size:.94rem}
+ul{padding-left:20px}
+.faq{margin-top:8px}
+footer{color:#64748b;font-size:.8rem;text-align:center;margin-top:24px;line-height:1.6}
+/* Mind Tools chrome — prefixed so it cannot collide with the tool's own CSS */
+.mt-bar{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 16px;background:#0b1020;color:#eef1fb;font:600 13px/1.4 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;letter-spacing:.01em;border-radius:0 0 10px 10px;margin:-20px -14px 18px}
+.mt-bar a{color:#eef1fb;text-decoration:none;opacity:.92}
+.mt-bar a:hover{text-decoration:underline;opacity:1}
+.mt-bar .mt-brand{display:inline-flex;align-items:center;gap:8px;font-weight:800}
+.mt-bar .mt-brand i{width:20px;height:20px;border-radius:6px;background:#5b4bff;display:inline-block;position:relative;flex:0 0 auto}
+.mt-bar .mt-brand i::after{content:"";position:absolute;inset:5px;border-radius:2px;background:#fff;opacity:.9}
+.mt-bar .mt-all{font-weight:600;opacity:.72;white-space:nowrap}
+@media(max-width:420px){.mt-bar{font-size:12px}.mt-bar .mt-all{font-size:12px}}
+.mt-related{margin:18px 0 0;padding:14px 16px;background:#1e293b;border:1px dashed #334155;border-radius:12px;color:#94a3b8;font-size:.9rem;line-height:1.75}
+.mt-related a{color:#7dd3fc;font-weight:700;text-decoration:underline;text-underline-offset:2px}
+.mt-cta{border:2px solid #38bdf8;background:#1e293b;border-radius:16px;padding:20px;margin:18px 0 0}
+.mt-cta h2{margin:0 0 8px;font-size:1.15rem;color:#f8fafc}
+.mt-cta p{margin:0 0 14px;font-size:.94rem;line-height:1.6;color:#cbd5e1}
+.mt-cta b{color:#f8fafc}
+.mt-cta .mt-cta-link{display:block;background:#0284c7;color:#fff;text-align:center;text-decoration:none;font-weight:800;padding:15px 14px;border-radius:12px;font-size:1rem;line-height:1.35}
+.mt-cta .mt-cta-link:hover{background:#0369a1}
+.mt-fine{margin:10px 0 0;font-size:.78rem;color:#94a3b8;text-align:center}
+.mt-links{margin:22px 0 0;text-align:center;font-size:.8rem;line-height:1.8;color:#64748b}
+.mt-links a{color:#7dd3fc;text-decoration:underline;text-underline-offset:2px}
+.mt-links span{opacity:.45;margin:0 6px}
+</style>
+</head>
+<body>
+<div class="mt-bar"><a class="mt-brand" href="index.html"><i aria-hidden="true"></i>Mind Tools</a><a class="mt-all" href="index.html">All free tools →</a></div>
+<div class="wrap">
+<h1>Profit Margin &amp; Markup Calculator</h1>
+<p class="sub">Enter your cost and selling price to see your real margin, markup, and profit per sale — plus the price you need to hit a target margin and how many units cover your fixed costs. Free, no sign-up, nothing leaves your browser.</p>
+
+<div class="card">
+<div class="grid">
+<div><label for="cost">Cost per unit ($)</label><input id="cost" type="number" inputmode="decimal" min="0" step="any" value="40"></div>
+<div><label for="price">Selling price ($)</label><input id="price" type="number" inputmode="decimal" min="0" step="any" value="100"></div>
+<div><label for="target">Target margin (%)</label><input id="target" type="number" inputmode="decimal" min="0" max="99" step="any" value="70"></div>
+<div><label for="fixed">Monthly fixed costs ($, optional)</label><input id="fixed" type="number" inputmode="decimal" min="0" step="any" value="3000"></div>
+</div>
+<button id="calc" type="button">Calculate</button>
+</div>
+
+<div class="card" aria-live="polite">
+<div class="results">
+<div class="stat"><div class="v" id="margin">—</div><div class="k">Profit margin</div></div>
+<div class="stat"><div class="v" id="markup">—</div><div class="k">Markup</div></div>
+<div class="stat"><div class="v" id="profit">—</div><div class="k">Profit per sale</div></div>
+<div class="stat"><div class="v" id="needed">—</div><div class="k">Price for target margin</div></div>
+<div class="stat"><div class="v" id="breakeven">—</div><div class="k">Break-even units / month</div></div>
+<div class="stat"><div class="v" id="per100">—</div><div class="k">Profit per 100 sales</div></div>
+</div>
+<div class="verdict" id="verdict">Enter your numbers and tap Calculate.</div>
+</div>
+
+<div class="card">
+<h2>Margin vs. markup — the mistake that quietly eats profit</h2>
+<p>They sound the same, but they are not. <strong>Margin</strong> is profit as a share of the selling price. <strong>Markup</strong> is profit as a share of your cost. A 50% markup on a $40 item gives a $60 price — but that is only a 33.3% margin. If you price by markup while thinking in margin, you undercharge on every single sale.</p>
+<ul>
+<li>Margin % = (Price − Cost) ÷ Price × 100</li>
+<li>Markup % = (Price − Cost) ÷ Cost × 100</li>
+<li>Price for a target margin = Cost ÷ (1 − Target margin)</li>
+<li>Break-even units = Fixed costs ÷ Profit per sale</li>
+</ul>
+</div>
+
+<div class="card faq">
+<h2>Quick answers</h2>
+<p><strong>What is a good profit margin?</strong> It depends on the industry: grocery retail often runs 1–3% net, while software and digital products can exceed 70% gross. Compare your gross margin with others in your niche, and always check that it covers fees, ads, refunds, and your time.</p>
+<p style="margin-top:10px"><strong>Does this include platform fees?</strong> Not automatically — add marketplace/payment fees, shipping, and ad spend per sale into your cost per unit for a true margin.</p>
+<p style="margin-top:10px"><strong>Why is my break-even "Never"?</strong> Because the selling price is below your cost per unit, so every sale adds to the loss and fixed costs can never be covered. Raise the price above cost first.</p>
+<p style="margin-top:10px"><strong>How do I price for a 70% margin?</strong> Divide your cost by 0.30 (1 − 0.70). A $40 cost needs a $133.33 price to keep 70% of each sale — a 233% markup. Enter your target margin above to get this for your own cost.</p>
+</div>
+
+<p class="mt-related">Put the number to work: <a href="freelance-hourly-rate-calculator.html">price your freelance time</a>, <a href="freelance-rate-revenue-tax-calculator.html">set aside the tax on each sale</a>, <a href="freelance-invoice-profit-os.html">make a printable invoice with a profit view</a>, or <a href="50-30-20-budget-rule-calculator.html">split the profit into needs, wants and savings</a>.</p>
+
+<section class="mt-cta">
+<h2>A margin is one number. A tracker is how you keep it</h2>
+<p>The <b>2027 Ultimate Life &amp; Finance Reset Bundle</b> adds the monthly side: a 20-page Budget &amp; Spending Tracker with savings and debt payoff trackers, a bills and subscription tracker, and a 2027 Goals &amp; Habits Tracker. 3 printable PDFs, 50 pages, instant download.</p>
+<a class="mt-cta-link" id="cta" href="https://xhakr.gumroad.com/l/2027-life-reset-bundle" target="_blank" rel="noopener">Get the 2027 Reset Bundle — $14.99</a>
+<p class="mt-fine">Digital download, nothing ships. Self-guided tracking workbook, not financial or tax advice.</p>
+</section>
+
+<footer>Free browser tool · Your numbers are calculated locally and never sent anywhere.<br>For education only — not financial or tax advice.</footer>
+<p class="mt-links">More from Mind Tools: <a href="index.html">all free tools</a><span>·</span><a href="https://xhakr007-stack.github.io/love-quiz/" target="_blank" rel="noopener">Love Survival Quiz</a><span>·</span><a href="https://xhakr.gumroad.com" target="_blank" rel="noopener">Ebooks &amp; guides</a><br>Free to use, no sign-up, nothing you type leaves your device.</p>
+</div>
+
+<script>
+function calcMargin(cost, price){ return price > 0 ? (price - cost) / price * 100 : NaN; }
+function calcMarkup(cost, price){ return cost > 0 ? (price - cost) / cost * 100 : NaN; }
+function priceForMargin(cost, targetPct){ var t = targetPct / 100; return t < 1 ? cost / (1 - t) : NaN; }
+function breakEvenUnits(fixed, profitPerSale){ return profitPerSale > 0 ? Math.ceil(fixed / profitPerSale) : Infinity; }
+function money(n){ if(!isFinite(n)) return "—"; return (n < 0 ? "-$" : "$") + Math.abs(n).toLocaleString("en-US",{minimumFractionDigits:2,maximumFractionDigits:2}); }
+function pct(n){ return isFinite(n) ? n.toFixed(1) + "%" : "—"; }
+var tracked = false;
+function track(name, params){ try{ if(typeof gtag === "function") gtag("event", name, params || {}); }catch(e){} }
+function run(fromUser){
+  var cost = parseFloat(document.getElementById("cost").value);
+  var price = parseFloat(document.getElementById("price").value);
+  var target = parseFloat(document.getElementById("target").value);
+  var fixed = parseFloat(document.getElementById("fixed").value) || 0;
+  var verdict = document.getElementById("verdict");
+  if(!(cost >= 0) || !(price > 0)){ verdict.textContent = "Please enter a cost of $0 or more and a selling price above $0."; ["margin","markup","profit","needed","breakeven","per100"].forEach(function(id){ document.getElementById(id).textContent = "—"; }); return; }
+  if(fromUser && !tracked){ tracked = true; track("calculator_use", {tool:"profit_margin_calculator"}); }
+  var profit = price - cost;
+  var margin = calcMargin(cost, price);
+  var markup = calcMarkup(cost, price);
+  var needed = (target >= 0 && target < 100) ? priceForMargin(cost, target) : NaN;
+  var be = fixed > 0 ? breakEvenUnits(fixed, profit) : NaN;
+  document.getElementById("margin").textContent = pct(margin);
+  document.getElementById("markup").textContent = pct(markup);
+  document.getElementById("profit").textContent = money(profit);
+  document.getElementById("needed").textContent = money(needed);
+  document.getElementById("breakeven").textContent = isFinite(be) ? be.toLocaleString("en-US") : (fixed > 0 ? "Never (loss per sale)" : "—");
+  document.getElementById("per100").textContent = money(profit * 100);
+  if(profit < 0){
+    verdict.textContent = "You lose " + money(-profit) + " on every sale at this price. Raise the price above " + money(cost) + " just to break even per unit" + (isFinite(needed) ? ", or to " + money(needed) + " for a " + target + "% margin." : ".");
+  } else if(profit === 0){
+    verdict.textContent = "You break even per sale — margin and markup are both 0%. Any fee or refund puts you in the red.";
+  } else {
+    verdict.textContent = "You keep " + money(profit) + " of every " + money(price) + " sale (" + pct(margin) + " margin, " + pct(markup) + " markup)." +
+      (isFinite(needed) && needed > 0 ? " To reach a " + target + "% margin at this cost, price at " + money(needed) + "." : "") +
+      (isFinite(be) ? " You need " + be.toLocaleString("en-US") + " sales a month to cover " + money(fixed) + " of fixed costs." : "");
+  }
+}
+document.getElementById("calc").addEventListener("click", function(){ run(true); });
+["cost","price","target","fixed"].forEach(function(id){ document.getElementById(id).addEventListener("input", function(){ run(true); }); });
+var ctaEl = document.getElementById("cta");
+if(ctaEl){ ctaEl.addEventListener("click", function(){ track("cta_click", {tool:"profit_margin_calculator", product:"2027_life_reset_bundle", value:14.99}); }); }
+run(false);
+</script>
+</body>
+</html>

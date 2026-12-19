@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Korean Saju Four Pillars Calculator — Five Elements Preview | Mind Tools</title>
-<meta name="description" content="Free Korean Saju (Four Pillars) preview: eight characters, Day Master, and Five Elements balance from South Korea's traditional calendar. Optional full self-reflection report.">
+<meta name="description" content="Free Korean Saju (Four Pillars) preview: eight characters, Day Master, and Five Elements balance from the traditional Korean calendar. Optional $4.99 automated report, read in your browser.">
 <meta name="keywords" content="Korean saju calculator, four pillars, five elements, day master, Korean fortune, saju chart">
 <link rel="canonical" href="https://xhakr007-stack.github.io/mind-tools/saju-calculator.html">
 <meta property="og:title" content="Korean Saju Four Pillars Calculator | Mind Tools">
@@ -53,6 +53,7 @@ input,select{width:100%;padding:11px;border:1px solid var(--line);border-radius:
 .check input{width:auto;margin-top:4px}
 button,.btn{display:inline-block;background:var(--accent);color:#fff;border:0;border-radius:11px;padding:12px 20px;font-size:1rem;font-weight:700;cursor:pointer;text-decoration:none;margin:8px 8px 0 0}
 .btn.secondary{background:transparent;color:var(--accent);border:2px solid var(--accent)}
+.secondary-link{color:var(--accent);font-weight:600;text-decoration:underline;cursor:pointer}
 table{width:100%;border-collapse:collapse;text-align:center}
 th,td{border:1px solid var(--line);padding:10px 6px}
 .hanja{font-size:1.7rem;font-weight:700;letter-spacing:.08em}
@@ -81,14 +82,14 @@ th,td{border:1px solid var(--line);padding:10px 6px}
   <a class="mt-all" href="index.html">All free tools →</a>
 </header>
 <main>
-  <p class="sub">🇰🇷 South Korea · Korean traditional calendar</p>
+  <p class="sub">Korean traditional calendar · birth times are entered in Korean Standard Time (KST)</p>
   <h1>Korean Saju Four Pillars Calculator</h1>
-  <p class="sub">Enter your birth date and time to see your eight characters (사주팔자), your Day Master, and your Five Elements (오행) balance — free preview, calculated instantly in your browser. No data leaves this page.</p>
+  <p class="sub">Enter your birth date and time to see your eight characters (사주팔자), your Day Master, and your Five Elements (오행) balance — free preview, calculated in your browser. Your birth inputs are processed in your browser and are not sent to us; the page loads Google Analytics for general traffic statistics only. Checkout is handled separately by Payhip.</p>
 
   <section class="card" id="inputCard">
     <div class="grid">
       <div><label for="birthDate">Birth date</label><input type="date" id="birthDate" min="1900-01-01" max="2050-12-31" value="1992-05-14"></div>
-      <div><label for="birthTime">Birth time (Korea time, KST)</label><input type="time" id="birthTime" value="09:30"></div>
+      <div><label for="birthTime">Birth time in Korean Standard Time (KST)</label><input type="time" id="birthTime" value="09:30"><p class="small" style="margin:4px 0 0">Enter the clock time as it was in Korea. Example: 8:30 p.m. on May 13 in New York (EDT) is 09:30 on May 14, KST — change the date too when the conversion crosses midnight.</p></div>
       <div><label for="calendar">Calendar</label>
         <select id="calendar"><option value="solar">Solar (양력)</option><option value="lunar">Lunar (음력)</option></select></div>
       <div><label for="gender">Gender (for 10-year luck direction)</label>
@@ -98,7 +99,7 @@ th,td{border:1px solid var(--line);padding:10px 6px}
     <label class="check"><input type="checkbox" id="leapMonth"> Lunar leap month (윤달) — only for lunar dates</label>
     <button id="calcBtn" type="button">Calculate my chart</button>
     <p class="error hidden" id="errorBox" role="alert"></p>
-    <p class="small">Supported range: 1900–2050. Year and month pillars change at solar terms (Ipchun 입춘 and the 12 jeol); term times are approximate (±15 minutes), so births very close to a term boundary should be cross-checked. Lunar conversion uses the KASI (Korea Astronomy and Space Science Institute) standard table. 23:00–23:59 is treated as the next day's 子 hour (야자시 convention; schools differ).</p>
+    <p class="small"><strong>How dates are handled:</strong> supported range 1900–2050. Year and month pillars change at solar terms (Ipchun 입춘 and the 12 jeol); term times are approximate (±15 minutes), so births very close to a term boundary should be cross-checked. Lunar conversion uses the KASI (Korea Astronomy and Space Science Institute) standard table. 23:00–23:59 is treated as the next day's 子 hour (야자시 convention; schools differ).</p>
   </section>
 
   <section class="card hidden" id="resultCard">
@@ -114,34 +115,37 @@ th,td{border:1px solid var(--line);padding:10px 6px}
   </section>
 
   <section class="card locked-preview hidden" id="lockCard">
-    <h2>Full report</h2>
+    <h2>Automated report</h2>
     <div class="blur" aria-hidden="true">
       <p><strong>Personality in depth</strong> — Day Master and Ten Gods structure…</p>
       <p><strong>Work and money tendencies</strong> — strengths to lean on…</p>
       <p><strong>Relationships</strong> — connection points and friction patterns…</p>
-      <p><strong>10-year luck timeline</strong> — decade by decade…</p>
-      <p><strong>This year's flow</strong> — themes to reflect on…</p>
+      <p><strong>10-year cycle timeline (대운)</strong> — traditional interpretation, decade by decade…</p>
+      <p><strong>This year's themes</strong> — a reflection prompt for the year, not a forecast…</p>
     </div>
     <div class="lock-note">
-      <p>🔒 The full self-reflection report is locked. Unlock it for <strong id="priceLabel"></strong>, or order a personal PDF reading.</p>
-      <a class="btn" id="fiverrCta" href="#" target="_blank" rel="noopener">Order a 1:1 PDF reading on Fiverr</a>
-      <button type="button" id="unlockBtn">Unlock full report</button>
-      <p class="small">Already paid? Open the link from your receipt (it contains your unlock code), or enter your code:</p>
+      <p>🔒 Your chart is free. Unlock the automated interpretation for <strong id="priceLabel"></strong>, including relationship themes and your 10-year timeline.</p>
+      <p class="small">This report is generated from your chart by template rules. It isn't written by a human reader. It interprets your chart in a traditional Korean framework for reflection — not a prediction of what will happen with money, love or health, and not financial or medical advice.</p>
+      <button type="button" id="unlockBtn">Unlock automated report · $4.99</button>
+      <p class="small">After checkout on Payhip, the report opens right here in your browser, and you can print it or save it as a PDF. The small PDF attached to your Payhip receipt is an access guide with your link and code — not the report itself.</p>
+      <p class="small">Already paid? Open the access link in your Payhip receipt (it carries your unlock code), or paste the code from your unlock guide:</p>
       <div style="max-width:340px;margin:0 auto"><input id="unlockInput" placeholder="Unlock code" autocomplete="off"></div>
       <button type="button" id="unlockSubmit">Apply code</button>
-      <p class="error hidden" id="unlockError">That code was not accepted. Please check the link from your receipt.</p>
+      <p class="error hidden" id="unlockError">We couldn't verify that code. Open the access link in your Payhip receipt, or paste the code from your unlock guide and try again.</p>
+      <p class="small">If your access link or code doesn't work, contact Mind &amp; Love Studio with your order number so we can help.</p>
+      <p class="small">Prefer a reading written by a person? <a class="secondary-link" id="fiverrCta" href="#" target="_blank" rel="noopener">View the Fiverr gig</a> — a separate personalized reading ordered on Fiverr. The $4.99 button above unlocks only the automated report on this page.</p>
     </div>
   </section>
 
   <section class="card hidden" id="fullCard">
-    <h2>Your full report</h2>
-    <p class="small no-print">Unlocked ✓ — bookmark this page's link (it carries your unlock code) so you can return to your report anytime. Your PDF unlock guide is in your receipt email.</p>
-    <p class="small">Generated by template combinations from your chart — this is not a human consultation.</p>
+    <h2>Your automated report</h2>
+    <p class="small no-print">Unlocked ✓ — keep your link and code private. To open the report again, use the access link in your Payhip receipt or enter your code on this page. The small PDF in your receipt is an access guide, not the report itself.</p>
+    <p class="small">This report is generated from your chart. It isn't written by a reader. Read it as a traditional interpretation for reflection, not a prediction of what will happen in your life, relationships or finances.</p>
     <h3>Personality in depth</h3><div id="fullPersonality"></div>
     <h3>Work and money tendencies</h3><div id="fullWork"></div>
     <h3>Relationships</h3><div id="fullLove"></div>
-    <h3>10-year luck timeline (대운)</h3><div class="timeline"><table id="daeunTable"></table></div>
-    <h3>This year's flow</h3><div id="fullYear"></div>
+    <h3>10-year cycle timeline (대운)</h3><div class="timeline"><table id="daeunTable"></table></div>
+    <h3>This year's themes</h3><div id="fullYear"></div>
     <button type="button" class="no-print" onclick="window.print()">Print / save as PDF</button>
   </section>
 
@@ -393,6 +397,7 @@ function tryUnlock(code){
 }
 document.addEventListener("DOMContentLoaded",()=>{
   $("priceLabel").textContent=CONFIG.PRICE_LABEL;
+  $("unlockBtn").textContent="Unlock automated report · "+CONFIG.PRICE_LABEL;
   const fiverr=$("fiverrCta");
   if(CONFIG.FIVERR_GIG4_URL.startsWith("http"))fiverr.href=CONFIG.FIVERR_GIG4_URL;
   else fiverr.addEventListener("click",e=>{e.preventDefault();alert("Fiverr link placeholder — replace CONFIG.FIVERR_GIG4_URL before publishing.");});

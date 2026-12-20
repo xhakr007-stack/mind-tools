@@ -1,0 +1,254 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Running Pace Calculator — 러닝 페이스 계산기 | 5K, 10K, Half & Marathon Splits</title>
+<meta name="description" content="Free running pace calculator. Find pace, finish time or distance for 5K, 10K, half marathon and marathon, with km/mile splits and race-time predictions. 무료 러닝 페이스 계산기.">
+<meta name="keywords" content="running pace calculator, pace calculator, marathon pace, 5k pace, 러닝 페이스 계산기, 마라톤 페이스, 구간 기록">
+<style>
+*{box-sizing:border-box}
+.mt-bar{background:#0b1020;color:#eef1fb;padding:10px 16px;display:flex;justify-content:space-between;align-items:center;gap:12px;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+.mt-brand{color:#eef1fb;text-decoration:none;font-weight:700;display:flex;align-items:center;gap:9px}
+.mt-icon{width:26px;height:26px;border-radius:7px;background:#3b82f6;display:inline-flex;align-items:center;justify-content:center;color:#fff;font-weight:800}
+.mt-all{color:#c7d2fe;text-decoration:none;font-size:.92rem;white-space:nowrap}body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans KR",sans-serif;background:linear-gradient(160deg,#0f172a,#14532d 55%,#166534);color:#0f172a;min-height:100vh}
+.wrap{max-width:760px;margin:0 auto;padding:20px 14px 40px}
+header{color:#fff;text-align:center;padding:18px 6px 14px}h1{font-size:clamp(28px,6vw,42px);margin:0 0 8px;line-height:1.15}header p{margin:0;opacity:.92;line-height:1.5}
+.lang{display:flex;gap:8px;justify-content:center;margin:16px 0 0}.lang button,.tabs button,.presets button{border:0;border-radius:999px;padding:10px 16px;font-weight:700;cursor:pointer;background:rgba(255,255,255,.18);color:#fff}
+.lang button.on{background:#fff;color:#14532d}
+.card{background:#fff;border-radius:20px;padding:20px;box-shadow:0 18px 45px rgba(0,0,0,.25);margin-top:16px}
+.tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.tabs button{background:#e7f6ec;color:#14532d}.tabs button.on{background:#16a34a;color:#fff}
+.presets{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 4px}.presets button{background:#f1f5f9;color:#334155;padding:8px 12px;font-size:14px}
+label{display:block;font-weight:750;margin:18px 0 8px}.row{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px}.row2{display:grid;grid-template-columns:2fr 1fr;gap:8px}
+input,select{width:100%;padding:14px 12px;border:2px solid #dbe4ea;border-radius:12px;font-size:18px;background:#fff;color:#0f172a}input:focus,select:focus{outline:3px solid #bbf7d0;border-color:#16a34a}
+.small{font-size:13px;color:#64748b;margin-top:6px}
+.calc{width:100%;margin-top:22px;padding:16px;border:0;border-radius:14px;background:#16a34a;color:#fff;font-size:18px;font-weight:850;cursor:pointer}.calc:active{transform:scale(.99)}
+.result{display:none;margin-top:20px;background:#f0fdf4;border:2px solid #bbf7d0;border-radius:16px;padding:18px;text-align:center}.result .big{font-size:clamp(34px,8vw,52px);font-weight:900;color:#14532d;line-height:1.1}.result .sub{color:#334155;line-height:1.7;margin-top:8px}
+.copy{margin-top:12px;border:0;border-radius:999px;padding:10px 16px;background:#14532d;color:#fff;font-weight:750;cursor:pointer}
+h2{font-size:20px;margin:26px 0 10px}table{width:100%;border-collapse:collapse;font-size:15px}th,td{padding:10px 8px;border-bottom:1px solid #e2e8f0;text-align:right}th:first-child,td:first-child{text-align:left}th{color:#475569}
+.scroll{max-height:340px;overflow:auto;border:1px solid #e2e8f0;border-radius:12px;padding:0 10px}
+details{border-top:1px solid #e2e8f0;padding:13px 0}summary{font-weight:750;cursor:pointer}details p{color:#475569;line-height:1.65}
+footer{color:#dcfce7;text-align:center;font-size:13px;line-height:1.6;margin-top:18px}
+.err{display:none;margin-top:14px;background:#fef2f2;color:#991b1b;border:1px solid #fecaca;padding:12px;border-radius:12px}
+@media(max-width:480px){.card{padding:16px}.tabs button{padding:10px 4px;font-size:14px}}
+</style>
+</head>
+<body>
+<header class="mt-bar">
+  <a class="mt-brand" href="index.html"><span class="mt-icon">M</span> Mind Tools</a>
+  <a class="mt-all" href="index.html">All free tools →</a>
+</header>
+<div class="wrap">
+<header>
+<h1 id="title">🏃 Running Pace Calculator</h1>
+<p id="subtitle">Find your pace, finish time or distance — with splits for every km or mile.</p>
+<div class="lang"><button id="langEn" class="on" type="button">English</button><button id="langKo" type="button">한국어</button></div>
+</header>
+
+<main class="card">
+<div class="tabs" role="tablist">
+<button type="button" data-mode="pace" class="on" id="tabPace">Find pace</button>
+<button type="button" data-mode="time" id="tabTime">Find time</button>
+<button type="button" data-mode="distance" id="tabDist">Find distance</button>
+</div>
+
+<div class="presets" id="presets">
+<button type="button" data-km="5">5K</button>
+<button type="button" data-km="10">10K</button>
+<button type="button" data-km="21.0975" id="presetHalf">Half marathon</button>
+<button type="button" data-km="42.195" id="presetFull">Marathon</button>
+</div>
+
+<div id="distBox">
+<label id="distLabel" for="distance">Distance</label>
+<div class="row2"><input id="distance" type="number" inputmode="decimal" min="0" max="1000" step="0.01" value="10">
+<select id="unit" aria-label="Unit"><option value="km">km</option><option value="mi">miles</option></select></div>
+<div class="small" id="distHint">Up to 1,000 km or miles. Splits are shown for every whole km or mile.</div>
+</div>
+
+<div id="timeBox">
+<label id="timeLabel">Finish time (hours : minutes : seconds)</label>
+<div class="row">
+<input id="th" type="number" inputmode="numeric" min="0" value="0" aria-label="Hours">
+<input id="tm" type="number" inputmode="numeric" min="0" max="59" value="50" aria-label="Minutes">
+<input id="ts" type="number" inputmode="numeric" min="0" max="59" value="0" aria-label="Seconds">
+</div>
+</div>
+
+<div id="paceBox" style="display:none">
+<label id="paceLabel">Pace (minutes : seconds per unit)</label>
+<div class="row" style="grid-template-columns:1fr 1fr">
+<input id="pm" type="number" inputmode="numeric" min="0" value="5" aria-label="Pace minutes">
+<input id="ps" type="number" inputmode="numeric" min="0" max="59" value="0" aria-label="Pace seconds">
+</div>
+</div>
+
+<button class="calc" id="calc" type="button">Calculate</button>
+<div class="err" id="err"></div>
+
+<section class="result" id="result" aria-live="polite">
+<div class="big" id="big"></div>
+<div class="sub" id="sub"></div>
+<button class="copy" id="copy" type="button">Copy result</button>
+</section>
+
+<div id="tables" style="display:none">
+<h2 id="splitTitle">Splits</h2>
+<div class="scroll"><table><thead><tr><th id="splitCol">Split</th><th id="splitTimeCol">Split time</th><th id="cumCol">Cumulative</th></tr></thead><tbody id="splits"></tbody></table></div>
+
+<h2 id="predTitle">Race-time predictions*</h2>
+<table><thead><tr><th id="raceCol">Race</th><th id="predCol">Predicted time</th><th id="predPaceCol">Pace / km</th></tr></thead><tbody id="preds"></tbody></table>
+<p class="small" id="predNote">*Estimated with the Riegel formula from your result above. Training, course and weather change real results.</p>
+</div>
+
+<h2 id="faqTitle">Quick answers</h2>
+<details><summary id="q1">What pace is a 50-minute 10K?</summary><p id="a1">5:00 per km, or about 8:03 per mile. Enter 10 km and 50:00 above to see every split.</p></details>
+<details><summary id="q2">What pace do I need for a sub-4 marathon?</summary><p id="a2">About 5:41 per km (9:09 per mile) for 42.195 km. Use “Find pace” with 42.195 km and 4:00:00.</p></details>
+<details><summary id="q3">How are predictions calculated?</summary><p id="a3">With the Riegel formula: predicted time = known time × (new distance ÷ known distance)<sup>1.06</sup>. It is an estimate, not a guarantee.</p></details>
+</main>
+<footer id="foot">Free tool · Works offline in your browser · No sign-up<br>For training reference only — not medical advice.</footer>
+</div>
+
+<script>
+"use strict";
+const $=id=>document.getElementById(id);
+const KM_PER_MI=1.609344;
+let mode="pace", lang="en", lastText="";
+let exactDistKm=null, exactPaceSecPerKm=null, prevUnit="km"; // unit toggles round the display only; exact values survive
+const T={
+en:{title:"🏃 Running Pace Calculator",subtitle:"Find your pace, finish time or distance — with splits for every km or mile.",tabPace:"Find pace",tabTime:"Find time",tabDist:"Find distance",presetHalf:"Half marathon",presetFull:"Marathon",distLabel:"Distance",timeLabel:"Finish time (hours : minutes : seconds)",paceLabel:"Pace (minutes : seconds per unit)",calc:"Calculate",copy:"Copy result",copied:"Copied!",splitTitle:"Splits",splitCol:"Split",splitTimeCol:"Split time",cumCol:"Cumulative",predTitle:"Race-time predictions*",raceCol:"Race",predCol:"Predicted time",predPaceCol:"Pace / km",predNote:"*Estimated with the Riegel formula from your result above. Training, course and weather change real results.",faqTitle:"Quick answers",q1:"What pace is a 50-minute 10K?",a1:"5:00 per km, or about 8:03 per mile. Enter 10 km and 50:00 above to see every split.",q2:"What pace do I need for a sub-4 marathon?",a2:"About 5:41 per km (9:09 per mile) for 42.195 km. Use “Find pace” with 42.195 km and 4:00:00.",q3:"How are predictions calculated?",foot:"Free tool · Works offline in your browser · No sign-up<br>For training reference only — not medical advice.",err:"Please enter positive values. Minutes and seconds must be 0–59.",errDist:"Please enter a distance above 0 and up to 1,000 km or miles, so every split can be shown.",copyFail:"Copy failed — please copy the result manually",distHint:"Up to 1,000 km or miles. Splits are shown for every whole km or mile.",predPaceColMi:"Pace / mile",perKm:"per km",perMi:"per mile",speed:"Speed",finish:"Finish time",distanceWord:"Distance",paceWord:"Pace",races:["5K","10K","Half marathon","Marathon"]},
+ko:{title:"🏃 러닝 페이스 계산기",subtitle:"페이스·완주 시간·거리를 계산하고 km/마일 구간 기록까지 확인하세요.",tabPace:"페이스 찾기",tabTime:"시간 찾기",tabDist:"거리 찾기",presetHalf:"하프마라톤",presetFull:"풀마라톤",distLabel:"거리",timeLabel:"완주 시간 (시 : 분 : 초)",paceLabel:"페이스 (단위당 분 : 초)",calc:"계산하기",copy:"결과 복사",copied:"복사됐어요!",splitTitle:"구간 기록 (스플릿)",splitCol:"구간",splitTimeCol:"구간 시간",cumCol:"누적 시간",predTitle:"대회 기록 예측*",raceCol:"종목",predCol:"예측 기록",predPaceCol:"페이스 / km",predNote:"*위 결과를 리겔(Riegel) 공식으로 환산한 추정치입니다. 훈련·코스·날씨에 따라 실제 기록은 달라집니다.",faqTitle:"자주 묻는 질문",q1:"10km 50분이면 페이스가 얼마인가요?",a1:"km당 5:00, 마일당 약 8:03입니다. 위에 10km와 50:00을 입력하면 구간 기록을 볼 수 있어요.",q2:"풀마라톤 서브4에는 어떤 페이스가 필요한가요?",a2:"42.195km 기준 km당 약 5:41(마일당 9:09)입니다. ‘페이스 찾기’에서 42.195km, 4:00:00으로 계산해 보세요.",q3:"기록 예측은 어떻게 계산하나요?",foot:"무료 도구 · 브라우저에서 오프라인 동작 · 가입 불필요<br>훈련 참고용이며 의학적 조언이 아닙니다.",err:"양수 값을 입력해 주세요. 분과 초는 0~59 사이여야 합니다.",errDist:"거리는 0보다 크고 1,000km/마일 이하로 입력해 주세요. 모든 구간 기록을 보여 드립니다.",copyFail:"복사에 실패했어요 — 결과를 직접 복사해 주세요",distHint:"최대 1,000km/마일까지 입력할 수 있고, 모든 km/마일 구간 기록을 보여 드립니다.",predPaceColMi:"페이스 / 마일",perKm:"/ km",perMi:"/ 마일",speed:"속도",finish:"완주 시간",distanceWord:"거리",paceWord:"페이스",races:["5K","10K","하프마라톤","풀마라톤"]}
+};
+function fmt(sec){
+  sec=Math.round(sec);
+  const h=Math.floor(sec/3600),m=Math.floor(sec%3600/60),s=sec%60;
+  const mm=h?String(m).padStart(2,"0"):String(m), ss=String(s).padStart(2,"0");
+  return h?h+":"+mm+":"+ss:mm+":"+ss;
+}
+function num(id){const v=parseFloat($(id).value);return Number.isFinite(v)?v:NaN;}
+function setLang(l){
+  lang=l;document.documentElement.lang=l==="ko"?"ko":"en";
+  $("langEn").classList.toggle("on",l==="en");$("langKo").classList.toggle("on",l==="ko");
+  const t=T[l];
+  ["title","subtitle","tabPace","tabTime","tabDist","presetHalf","presetFull","distLabel","timeLabel","paceLabel","calc","copy","splitTitle","splitCol","splitTimeCol","cumCol","predTitle","raceCol","predCol","predPaceCol","predNote","distHint","faqTitle","q1","a1","q2","a2","q3"].forEach(k=>{$(k).textContent=t[k];});
+  $("a3").innerHTML=l==="ko"?"리겔 공식: 예측 기록 = 기준 기록 × (새 거리 ÷ 기준 거리)<sup>1.06</sup>. 보장값이 아닌 추정치입니다.":"With the Riegel formula: predicted time = known time × (new distance ÷ known distance)<sup>1.06</sup>. It is an estimate, not a guarantee.";
+  $("foot").innerHTML=t.foot;
+  if($("result").style.display==="block")calculate();
+}
+function setMode(m){
+  mode=m;
+  document.querySelectorAll(".tabs button").forEach(b=>b.classList.toggle("on",b.dataset.mode===m));
+  $("distBox").style.display=m==="distance"?"none":"block";
+  $("timeBox").style.display=m==="time"?"none":"block";
+  $("paceBox").style.display=m==="pace"?"none":"block";
+  $("presets").style.display=m==="distance"?"none":"flex";
+}
+function calculate(){
+  const t=T[lang], unit=$("unit").value, err=$("err");
+  err.style.display="none";
+  const distInput=num("distance");
+  const timeSec=num("th")*3600+num("tm")*60+num("ts");
+  const paceInputSec=num("pm")*60+num("ps"); // per selected unit
+  const badTime=num("tm")>59||num("ts")>59||num("ps")>59||num("th")<0||num("tm")<0||num("ts")<0||num("pm")<0||num("ps")<0||["th","tm","ts","pm","ps"].some(id=>!Number.isInteger(num(id)));
+  let distKm,totalSec,paceSecPerKm;
+  if(mode==="pace"){
+    if(!(distInput>0)||distInput>1000)return fail(t,t.errDist);
+    if(!(timeSec>0)||badTime)return fail(t);
+    distKm=exactDistKm!==null?exactDistKm:(unit==="mi"?distInput*KM_PER_MI:distInput); totalSec=timeSec; paceSecPerKm=totalSec/distKm;
+  }else if(mode==="time"){
+    if(!(distInput>0)||distInput>1000)return fail(t,t.errDist);
+    if(!(paceInputSec>0)||badTime)return fail(t);
+    distKm=exactDistKm!==null?exactDistKm:(unit==="mi"?distInput*KM_PER_MI:distInput);
+    paceSecPerKm=exactPaceSecPerKm!==null?exactPaceSecPerKm:(unit==="mi"?paceInputSec/KM_PER_MI:paceInputSec);
+    totalSec=paceSecPerKm*distKm;
+  }else{
+    if(!(timeSec>0)||!(paceInputSec>0)||badTime)return fail(t);
+    paceSecPerKm=exactPaceSecPerKm!==null?exactPaceSecPerKm:(unit==="mi"?paceInputSec/KM_PER_MI:paceInputSec);
+    totalSec=timeSec; distKm=totalSec/paceSecPerKm;
+  }
+  if((unit==="mi"?distKm/KM_PER_MI:distKm)>1000)return fail(t,t.errDist);
+  const paceMi=paceSecPerKm*KM_PER_MI;
+  const distMi=distKm/KM_PER_MI;
+  const speedKmh=3600/paceSecPerKm, speedMph=speedKmh/KM_PER_MI;
+  let big,sub;
+  if(mode==="pace"){big=unit==="mi"?fmt(paceMi)+" "+t.perMi:fmt(paceSecPerKm)+" "+t.perKm;}
+  else if(mode==="time"){big=fmt(totalSec);}
+  else{big=unit==="mi"?distMi.toFixed(2)+" mi":distKm.toFixed(2)+" km";}
+  sub=t.distanceWord+": "+distKm.toFixed(2)+" km ("+distMi.toFixed(2)+" mi)<br>"
+     +t.finish+": "+fmt(totalSec)+"<br>"
+     +t.paceWord+": "+(unit==="mi"?fmt(paceMi)+" "+t.perMi+" · "+fmt(paceSecPerKm)+" "+t.perKm:fmt(paceSecPerKm)+" "+t.perKm+" · "+fmt(paceMi)+" "+t.perMi)+"<br>"
+     +t.speed+": "+speedKmh.toFixed(2)+" km/h ("+speedMph.toFixed(2)+" mph)";
+  $("big").textContent=big;$("sub").innerHTML=sub;
+  $("result").style.display="block";$("tables").style.display="block";
+  lastText=big+" | "+distKm.toFixed(2)+" km ("+distMi.toFixed(2)+" mi) | "+fmt(totalSec)+" | "+fmt(paceSecPerKm)+"/km · "+fmt(paceMi)+"/mile";
+  // Splits in selected unit
+  const totalUnits=unit==="mi"?distMi:distKm;
+  const secPerUnit=unit==="mi"?paceMi:paceSecPerKm;
+  let rows="",prev=0;
+  const whole=Math.floor(totalUnits+1e-9);
+  for(let i=1;i<=whole;i++){
+    const cum=secPerUnit*i;
+    rows+="<tr><td>"+i+" "+unit+"</td><td>"+fmt(cum-prev)+"</td><td>"+fmt(cum)+"</td></tr>";prev=cum;
+  }
+  if(totalUnits-whole>0.005){
+    rows+="<tr><td>"+totalUnits.toFixed(2)+" "+unit+"</td><td>"+fmt(totalSec-prev)+"</td><td>"+fmt(totalSec)+"</td></tr>";
+  }
+  $("splits").innerHTML=rows;
+  // Riegel predictions
+  const races=[5,10,21.0975,42.195];
+  $("predPaceCol").textContent=unit==="mi"?t.predPaceColMi:t.predPaceCol;
+  $("preds").innerHTML=races.map((d,i)=>{
+    const pred=totalSec*Math.pow(d/distKm,1.06);
+    return "<tr><td>"+t.races[i]+" ("+(unit==="mi"?(d/KM_PER_MI).toFixed(2)+" mi":d+" km")+")</td><td>"+fmt(pred)+"</td><td>"+fmt(unit==="mi"?pred/(d/KM_PER_MI):pred/d)+"</td></tr>";
+  }).join("");
+}
+function fail(t,msg){const e=$("err");e.textContent=msg||t.err;e.style.display="block";$("result").style.display="none";$("tables").style.display="none";}
+document.querySelectorAll(".tabs button").forEach(b=>b.addEventListener("click",()=>setMode(b.dataset.mode)));
+document.querySelectorAll("#presets button").forEach(b=>b.addEventListener("click",()=>{
+  const km=parseFloat(b.dataset.km);
+  exactDistKm=km;
+  $("distance").value=$("unit").value==="mi"?(km/KM_PER_MI).toFixed(2):km;
+  calculate();
+}));
+$("langEn").addEventListener("click",()=>setLang("en"));
+$("langKo").addEventListener("click",()=>setLang("ko"));
+$("calc").addEventListener("click",calculate);
+$("unit").addEventListener("change",()=>{
+  const unit=$("unit").value, v=num("distance");
+  if(v>0){
+    if(exactDistKm===null)exactDistKm=prevUnit==="mi"?v*KM_PER_MI:v;
+    $("distance").value=unit==="mi"?(exactDistKm/KM_PER_MI).toFixed(2):exactDistKm.toFixed(2);
+  }
+  const p=num("pm")*60+num("ps");
+  if(p>0){
+    if(exactPaceSecPerKm===null)exactPaceSecPerKm=prevUnit==="mi"?p/KM_PER_MI:p;
+    const perUnit=unit==="mi"?exactPaceSecPerKm*KM_PER_MI:exactPaceSecPerKm;
+    $("pm").value=Math.floor(perUnit/60);$("ps").value=Math.round(perUnit%60);
+    if(Number($("ps").value)===60){$("pm").value=Number($("pm").value)+1;$("ps").value=0;}
+  }
+  prevUnit=unit;
+  calculate();
+});
+$("copy").addEventListener("click",async()=>{
+  const btn=$("copy"),show=txt=>{btn.textContent=txt;setTimeout(()=>btn.textContent=T[lang].copy,2200);};
+  if(!lastText){show(T[lang].err);return;}
+  try{
+    if(navigator.clipboard&&navigator.clipboard.writeText)await navigator.clipboard.writeText(lastText);
+    else throw new Error("no clipboard");
+    show(T[lang].copied);
+  }catch(e){
+    const ta=document.createElement("textarea");ta.value=lastText;
+    ta.style.position="fixed";ta.style.opacity="0";document.body.appendChild(ta);
+    ta.focus();ta.select();ta.setSelectionRange(0,ta.value.length);
+    let ok=false;try{ok=document.execCommand("copy");}catch(_){ok=false;}
+    document.body.removeChild(ta);
+    show(ok?T[lang].copied:T[lang].copyFail);
+  }
+});
+$("distance").addEventListener("input",()=>{exactDistKm=null;calculate();});
+["pm","ps"].forEach(id=>$(id).addEventListener("input",()=>{exactPaceSecPerKm=null;calculate();}));
+["th","tm","ts"].forEach(id=>$(id).addEventListener("input",calculate));
+calculate();
+</script>
+</body>
+</html>

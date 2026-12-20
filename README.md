@@ -1,6 +1,6 @@
 # Mind Tools — free self-tests, calculators & name generators
 
-Twenty small, single-file browser tools with one hub page. Plain HTML/CSS/JS: no build step,
+Twenty-two small, single-file browser tools with one hub page. Plain HTML/CSS/JS: no build step,
 no external libraries, no accounts, no server — every calculation runs inside the visitor's
 browser. One page (the Hangul name card) loads Google Fonts at runtime so the card can be drawn
 with real Korean typefaces; every other page uses system fonts and no remote images.
@@ -11,7 +11,7 @@ with real Korean typefaces; every other page uses system fonts and no remote ima
 
 ```
 mind-tools/
-├─ index.html                            Hub — twenty tool cards + "also free" links + disclaimer
+├─ index.html                            Hub — twenty-two tool cards + "also free" links + disclaimer
 ├─ your-name-in-hangul.html              Your Name in Hangul — English→Hangul name, pen name (호), red seal, canvas calligraphy card + free PNG (Google Fonts, GA4, Ko-fi CTA)
 ├─ saju-calculator.html                  Korean Saju Four Pillars Calculator — free chart preview (eight characters, Day Master, Five Elements), GA4; optional $4.99 automated report via Payhip (`?unlock=` code) + Fiverr Gig 4 CTA
 ├─ korean-name-preview.html              Korean Name Pronunciation Preview — English→Hangul with romanization, syllable-by-syllable guide, 3 lettering styles, copy (GA4, Fiverr Gig 3 CTA)
@@ -37,6 +37,8 @@ mind-tools/
 ├─ bmi-calculator.html                   BMI calculator (metric/imperial, category, healthy weight range)
 ├─ profit-margin-markup-calculator.html  Profit margin & markup calculator (margin %, markup %, profit per sale, target-margin price, break-even units)
 ├─ cooking-measurement-converter.html    Cooking measurement converter, English / 한국어 (cups → grams/ml for 20 ingredients, volume & weight units, °F ↔ °C, UK gas mark)
+├─ final-grade-calculator.html           Final grade calculator (score needed on the final exam, 0–100% scale, scenario table, copy result)
+├─ running-pace-calculator.html          Running pace calculator, English / 한국어 (pace, finish time or distance, km/mile splits, Riegel race predictions)
 ├─ assets/og.png                         Social share image 1200×630
 ├─ 404.html                              Not-found page (inline styles)
 ├─ robots.txt / sitemap.xml

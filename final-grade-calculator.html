@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Final Grade Calculator — What Do I Need on My Final Exam?</title>
+<meta name="description" content="Free final grade calculator. Enter your current grade, the grade you want, and how much your final exam is worth to see exactly what score you need.">
+<style>
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;background:linear-gradient(160deg,#eef2ff,#fdf4ff);color:#1e293b;min-height:100vh;padding:0 0 48px}
+  .wrap{max-width:560px;margin:0 auto;padding:20px 14px 0}
+  .mt-bar{background:#0b1020;color:#eef1fb;padding:10px 16px;display:flex;justify-content:space-between;align-items:center;gap:12px;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+  .mt-brand{color:#eef1fb;text-decoration:none;font-weight:700;display:flex;align-items:center;gap:9px}
+  .mt-icon{width:26px;height:26px;border-radius:7px;background:#3b82f6;display:inline-flex;align-items:center;justify-content:center;color:#fff;font-weight:800}
+  .mt-all{color:#c7d2fe;text-decoration:none;font-size:.92rem;white-space:nowrap}
+  header{text-align:center;margin:18px 0 22px}
+  h1{font-size:1.75rem;line-height:1.2;color:#312e81}
+  header p{color:#475569;margin-top:8px;font-size:.98rem}
+  .card{background:#fff;border-radius:18px;padding:22px 20px;box-shadow:0 10px 30px rgba(49,46,129,.10);margin-bottom:16px}
+  label{display:block;font-weight:600;font-size:.92rem;margin:16px 0 6px}
+  label:first-child{margin-top:0}
+  .hint{font-weight:400;color:#64748b;font-size:.82rem}
+  .field{display:flex;align-items:center;gap:8px}
+  input[type=number]{flex:1;width:100%;font-size:1.15rem;padding:12px 14px;border:2px solid #e2e8f0;border-radius:12px;outline:none;-webkit-appearance:none}
+  input[type=number]:focus{border-color:#6366f1}
+  .unit{font-size:1.1rem;color:#64748b;font-weight:600}
+  input[type=range]{width:100%;margin-top:10px;accent-color:#6366f1}
+  .presets{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
+  .presets button{flex:1;min-width:56px;padding:9px 0;border:2px solid #e0e7ff;background:#eef2ff;color:#3730a3;font-weight:700;border-radius:10px;cursor:pointer;font-size:.95rem}
+  .presets button:active{background:#c7d2fe}
+  .result{text-align:center;padding:8px 0 2px}
+  .result .big{font-size:3rem;font-weight:800;color:#4f46e5;line-height:1.1}
+  .result .sub{color:#475569;margin-top:6px;font-size:.97rem;line-height:1.45}
+  .badge{display:inline-block;margin-top:12px;padding:6px 14px;border-radius:999px;font-weight:700;font-size:.85rem}
+  .ok{background:#dcfce7;color:#166534}.warn{background:#fef9c3;color:#854d0e}.bad{background:#fee2e2;color:#991b1b}.done{background:#dbeafe;color:#1e40af}
+  table{width:100%;border-collapse:collapse;font-size:.95rem}
+  th,td{padding:9px 6px;text-align:center;border-bottom:1px solid #f1f5f9}
+  th{color:#64748b;font-size:.82rem;text-transform:uppercase;letter-spacing:.04em}
+  tr.hl td{background:#eef2ff;font-weight:700;color:#3730a3}
+  h2{font-size:1.05rem;color:#312e81;margin-bottom:10px}
+  .card p,.card li{font-size:.94rem;line-height:1.6;color:#334155}
+  ul{padding-left:20px}
+  .formula{background:#f8fafc;border:1px dashed #cbd5e1;border-radius:10px;padding:12px;text-align:center;font-weight:600;margin:10px 0;font-size:.92rem}
+  .copybtn{width:100%;padding:13px;border:none;border-radius:12px;background:#4f46e5;color:#fff;font-size:1rem;font-weight:700;cursor:pointer;margin-top:14px}
+  .copybtn:active{background:#3730a3}
+  footer{text-align:center;color:#64748b;font-size:.85rem;margin-top:22px;line-height:1.7}
+  footer a{color:#4f46e5;font-weight:600;text-decoration:none}
+</style>
+</head>
+<body>
+<header class="mt-bar">
+  <a class="mt-brand" href="index.html"><span class="mt-icon">M</span> Mind Tools</a>
+  <a class="mt-all" href="index.html">All free tools →</a>
+</header>
+<div class="wrap">
+  <header>
+    <h1>🎓 Final Grade Calculator</h1>
+    <p>What score do you need on your final exam?<br>Find out in 5 seconds — free, no sign-up.</p>
+  </header>
+
+  <div class="card">
+    <label for="current">Your current grade <span class="hint">(before the final, 0–100%)</span></label>
+    <div class="field"><input type="number" id="current" value="85" min="0" max="100" step="0.1" inputmode="decimal"><span class="unit">%</span></div>
+
+    <label for="desired">Grade you want in the class <span class="hint">(0–100%)</span></label>
+    <div class="field"><input type="number" id="desired" value="90" min="0" max="100" step="0.1" inputmode="decimal"><span class="unit">%</span></div>
+    <div class="presets">
+      <button type="button" data-grade="90">A · 90</button>
+      <button type="button" data-grade="80">B · 80</button>
+      <button type="button" data-grade="70">C · 70</button>
+      <button type="button" data-grade="60">D · 60</button>
+    </div>
+
+    <label for="weight">Final exam weight <span class="hint">(check your syllabus)</span></label>
+    <div class="field"><input type="number" id="weight" value="25" min="1" max="100" step="1" inputmode="decimal"><span class="unit">%</span></div>
+    <p class="hint" style="margin-top:10px">This calculator uses a 0–100% grade scale and does not model extra credit above 100%. Values outside the range are not calculated.</p>
+    <input type="range" id="weightRange" min="5" max="60" step="1" value="25" aria-label="Final exam weight slider">
+  </div>
+
+  <div class="card">
+    <div class="result" aria-live="polite">
+      <div class="big" id="needed">—</div>
+      <div class="sub" id="message"></div>
+      <span class="badge ok" id="badge"></span>
+    </div>
+    <button class="copybtn" id="copyBtn" type="button">Copy my result</button>
+  </div>
+
+  <div class="card">
+    <h2>📊 What if I score…?</h2>
+    <table>
+      <thead><tr><th>Final exam score</th><th>Your class grade</th></tr></thead>
+      <tbody id="scenarios"></tbody>
+    </table>
+  </div>
+
+  <div class="card">
+    <h2>How it works</h2>
+    <div class="formula">Needed = (Desired − Current × (1 − Weight)) ÷ Weight</div>
+    <p>Example: you have an 85%, want a 90%, and the final is worth 25% of your grade. You need (90 − 85 × 0.75) ÷ 0.25 = <strong>105%</strong> — impossible without extra credit, so the best you can finish with is 88.75%. Knowing that now beats finding out after the exam.</p>
+    <ul style="margin-top:10px">
+      <li><strong>Needed ≤ 0%</strong> — you've already locked in your target grade.</li>
+      <li><strong>Needed above 0% up to 100%</strong> — it's reachable. The table above shows your margin.</li>
+      <li><strong>Needed &gt; 100%</strong> — aim for the highest grade still in reach instead.</li>
+    </ul>
+    <p style="margin-top:10px">Tip: if your teacher drops the lowest test or curves the final, your real target may be a little lower than this number.</p>
+  </div>
+
+  <footer>
+    Free tool from <a href="https://xhakr007-stack.github.io/mind-tools/">Mind Tools</a> · Runs 100% in your browser — nothing you type is sent anywhere.
+  </footer>
+</div>
+
+<script>
+(function(){
+  var current=document.getElementById('current'),
+      desired=document.getElementById('desired'),
+      weight=document.getElementById('weight'),
+      range=document.getElementById('weightRange'),
+      neededEl=document.getElementById('needed'),
+      msgEl=document.getElementById('message'),
+      badgeEl=document.getElementById('badge'),
+      tbody=document.getElementById('scenarios'),
+      copyBtn=document.getElementById('copyBtn'),
+      lastText='';
+
+  function fmt(n){return (Math.round(n*10)/10).toString().replace(/\.0$/,'');}
+
+  function calc(){
+    var c=parseFloat(current.value), d=parseFloat(desired.value), w=parseFloat(weight.value);
+    var invalid=[];
+    if(isNaN(c)||c<0||c>100)invalid.push('current grade (0–100%)');
+    if(isNaN(d)||d<0||d>100)invalid.push('desired grade (0–100%)');
+    if(isNaN(w)||w<=0||w>100)invalid.push('final exam weight (above 0% and up to 100%)');
+    [[current,c,0,100],[desired,d,0,100],[weight,w,0,100]].forEach(function(f){
+      var bad=isNaN(f[1])||f[1]<f[2]||f[1]>f[3]||(f[0]===weight&&f[1]<=0);
+      f[0].setAttribute('aria-invalid',bad?'true':'false');
+      f[0].style.borderColor=bad?'#dc2626':'';
+    });
+    if(invalid.length){
+      neededEl.textContent='—';
+      msgEl.textContent='Please check your '+invalid.join(', ')+'. Grades above 100% (extra credit) are not included in this calculator.';
+      badgeEl.textContent='⚠️ Check your inputs'; badgeEl.className='badge bad'; tbody.innerHTML=''; lastText=''; return;
+    }
+    var wf=w/100;
+    var needed=(d-c*(1-wf))/wf;
+    var maxGrade=c*(1-wf)+100*wf;
+    var minGrade=c*(1-wf);
+
+    if(needed<=0){
+      neededEl.textContent='0%';
+      msgEl.innerHTML='You have <strong>already secured</strong> '+fmt(d)+'% in this class — even a 0 on the final keeps you at '+fmt(minGrade)+'%.';
+      badgeEl.textContent='✅ Target locked in'; badgeEl.className='badge done';
+    }else if(needed<=100){
+      neededEl.textContent=fmt(Math.ceil(needed*10)/10)+'%';
+      msgEl.innerHTML='Score at least this on your final (worth '+fmt(w)+'% of your grade) to finish with <strong>'+fmt(d)+'%</strong>.';
+      if(needed<=60){badgeEl.textContent='😌 Very doable';badgeEl.className='badge ok';}
+      else if(needed<=85){badgeEl.textContent='💪 Challenging but realistic';badgeEl.className='badge warn';}
+      else{badgeEl.textContent='🔥 You need a near-perfect final';badgeEl.className='badge bad';}
+    }else{
+      neededEl.textContent=fmt(needed)+'%';
+      msgEl.innerHTML=fmt(d)+'% is out of reach this time — even a perfect 100 on the final gets you to <strong>'+fmt(maxGrade)+'%</strong>. Aim for that instead.';
+      badgeEl.textContent='⚠️ Above 100% — reset your target'; badgeEl.className='badge bad';
+    }
+    if(needed<=0)lastText='I have already secured '+fmt(d)+'% in this class (current grade '+fmt(c)+'%, final worth '+fmt(w)+'%).';
+    else if(needed<=100)lastText='I need '+neededEl.textContent+' on my final exam to finish with '+fmt(d)+'% (current grade '+fmt(c)+'%, final worth '+fmt(w)+'%).';
+    else lastText=fmt(d)+'% is out of reach: even 100% on my final (worth '+fmt(w)+'%) gets me to '+fmt(maxGrade)+'% from a current '+fmt(c)+'%.';
+
+    var rows='', scores=[100,95,90,85,80,70,60,50];
+    for(var i=0;i<scores.length;i++){
+      var g=c*(1-wf)+scores[i]*wf;
+      var hl=(needed>0&&needed<=100&&scores[i]>=needed&&(i===scores.length-1||scores[i+1]<needed))?' class="hl"':'';
+      rows+='<tr'+hl+'><td>'+scores[i]+'%</td><td>'+fmt(g)+'%</td></tr>';
+    }
+    tbody.innerHTML=rows;
+  }
+
+  [current,desired,weight].forEach(function(el){el.addEventListener('input',function(){
+    if(el===weight){var v=parseFloat(weight.value); if(!isNaN(v)) range.value=Math.min(60,Math.max(5,v));}
+    calc();
+  });});
+  range.addEventListener('input',function(){weight.value=range.value;calc();});
+  document.querySelectorAll('.presets button').forEach(function(b){
+    b.addEventListener('click',function(){desired.value=b.getAttribute('data-grade');calc();});
+  });
+  copyBtn.addEventListener('click',function(){
+    function show(text){copyBtn.textContent=text;setTimeout(function(){copyBtn.textContent='Copy my result';},2200);}
+    if(!lastText){show('Enter valid grades first');return;}
+    function fallback(){
+      var t=document.createElement('textarea');t.value=lastText;
+      t.style.position='fixed';t.style.opacity='0';document.body.appendChild(t);
+      t.focus();t.select();t.setSelectionRange(0,t.value.length);
+      var ok=false;try{ok=document.execCommand('copy');}catch(e){ok=false;}
+      document.body.removeChild(t);
+      show(ok?'Copied ✓':'Copy failed — please copy the result manually');
+    }
+    if(navigator.clipboard&&navigator.clipboard.writeText){
+      navigator.clipboard.writeText(lastText).then(function(){show('Copied ✓');},fallback);
+    }else fallback();
+  });
+
+  calc();
+})();
+</script>
+</body>
+</html>

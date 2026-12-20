@@ -1,6 +1,6 @@
 # Mind Tools — free self-tests, calculators & name generators
 
-Eighteen small, single-file browser tools with one hub page. Plain HTML/CSS/JS: no build step,
+Twenty small, single-file browser tools with one hub page. Plain HTML/CSS/JS: no build step,
 no external libraries, no accounts, no server — every calculation runs inside the visitor's
 browser. One page (the Hangul name card) loads Google Fonts at runtime so the card can be drawn
 with real Korean typefaces; every other page uses system fonts and no remote images.
@@ -11,8 +11,10 @@ with real Korean typefaces; every other page uses system fonts and no remote ima
 
 ```
 mind-tools/
-├─ index.html                            Hub — eighteen tool cards + "also free" links + disclaimer
+├─ index.html                            Hub — twenty tool cards + "also free" links + disclaimer
 ├─ your-name-in-hangul.html              Your Name in Hangul — English→Hangul name, pen name (호), red seal, canvas calligraphy card + free PNG (Google Fonts, GA4, Ko-fi CTA)
+├─ saju-calculator.html                  Korean Saju Four Pillars Calculator — free chart preview (eight characters, Day Master, Five Elements), GA4; optional $4.99 automated report via Payhip (`?unlock=` code) + Fiverr Gig 4 CTA
+├─ korean-name-preview.html              Korean Name Pronunciation Preview — English→Hangul with romanization, syllable-by-syllable guide, 3 lettering styles, copy (GA4, Fiverr Gig 3 CTA)
 ├─ red-flag-calculator.html              Dating Red Flag Score (10 questions → 0–100), links to Gumroad + Love Survival Quiz
 ├─ compound-interest-fire-calculator.html Compound interest & FIRE calculator (chart, table, CSV)
 ├─ compound-interest-calculator-es.html / -ja.html   Spanish (USD, es-MX) and Japanese (JPY) versions of the compound interest calculator
@@ -63,6 +65,9 @@ cannot collide with a tool's own CSS.
 - Cooking measurement converter page → https://xhakr.gumroad.com/l/2027-life-reset-bundle (2027 Reset Bundle CTA)
 - Hangul name page → https://ko-fi.com/mindandlovestudio (Hangul Name Pack CTA:
   print-ready high-res pack, custom calligraphy, Hangul tracing guide)
+- Saju calculator page → https://payhip.com/b/nuRyU ($4.99 automated report unlock, Payhip) and
+  https://www.fiverr.com/mindlovestudio/write-your-korean-saju-four-pillars-reading-in-english (Fiverr Gig 4 CTA)
+- Korean name preview page → https://www.fiverr.com/mindlovestudio/write-your-name-in-korean-calligraphy-with-a-hangul-seal-stamp (Fiverr Gig 3 CTA)
 - Hub "Also free" → Love Survival Quiz, Gumroad, and the Korean property calculators
   (https://xhakr007-stack.github.io/realestate-calc/)
 
@@ -84,8 +89,8 @@ Push to `main` of `xhakr007-stack/mind-tools` and keep GitHub Pages on
   financial, or psychological advice. Disclaimers are in each page footer.
 - GA4 (`G-XTN2TZX3ZQ`) is on the subscription drain, subscription cost tracker, 50/30/20 budget,
   emergency fund, tip calculator & bill splitter, freelance rate, freelance revenue & tax,
-  freelance invoice, debt snowball, BMI, Hangul name, profit margin & markup and cooking
-  measurement converter pages (the thirteen newest tools), plus all
+  freelance invoice, debt snowball, BMI, Hangul name, profit margin & markup, cooking
+  measurement converter, Korean name preview and saju calculator pages, plus all
   ten ES/JA localized pages. The five older pages have no analytics. If you add GA4 or AdSense
   to the rest, put the snippet in each page's `</head>` and disclose it in an updated disclaimer.
 - The Hangul name page records `calculator_use`, `style_change`, `theme_change`, `seal_change`,

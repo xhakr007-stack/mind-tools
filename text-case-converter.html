@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Free Text Case Converter — Uppercase, Lowercase, Title Case & More</title>
+<meta name="description" content="Convert text to UPPERCASE, lowercase, Title Case, Sentence case, camelCase, snake_case and more. Free, instant, private — everything runs in your browser.">
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:#f6f7fb;color:#172033}
+main{max-width:860px;margin:0 auto;padding:24px 16px 48px}
+h1{font-size:clamp(28px,6vw,44px);line-height:1.1;margin:12px 0 8px}
+.sub{color:#52607a;font-size:17px;line-height:1.55;margin:0 0 20px}
+.card{background:#fff;border:1px solid #e3e7f0;border-radius:18px;padding:18px;box-shadow:0 8px 28px rgba(20,30,60,.07)}
+textarea{width:100%;min-height:220px;resize:vertical;border:2px solid #d9e0ee;border-radius:14px;padding:14px;font:16px/1.6 ui-monospace,SFMono-Regular,Menlo,monospace;color:#172033}
+textarea:focus{outline:3px solid #c7d7ff;border-color:#5b83e6}
+.stats{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+.stat{background:#eef2ff;border-radius:999px;padding:6px 12px;font-size:14px;font-weight:650}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-top:14px}
+button{border:0;border-radius:12px;padding:13px 10px;font-size:15px;font-weight:700;cursor:pointer;background:#244fd6;color:#fff;min-height:48px}
+button:hover{background:#1b40b3}button.secondary{background:#e8ecf6;color:#22335c}button.secondary:hover{background:#d9e1f2}
+.actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}.actions button{flex:1 1 140px}
+#msg{min-height:24px;color:#176b3a;font-weight:700;margin-top:10px}
+section{margin-top:28px;line-height:1.65;color:#35425c}h2{color:#172033}
+footer{margin-top:32px;color:#68758e;font-size:14px}
+@media(max-width:520px){main{padding:16px 12px 36px}.card{padding:14px}.grid{grid-template-columns:1fr 1fr}}
+</style>
+</head>
+<body>
+<main>
+<h1>Text Case Converter</h1>
+<p class="sub">Paste your text, tap a style, and copy the result. Convert to UPPERCASE, lowercase, Title Case, Sentence case, camelCase, snake_case, kebab-case and more — free, instant, and private. Nothing leaves your browser.</p>
+<div class="card">
+<label for="text"><strong>Your text</strong></label>
+<textarea id="text" placeholder="Paste or type your text here…">the quick brown fox jumps over the lazy dog. this tool fixes your text case in one tap!</textarea>
+<div class="stats" aria-live="polite">
+<span class="stat" id="charsStat">0 characters</span>
+<span class="stat" id="wordsStat">0 words</span>
+<span class="stat" id="sentencesStat">0 sentences</span>
+<span class="stat" id="linesStat">0 lines</span>
+</div>
+<p class="sub" style="font-size:14px">Note: Sentence case and Title Case may change acronyms and proper names (for example, NHS or NASA). Check names before copying.</p><div class="grid">
+<button data-mode="sentence">Sentence case</button>
+<button data-mode="lower">lowercase</button>
+<button data-mode="upper">UPPERCASE</button>
+<button data-mode="title">Title Case</button>
+<button data-mode="capitalize">Capitalize Each Word</button>
+<button data-mode="alternating">aLtErNaTiNg CaSe</button>
+<button data-mode="camel">camelCase</button>
+<button data-mode="pascal">PascalCase</button>
+<button data-mode="snake">snake_case</button>
+<button data-mode="kebab">kebab-case</button>
+<button data-mode="constant">CONSTANT_CASE</button>
+<button data-mode="trim" class="secondary">Remove Extra Spaces</button>
+</div>
+<div class="actions">
+<button id="copy" class="secondary">Copy result</button>
+<button id="download" class="secondary">Download .txt</button>
+<button id="sample" class="secondary">Load sample</button>
+<button id="clear" class="secondary">Clear</button>
+</div>
+<div id="msg" role="status"></div>
+</div>
+<section>
+<h2>Which case should you use?</h2>
+<p><strong>Sentence case</strong> for normal writing and headings. <strong>Title Case</strong> for book, article and video titles. <strong>UPPERCASE</strong> for short labels and warnings — long paragraphs in all caps are hard to read. <strong>camelCase</strong> and <strong>PascalCase</strong> are common in code, <strong>snake_case</strong> in Python and file names, and <strong>kebab-case</strong> in URLs.</p>
+<h2>Is my text uploaded?</h2>
+<p>No. This is a single self-contained page with no server and no tracking. Your text is converted on your own device, so it is safe for drafts, essays and work documents.</p>
+</section>
+<footer>Free browser tool · Works offline once loaded · No sign-up</footer>
+</main>
+<script>
+const el=document.getElementById('text'),msg=document.getElementById('msg');
+const wordsOf=s=>s.toLowerCase().match(/[\p{L}\p{N}]+(?:['’][\p{L}\p{N}]+)?/gu)||[];
+const cap=w=>w.charAt(0).toUpperCase()+w.slice(1).toLowerCase();
+const small=new Set('a an the and or but nor for so yet at by in into of off on onto per to up via with as'.split(' '));
+const converters={
+ sentence:s=>s.toLowerCase().replace(/(^\s*[\p{L}])|([.!?]\s+[\p{L}])/gu,m=>m.toUpperCase()),
+ lower:s=>s.toLowerCase(),
+ upper:s=>s.toUpperCase(),
+ title:s=>s.toLowerCase().replace(/[\p{L}\p{N}]+(?:['’][\p{L}\p{N}]+)?/gu,(w,i,str)=>{
+   const before=str.slice(0,i).trimEnd();
+   return (i===0||/[.!?:—-]$/.test(before)||!small.has(w))?cap(w):w;}),
+ capitalize:s=>s.toLowerCase().replace(/[\p{L}]+/gu,cap),
+ alternating:s=>{let n=0;return [...s].map(c=>/\p{L}/u.test(c)?(n++%2?c.toUpperCase():c.toLowerCase()):c).join('')},
+ camel:s=>wordsOf(s).map((w,i)=>i?cap(w):w).join(''),
+ pascal:s=>wordsOf(s).map(cap).join(''),
+ snake:s=>wordsOf(s).join('_'),
+ kebab:s=>wordsOf(s).join('-'),
+ constant:s=>wordsOf(s).join('_').toUpperCase(),
+ trim:s=>s.replace(/[ \t]+/g,' ').replace(/\n{3,}/g,'\n\n').trim()
+};
+function stats(){
+ const s=el.value;
+ const chars=(window.Intl&&Intl.Segmenter)?[...new Intl.Segmenter(undefined,{granularity:'grapheme'}).segment(s)].length:[...s].length, words=wordsOf(s).length;
+ const sentences=s.trim()?(s.match(/[^.!?]+(?:[.!?]+|$)/g)||[]).filter(part=>/[\p{L}\p{N}]/u.test(part)).length:0;
+ const lines=s?s.split('\n').length:0;
+ const set=(id,n,one,many)=>document.getElementById(id).textContent=n+' '+(n===1?one:many);
+ set('charsStat',chars,'character','characters'); set('wordsStat',words,'word','words');
+ set('sentencesStat',sentences,'sentence','sentences'); set('linesStat',lines,'line','lines');
+}
+document.querySelectorAll('[data-mode]').forEach(b=>b.addEventListener('click',()=>{
+ if(!el.value.trim()){msg.textContent='Paste some text first.';return;}
+ el.value=converters[b.dataset.mode](el.value);stats();msg.textContent='Converted. Tap “Copy result” when ready.';el.focus();
+}));
+el.addEventListener('input',()=>{stats();msg.textContent='';});
+document.getElementById('copy').addEventListener('click',async()=>{
+ try{await navigator.clipboard.writeText(el.value);msg.textContent='Copied to clipboard.';}
+ catch(e){el.select();let ok=false;try{ok=document.execCommand('copy');}catch(_){} msg.textContent=ok?'Copied to clipboard.':'Copy failed — the text is selected, please copy it manually.';}
+});
+document.getElementById('download').addEventListener('click',()=>{
+ const a=document.createElement('a');
+ a.href=URL.createObjectURL(new Blob([el.value],{type:'text/plain'}));
+ a.download='converted-text.txt';a.click();URL.revokeObjectURL(a.href);
+});
+document.getElementById('sample').addEventListener('click',()=>{
+ el.value='the quick brown fox jumps over the lazy dog. this tool fixes your text case in one tap!';stats();msg.textContent='Sample loaded — try Title Case.';
+});
+document.getElementById('clear').addEventListener('click',()=>{el.value='';stats();msg.textContent='';el.focus();});
+stats();
+</script>
+</body>
+</html>

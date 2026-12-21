@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Free Loan &amp; Mortgage Calculator — Monthly Payment, Interest &amp; Extra Payment | 무료 대출·모기지 계산기</title>
+<meta name="description" content="Free loan and mortgage calculator. Estimate monthly payment, total interest, payoff time, and how much an extra monthly payment saves. No sign-up, works offline in your browser. 무료 대출 월상환액·총이자 계산기.">
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans KR",sans-serif;background:#f4f6fb;color:#17203a;line-height:1.5}
+.wrap{max-width:760px;margin:0 auto;padding:20px 16px 48px}
+header{text-align:center;padding:18px 0 6px}h1{font-size:clamp(24px,6vw,36px);margin:0 0 8px;line-height:1.2}
+.sub{color:#55607a;margin:0}.lang{display:flex;gap:8px;justify-content:center;margin:16px 0}
+button{font:inherit;cursor:pointer;border:0;border-radius:12px;padding:12px 18px;font-weight:700}
+.lang button{background:#fff;border:1px solid #d5dbe9;color:#55607a}.lang button.on{background:#2456d6;color:#fff;border-color:#2456d6}
+.card{background:#fff;border-radius:18px;padding:20px;box-shadow:0 4px 24px rgba(23,32,58,.08);margin:14px 0}
+label{display:block;font-weight:700;margin:14px 0 6px}label:first-child{margin-top:0}
+input,select{width:100%;font:inherit;font-size:18px;padding:13px 14px;border:1.5px solid #d5dbe9;border-radius:12px;background:#fbfcff}
+input:focus,select:focus{outline:2px solid #2456d6;border-color:#2456d6}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:12px}@media(max-width:520px){.row{grid-template-columns:1fr}}
+.hint{font-size:13px;color:#77819a;margin-top:4px}
+.primary{width:100%;background:#2456d6;color:#fff;font-size:18px;padding:15px;margin-top:20px}
+.primary:active{transform:scale(.99)}
+.big{text-align:center;padding:8px 0}.big .amt{font-size:clamp(34px,9vw,52px);font-weight:800;color:#2456d6;line-height:1.1}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px}@media(max-width:520px){.grid{grid-template-columns:1fr}}
+.stat{background:#f4f6fb;border-radius:14px;padding:14px}.stat .k{font-size:13px;color:#55607a}.stat .v{font-size:20px;font-weight:800;margin-top:2px}
+.bar{display:flex;height:22px;border-radius:11px;overflow:hidden;margin:12px 0 6px;background:#e8ecf6}
+.bar .p{background:#2456d6}.bar .i{background:#f59e0b}
+.legend{display:flex;gap:16px;font-size:13px;color:#55607a;flex-wrap:wrap}.dot{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:5px}
+table{width:100%;border-collapse:collapse;font-size:14px}th,td{padding:8px 6px;text-align:right;border-bottom:1px solid #edf0f7}th:first-child,td:first-child{text-align:left}
+details{margin-top:6px}summary{cursor:pointer;font-weight:700;padding:8px 0}
+.err{color:#b42318;font-weight:700;min-height:1.4em;margin-top:10px}
+.copy{width:100%;background:#eef2fd;color:#2456d6;margin-top:14px}
+footer{font-size:13px;color:#77819a;text-align:center;margin-top:22px}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+<h1 data-en="🏠 Loan &amp; Mortgage Calculator" data-ko="🏠 대출·모기지 계산기">🏠 Loan &amp; Mortgage Calculator</h1>
+<p class="sub" data-en="Monthly payment, total interest &amp; extra-payment savings — free, no sign-up." data-ko="월상환액·총이자·중도 추가상환 절약액까지 — 무료, 가입 없음.">Monthly payment, total interest &amp; extra-payment savings — free, no sign-up.</p>
+<div class="lang">
+<button id="btnEn" class="on" type="button">English</button>
+<button id="btnKo" type="button">한국어</button>
+</div>
+</header>
+
+<section class="card">
+<label for="amount" data-en="Loan amount" data-ko="대출 금액">Loan amount</label>
+<input id="amount" type="number" inputmode="decimal" min="0" max="1000000000000" step="any" value="300000"><div class="hint" data-en="Maximum supported loan amount: 1,000,000,000,000." data-ko="지원 최대 대출 금액: 1,000,000,000,000.">Maximum supported loan amount: 1,000,000,000,000.</div>
+<div class="row">
+<div>
+<label for="rate" data-en="Annual interest rate (%)" data-ko="연 이자율 (%)">Annual interest rate (%)</label>
+<input id="rate" type="number" inputmode="decimal" min="0" step="any" value="6.5">
+</div>
+<div>
+<label for="years" data-en="Term (months)" data-ko="상환 기간 (개월)">Term (months)</label>
+<input id="years" type="number" inputmode="numeric" min="1" max="600" step="1" value="360"><div class="hint" data-en="Enter a whole number of months: 1 to 600 (30 years = 360)." data-ko="정수 개월로 입력하세요: 1~600개월(30년=360).">Enter a whole number of months: 1 to 600 (30 years = 360).</div>
+</div>
+</div>
+<div class="row">
+<div>
+<label for="extra" data-en="Extra payment / month (optional)" data-ko="매월 추가상환액 (선택)">Extra payment / month (optional)</label>
+<input id="extra" type="number" inputmode="decimal" min="0" max="1000000000" step="any" value="200">
+<div class="hint" data-en="Maximum extra payment: 1,000,000,000 / month. See how much interest and time you save." data-ko="추가상환 최대: 월 1,000,000,000. 이자와 기간을 얼마나 아끼는지 확인하세요.">Maximum extra payment: 1,000,000,000 / month. See how much interest and time you save.</div>
+</div>
+<div>
+<label for="currency" data-en="Currency" data-ko="통화">Currency</label>
+<div class="hint" data-en="Changing currency only changes the unit shown; it does not convert the amount." data-ko="통화를 바꿔도 금액은 환전되지 않고 단위만 바뀝니다.">Changing currency only changes the unit shown; it does not convert the amount.</div><select id="currency"><option value="USD">$ USD</option><option value="KRW">₩ KRW</option></select>
+</div>
+</div>
+<button class="primary" id="calc" type="button" data-en="Calculate" data-ko="계산하기">Calculate</button>
+<p class="err" id="err" role="alert"></p>
+</section>
+
+<section class="card" id="result" hidden>
+<div class="big">
+<div data-en="Base monthly payment" data-ko="기본 월상환액">Base monthly payment</div>
+<div class="amt" id="monthly">—</div>
+<div class="hint" id="monthlyNote"></div>
+</div>
+<div class="bar" aria-hidden="true"><div class="p" id="barP"></div><div class="i" id="barI"></div></div>
+<div class="legend">
+<span><span class="dot" style="background:#2456d6"></span><span data-en="Principal" data-ko="원금">Principal</span> <b id="legP"></b></span>
+<span><span class="dot" style="background:#f59e0b"></span><span data-en="Interest" data-ko="이자">Interest</span> <b id="legI"></b></span>
+</div>
+<div class="grid">
+<div class="stat"><div class="k" id="totalInterestLabel">Total interest (with extra)</div><div class="v" id="totalInterest">—</div></div>
+<div class="stat"><div class="k" id="totalCostLabel">Total cost of loan (with extra)</div><div class="v" id="totalCost">—</div></div>
+<div class="stat"><div class="k" id="payoffLabel">Payoff time (with extra)</div><div class="v" id="payoff">—</div></div>
+<div class="stat"><div class="k" id="savedLabel">Interest saved by extra payments</div><div class="v" id="saved">—</div></div>
+</div>
+<details>
+<summary data-en="Year-by-year breakdown" data-ko="연도별 상환 내역">Year-by-year breakdown</summary>
+<div style="overflow-x:auto"><table>
+<thead><tr>
+<th data-en="Year" data-ko="연차">Year</th>
+<th data-en="Principal paid" data-ko="원금 상환">Principal paid</th>
+<th data-en="Interest paid" data-ko="이자 납부">Interest paid</th>
+<th data-en="Balance left" data-ko="남은 잔액">Balance left</th>
+</tr></thead>
+<tbody id="tbody"></tbody>
+</table></div>
+</details>
+<button class="copy" id="copy" type="button" data-en="📋 Copy result" data-ko="📋 결과 복사">📋 Copy result</button>
+</section>
+
+<footer>
+<p data-en="Estimate only, assuming a fixed rate and monthly payments. Taxes, insurance, fees and rate changes are not included. This is not financial advice — check your lender's terms before borrowing." data-ko="고정금리와 매월 상환을 가정한 추정치입니다. 세금·보험·수수료·금리 변동은 포함되지 않습니다. 금융 자문이 아니므로 대출 전 금융기관 조건을 확인하세요.">Estimate only, assuming a fixed rate and monthly payments. Taxes, insurance, fees and rate changes are not included. This is not financial advice — check your lender's terms before borrowing.</p>
+</footer>
+</div>
+
+<script>
+"use strict";
+var lang = "en";
+function monthlyPayment(principal, annualRatePct, months){
+  var r = annualRatePct/100/12;
+  if(months<=0) return 0;
+  if(r===0) return principal/months;
+  var denom = -Math.expm1(-months*Math.log1p(r));
+  if(!isFinite(denom) || denom===0) return NaN;
+  return principal * r / denom;
+}
+function simulate(principal, annualRatePct, months, extra){
+  var r = annualRatePct/100/12;
+  var pay = monthlyPayment(principal, annualRatePct, months);
+  var bal = principal, totalInterest = 0, m = 0, yearly = [];
+  var yP = 0, yI = 0;
+  while(bal > 0.005 && m < months){
+    var interest = bal * r;
+    var due = Math.min(pay + extra, bal + interest);
+    var princ = due - interest;
+    bal -= princ; totalInterest += interest; m++;
+    yP += princ; yI += interest;
+    if(m % 12 === 0 || bal <= 0.005){
+      yearly.push({year: Math.ceil(m/12), principal:yP, interest:yI, balance:Math.max(bal,0)});
+      yP = 0; yI = 0;
+    }
+  }
+  return {payment:pay, months:m, totalInterest:totalInterest, totalCost:principal+totalInterest, yearly:yearly, balance:Math.max(bal,0)};
+}
+function fmt(n){
+  if(!isFinite(n)) return "—";
+  var cur = document.getElementById("currency").value;
+  try{
+    return new Intl.NumberFormat(lang==="ko"?"ko-KR":"en-US",
+      {style:"currency",currency:cur,maximumFractionDigits:cur==="KRW"?0:2}).format(n);
+  }catch(e){ return (cur==="KRW"?"₩":"$") + Math.round(n).toLocaleString(); }
+}
+function t(en,ko){ return lang==="ko"?ko:en; }
+var lastText = "";
+function calculate(){
+  var P = parseFloat(document.getElementById("amount").value);
+  var rate = parseFloat(document.getElementById("rate").value);
+  var monthsInput = parseFloat(document.getElementById("years").value);
+  var extra = parseFloat(document.getElementById("extra").value) || 0;
+  var err = document.getElementById("err");
+  if(!(P>0) || !isFinite(P) || P>1e12 || !(rate>=0) || !isFinite(rate) || rate>100 || !Number.isInteger(monthsInput) || monthsInput<1 || monthsInput>600 || extra<0 || !isFinite(extra) || extra>1e9){
+    err.textContent = t("Enter a loan amount up to 1,000,000,000,000, a rate from 0% to 100%, a whole-number term of 1 to 600 months, and extra payment up to 1,000,000,000.",
+                        "대출 금액(최대 1,000,000,000,000), 0~100% 이자율, 정수 1~600개월 기간, 추가상환액(최대 1,000,000,000)을 입력하세요.");
+    document.getElementById("result").hidden = true;
+    return;
+  }
+  err.textContent = "";
+  var months = monthsInput;
+  var base = simulate(P, rate, months, 0);
+  var withExtra = simulate(P, rate, months, extra);
+  var savedCheck = base.totalInterest - withExtra.totalInterest;
+  var allFinite = [base.payment, base.totalInterest, base.totalCost, base.balance, withExtra.payment, withExtra.totalInterest, withExtra.totalCost, withExtra.balance, savedCheck, P + withExtra.totalInterest].every(isFinite) && base.yearly.concat(withExtra.yearly).every(function(y){return [y.principal,y.interest,y.balance].every(isFinite);});
+  if(!allFinite||base.balance>0.01||withExtra.balance>0.01){
+    err.textContent=t("These values do not produce a finite payoff within the supported term. Please adjust them.","지원 기간 안에 유한한 완납 결과가 나오지 않습니다. 값을 조정하세요.");
+    document.getElementById("result").hidden=true; return;
+  }
+  var saved = Math.max(base.totalInterest - withExtra.totalInterest, 0);
+  var monthsSaved = base.months - withExtra.months;
+
+  document.getElementById("result").hidden = false;
+  document.getElementById("monthly").textContent = fmt(base.payment);
+  document.getElementById("monthlyNote").textContent = extra>0
+    ? t("With-extra scenario: base payment plus "+fmt(extra)+" extra = "+fmt(base.payment+extra)+" / month",
+        "추가상환 "+fmt(extra)+" 포함 시 월 "+fmt(base.payment+extra))
+    : t(months+" monthly payments", "총 "+months+"회 상환");
+  document.getElementById("totalInterestLabel").textContent = extra>0 ? t("Total interest (with extra)","총이자 (추가상환 포함)") : t("Total interest (base)","총이자 (기본)");
+  document.getElementById("totalCostLabel").textContent = extra>0 ? t("Total cost of loan (with extra)","총상환액 (추가상환 포함)") : t("Total cost of loan (base)","총상환액 (기본)");
+  document.getElementById("payoffLabel").textContent = extra>0 ? t("Payoff time (with extra)","완납까지 (추가상환 포함)") : t("Payoff time (base)","완납까지 (기본)");
+  document.getElementById("savedLabel").textContent = extra>0 ? t("Interest saved by extra payments","추가상환으로 아끼는 이자") : t("Interest saved (base: no extra)","절약 이자 (기본: 추가 없음)");
+  document.getElementById("totalInterest").textContent = fmt(withExtra.totalInterest);
+  document.getElementById("totalCost").textContent = fmt(withExtra.totalCost);
+  var py = Math.floor(withExtra.months/12), pm = withExtra.months%12;
+  document.getElementById("payoff").textContent =
+    t(py+" yr "+pm+" mo", py+"년 "+pm+"개월") +
+    (monthsSaved>0 ? t(" ("+monthsSaved+" mo sooner)", " ("+monthsSaved+"개월 단축)") : "");
+  document.getElementById("saved").textContent = fmt(saved);
+  var total = P + withExtra.totalInterest;
+  document.getElementById("barP").style.width = (P/total*100)+"%";
+  document.getElementById("barI").style.width = (withExtra.totalInterest/total*100)+"%";
+  document.getElementById("legP").textContent = fmt(P);
+  document.getElementById("legI").textContent = fmt(withExtra.totalInterest);
+
+  var rows = "";
+  for(var i=0;i<withExtra.yearly.length;i++){
+    var y = withExtra.yearly[i];
+    rows += "<tr><td>"+y.year+"</td><td>"+fmt(y.principal)+"</td><td>"+fmt(y.interest)+"</td><td>"+fmt(y.balance)+"</td></tr>";
+  }
+  document.getElementById("tbody").innerHTML = rows;
+
+  lastText = extra>0
+    ? t("Base: "+fmt(base.payment)+"/mo. With "+fmt(extra)+" extra: "+fmt(base.payment+extra)+"/mo; total interest "+fmt(withExtra.totalInterest)+"; paid off in "+py+" yr "+pm+" mo.", "기본: 월 "+fmt(base.payment)+". 매월 "+fmt(extra)+" 추가 포함: 월 "+fmt(base.payment+extra)+"; 총이자 "+fmt(withExtra.totalInterest)+"; "+py+"년 "+pm+"개월 완납.")
+    : t("Base: "+fmt(base.payment)+"/mo; total interest "+fmt(base.totalInterest)+"; paid off in "+py+" yr "+pm+" mo.", "기본: 월 "+fmt(base.payment)+"; 총이자 "+fmt(base.totalInterest)+"; "+py+"년 "+pm+"개월 완납.");
+}
+function setLang(l){
+  lang = l;
+  document.documentElement.lang = l;
+  document.getElementById("btnEn").classList.toggle("on", l==="en");
+  document.getElementById("btnKo").classList.toggle("on", l==="ko");
+  var nodes = document.querySelectorAll("[data-en]");
+  for(var i=0;i<nodes.length;i++){ nodes[i].innerHTML = nodes[i].getAttribute("data-"+l); }
+  if(!document.getElementById("result").hidden) calculate();
+}
+document.getElementById("calc").addEventListener("click", calculate);
+document.getElementById("btnEn").addEventListener("click", function(){ setLang("en"); });
+document.getElementById("btnKo").addEventListener("click", function(){ setLang("ko"); });
+document.getElementById("currency").addEventListener("change", function(){
+  if(!document.getElementById("result").hidden) calculate();
+});
+document.getElementById("copy").addEventListener("click", function(){
+  var btn = this;
+  function done(){ btn.textContent = t("✅ Copied!","✅ 복사됐어요!"); setTimeout(function(){ setLang(lang); },1500); }
+  function fail(){ btn.textContent = t("Copy failed — select and copy manually.","복사 실패 — 직접 선택해 복사하세요."); setTimeout(function(){ setLang(lang); },2500); }
+  if(navigator.clipboard && navigator.clipboard.writeText){
+    navigator.clipboard.writeText(lastText).then(done, fail);
+  } else {
+    var ta=document.createElement("textarea"); ta.value=lastText; document.body.appendChild(ta); ta.select();
+    var ok=false; try{ ok=document.execCommand("copy"); }catch(e){}
+    document.body.removeChild(ta); ok?done():fail();
+  }
+});
+["amount","rate","years","extra"].forEach(function(id){
+  document.getElementById(id).addEventListener("input", function(){
+    if(!document.getElementById("result").hidden) calculate();
+  });
+});
+calculate();
+</script>
+</body>
+</html>

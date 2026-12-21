@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Free Text Case Converter — Uppercase, Lowercase, Title Case & More</title>
 <meta name="description" content="Convert text to UPPERCASE, lowercase, Title Case, Sentence case, camelCase, snake_case and more. Free, instant, private — everything runs in your browser.">
+<link rel="canonical" href="https://xhakr007-stack.github.io/mind-tools/text-case-converter.html">
 <style>
 *{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:#f6f7fb;color:#172033}
 main{max-width:860px;margin:0 auto;padding:24px 16px 48px}
@@ -23,9 +24,20 @@ button:hover{background:#1b40b3}button.secondary{background:#e8ecf6;color:#22335
 section{margin-top:28px;line-height:1.65;color:#35425c}h2{color:#172033}
 footer{margin-top:32px;color:#68758e;font-size:14px}
 @media(max-width:520px){main{padding:16px 12px 36px}.card{padding:14px}.grid{grid-template-columns:1fr 1fr}}
+.mt-bar{background:#0b1020;color:#eef1fb;padding:10px 16px;display:flex;justify-content:space-between;align-items:center;gap:12px}
+.mt-brand{color:#eef1fb;text-decoration:none;font-weight:700;display:flex;align-items:center;gap:9px}
+.mt-icon{width:26px;height:26px;border-radius:7px;background:#3b82f6;display:inline-flex;align-items:center;justify-content:center;color:#fff;font-weight:800}
+.mt-all{color:#c7d2fe;text-decoration:none;font-size:.92rem;white-space:nowrap}
+.mt-more{background:#fff;border:1px solid #e3e7f0;border-radius:18px;padding:18px;margin-top:24px}
+.mt-more h2{font-size:18px;margin:0 0 10px;color:#172033}
+.mt-more a{display:block;text-decoration:none;color:#244fd6;font-weight:700;padding:11px 13px;background:#eef2ff;border-radius:12px;margin-top:8px}
 </style>
 </head>
 <body>
+<header class="mt-bar">
+<a class="mt-brand" href="index.html"><span class="mt-icon">M</span> Mind Tools</a>
+<a class="mt-all" href="index.html">All 24 free tools →</a>
+</header>
 <main>
 <h1>Text Case Converter</h1>
 <p class="sub">Paste your text, tap a style, and copy the result. Convert to UPPERCASE, lowercase, Title Case, Sentence case, camelCase, snake_case, kebab-case and more — free, instant, and private. Nothing leaves your browser.</p>
@@ -67,6 +79,11 @@ footer{margin-top:32px;color:#68758e;font-size:14px}
 <p>No. This is a single self-contained page with no server and no tracking. Your text is converted on your own device, so it is safe for drafts, essays and work documents.</p>
 </section>
 <footer>Free browser tool · Works offline once loaded · No sign-up</footer>
+<section class="mt-more" aria-label="More free tools">
+<h2>More free tools</h2>
+<a href="index.html">Mind Tools — all 24 free tools →</a>
+<a href="english-typing-speed-test.html">English Typing Speed Test — check your WPM →</a>
+</section>
 </main>
 <script>
 const el=document.getElementById('text'),msg=document.getElementById('msg');

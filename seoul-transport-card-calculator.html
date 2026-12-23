@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>T-money vs Climate Card vs WOWPASS: Which Seoul Transport Card Saves You Money?</title>
+<meta name="description" content="Free Seoul transport card calculator. Enter your stay length and rides per day to compare T-money, Climate Card and WOWPASS totals and break-even points.">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-XTN2TZX3ZQ"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','G-XTN2TZX3ZQ');</script>
+<style>
+*{box-sizing:border-box}
+.mt-bar{background:#0b1020;color:#eef1fb;padding:10px 16px;display:flex;justify-content:space-between;align-items:center;gap:12px;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+.mt-brand{color:#eef1fb;text-decoration:none;font-weight:700;display:flex;align-items:center;gap:9px}
+.mt-icon{width:26px;height:26px;border-radius:7px;background:#3b82f6;display:inline-flex;align-items:center;justify-content:center;color:#fff;font-weight:800}
+.mt-all{color:#c7d2fe;text-decoration:none;font-size:.92rem;white-space:nowrap}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:linear-gradient(160deg,#0f172a,#1e3a5f 55%,#155e75);color:#0f172a;min-height:100vh}
+.wrap{max-width:760px;margin:0 auto;padding:20px 14px 40px}
+header{color:#fff;text-align:center;padding:18px 6px 14px}h1{font-size:clamp(26px,6vw,40px);margin:0 0 8px;line-height:1.2;color:#fff}header p{margin:0;color:#e0f2fe;line-height:1.5}
+.card{background:#fff;border-radius:20px;padding:20px;box-shadow:0 18px 45px rgba(0,0,0,.25);margin-top:16px}
+label{display:block;font-weight:750;margin:18px 0 8px}
+input,select{width:100%;padding:14px 12px;border:2px solid #dbe4ea;border-radius:12px;font-size:18px;background:#fff;color:#0f172a}
+input:focus,select:focus{outline:3px solid #bae6fd;border-color:#0284c7}
+.check{display:flex;gap:10px;align-items:flex-start;font-weight:600;margin-top:18px}.check input{width:auto;margin-top:3px;transform:scale(1.25)}
+.small{font-size:13px;color:#64748b;margin-top:6px;line-height:1.55}
+.calc{width:100%;margin-top:22px;padding:16px;border:0;border-radius:14px;background:#0284c7;color:#fff;font-size:18px;font-weight:850;cursor:pointer}
+.result{display:none;margin-top:20px;background:#f0f9ff;border:2px solid #bae6fd;border-radius:16px;padding:18px}
+.result .big{font-size:clamp(22px,5vw,30px);font-weight:900;color:#075985;line-height:1.3;text-align:center}
+table{width:100%;border-collapse:collapse;font-size:15px;margin-top:10px}th,td{padding:10px 8px;border-bottom:1px solid #e2e8f0;text-align:right;vertical-align:top}th:first-child,td:first-child{text-align:left}th{color:#475569}
+.best{background:#ecfdf5;font-weight:800}
+.warn{background:#fffbeb;border:1px solid #fde68a;border-radius:12px;padding:12px 14px;line-height:1.6;margin-top:16px}
+.cta{display:block;text-align:center;margin-top:20px;padding:16px;border-radius:14px;background:#0b1020;color:#fff;text-decoration:none;font-weight:850;line-height:1.45}
+h2{font-size:20px;margin:26px 0 10px}p{line-height:1.65;color:#334155}
+footer{color:#e0f2fe;text-align:center;font-size:13px;line-height:1.6;margin-top:18px}
+.err{display:none;margin-top:14px;background:#fef2f2;color:#991b1b;border:1px solid #fecaca;padding:12px;border-radius:12px}
+@media(max-width:480px){.card{padding:16px}table,thead,tbody,tr,th,td{display:block;width:100%}thead{display:none}tr{border:1px solid #e2e8f0;border-radius:12px;padding:10px;margin:10px 0;background:#fff}td{border:0;padding:5px 2px;text-align:left;font-size:15px;overflow-wrap:anywhere}.result-table td:nth-child(2)::before{content:"Total: ";font-weight:800;color:#475569}.result-table td:nth-child(3)::before{content:"vs T-money: ";font-weight:800;color:#475569}.ref-table td:nth-child(2)::before{content:"Pass price: ";font-weight:800;color:#475569}.ref-table td:nth-child(3)::before{content:"Charged journeys to break even: ";font-weight:800;color:#475569}}
+</style>
+</head>
+<body>
+<header class="mt-bar">
+  <a class="mt-brand" href="index.html"><span class="mt-icon">M</span> Mind Tools</a>
+  <a class="mt-all" href="index.html">All free tools →</a>
+</header>
+<div class="wrap">
+<header>
+<h1>Seoul Transport Card Calculator</h1>
+<p>T-money vs Climate Card vs WOWPASS — enter your trip, see which one costs less.</p>
+</header>
+
+<main class="card">
+<label for="days">How many days in Seoul? (1–7)</label>
+<input id="days" type="number" inputmode="numeric" min="1" max="7" step="1" value="3">
+<label for="rides">Average estimated separately charged journeys per day</label>
+<input id="rides" type="number" inputmode="decimal" min="0" max="30" step="0.5" value="4">
+<div class="small"><strong>Count separately charged journeys, not every boarding. Transfers, buses, long trips and airport fares can change the result.</strong> Estimate uses the adult transport-card Seoul metropolitan subway base fare of ₩1,550 for trips up to 10 km. The adult bus base fare is ₩1,500, and integrated transfers are charged by the highest base fare and total distance, so this estimate does not apply ₩1,550 to every boarding, bus trip, long trip, or airport journey.</div>
+<label for="tcard">What did you pay for your T-money card?</label>
+<select id="tcard">
+<option value="3000" selected>₩3,000 (assumption — sources differ)</option>
+<option value="4000">₩4,000 (assumption — sources differ)</option>
+<option value="0">₩0 (I already have a card)</option>
+</select>
+<div class="small">Published T-money card prices differ (₩3,000 / ₩4,000), so this is an assumption you can change — not a confirmed price.</div>
+<label class="check"><input id="outside" type="checkbox"><span>Some of my trips are not covered by the Climate Card</span></label>
+
+<button class="calc" id="calc" type="button">Compare cards</button>
+<div class="err" id="err"></div>
+
+<section class="result" id="result" aria-live="polite">
+<div class="big" id="verdict"></div>
+<table class="result-table">
+<thead><tr><th>Card</th><th>Total</th><th>vs T-money</th></tr></thead>
+<tbody id="rows"></tbody>
+</table>
+<p class="small" id="detail"></p>
+</section>
+
+<div class="warn"><strong>Climate Card coverage:</strong> it covers covered Seoul subway services and some Seoul-licensed city and village buses — including stops outside Seoul on those Seoul-licensed bus routes — but not the Shinbundang Line, GTX, metropolitan buses, or airport buses. On the Airport Railroad you may alight at Incheon Airport Terminal 1 or 2 only if you boarded at a covered station; you cannot board at the airport with a Climate Card. Short-term passes are charged on the first day of use, cannot be charged in advance, and remain valid until the last service on the final day. Check the <a href="https://world.seoul.go.kr/policy/transportation/climate-card" target="_blank" rel="noopener">official Seoul Climate Card coverage page</a> for covered routes and stations before you travel. The 30-day pass is not compared: prepaid charging ended August 31, 2026, last prepaid use was September 29, 2026, Postpaid discounts applied through September 30, 2026, and operation ended October 1, 2026.</div>
+
+<h2>Break-even guide</h2>
+<p>At the adult subway base fare of ₩1,550 (up to 10 km), a Climate Card pass alone (before the ₩3,000 physical card) pays for itself at about:</p>
+<table class="ref-table">
+<thead><tr><th>Pass</th><th>Pass price</th><th>Charged journeys to break even</th></tr></thead>
+<tbody>
+<tr><td>1-day</td><td>₩5,000</td><td>4 journeys</td></tr>
+<tr><td>2-day</td><td>₩8,000</td><td>6 journeys</td></tr>
+<tr><td>3-day</td><td>₩10,000</td><td>7 journeys</td></tr>
+<tr><td>5-day</td><td>₩15,000</td><td>10 journeys</td></tr>
+<tr><td>7-day</td><td>₩20,000</td><td>13 journeys</td></tr>
+</tbody>
+</table>
+<p class="small">Adding the ₩3,000 physical Climate Card pushes the first-purchase break-even further. The calculator above includes it.</p>
+
+<h2>How each total is built</h2>
+<p><strong>T-money:</strong> separately charged journeys × the ₩1,550 adult subway base-fare estimate, plus what you paid for the card (or the assumption you selected). Actual bus, transfer, distance, and airport fares can differ.</p>
+<p><strong>Climate Card:</strong> cheapest short-term pass combination covering your days (1-day ₩5,000 · 2-day ₩8,000 · 3-day ₩10,000 · 5-day ₩15,000 · 7-day ₩20,000), plus ₩3,000 for the physical card. If combinations cost the same, the calculator prefers fewer charges (for example, a single 5-day pass for 4 days and a single 7-day pass for 6 days). Coverage is limited as described above.</p>
+<p><strong>WOWPASS:</strong> this is a transport-cost-only comparison for a newly issued card: an assumed issuance fee of ₩5,500–6,000 (official product page ₩5,500, list price ₩6,000; official FAQ new-registration fee ₩6,000), plus separately charged journeys × the ₩1,550 estimate. Its transport balance is a separate wallet from its payment balance. If you already have WOWPASS, or value its payment and currency-exchange functions, assess those separately; they are not included here.</p>
+
+<a class="cta" href="https://payhip.com/b/P7EYq?utm_source=mindtools&amp;utm_medium=transport-calc&amp;utm_campaign=traffic114">Planning the rest of your Korea trip?<br>Get the free Real Korea Unlocked sample (PDF) →</a>
+
+<p class="small" style="margin-top:18px">Independent tool. Not affiliated with or endorsed by the City of Seoul, Seoul Metro, Tmoney or WOWPASS. For general travel information only, not medical, legal or investment advice. Fares checked Dec 2026 — confirm before you travel. Actual fares vary by distance, transfers and route, so totals are estimates.</p>
+</main>
+<footer>Free tool · No sign-up · General travel information only</footer>
+</div>
+
+<script>
+"use strict";
+const $=id=>document.getElementById(id);
+const FARE=1550, PHYSICAL=3000;
+const PASSES=[[1,5000],[2,8000],[3,10000],[5,15000],[7,20000]];
+const won=n=>"₩"+Math.round(n).toLocaleString("en-US");
+function cheapestPass(days){
+  // DP: cheapest pass combination covering at least `days` days
+  const INF=1e12, dp=new Array(days+8).fill(INF), count=new Array(days+8).fill(INF), pick=new Array(days+8).fill(null);
+  dp[0]=0;count[0]=0;
+  for(let d=0;d<dp.length;d++){
+    if(dp[d]===INF)continue;
+    for(const [len,price] of PASSES){
+      const nd=Math.min(d+len,dp.length-1), np=dp[d]+price, nc=count[d]+1;
+      if(np<dp[nd]||(np===dp[nd]&&nc<count[nd])){dp[nd]=np;count[nd]=nc;pick[nd]={from:d,len,price};}
+    }
+  }
+  let best=days;
+  for(let d=days;d<dp.length;d++) if(dp[d]<dp[best]||(dp[d]===dp[best]&&count[d]<count[best])) best=d;
+  const combo=[];let cur=best;
+  while(cur>0&&pick[cur]){combo.push(pick[cur].len+"-day");cur=pick[cur].from;}
+  return {price:dp[best],combo:combo.reverse().join(" + ")};
+}
+function diffText(diff){
+  if(diff===0)return "same";
+  return diff<0?won(-diff)+" less":won(diff)+" more";
+}
+function calculate(){
+  const daysRaw=$("days").value.trim(), ridesRaw=$("rides").value.trim();
+  const days=Number(daysRaw), rides=Number(ridesRaw), tcard=Number($("tcard").value);
+  const err=$("err");
+  if(daysRaw===""||ridesRaw===""||!Number.isInteger(days)||days<1||days>7||!isFinite(rides)||rides<0||rides>30||Math.abs(rides*2-Math.round(rides*2))>1e-9){
+    err.textContent="Please enter 1–7 days and 0–30 estimated separately charged journeys per day, in steps of 0.5. Blank is not treated as 0; enter 0 only if you mean zero journeys.";
+    err.style.display="block";$("result").style.display="none";return;
+  }
+  err.style.display="none";
+  const totalRides=days*rides;
+  const tmoney=totalRides*FARE+tcard;
+  const pass=cheapestPass(days);
+  const climate=pass.price+PHYSICAL;
+  const wowLow=5500+totalRides*FARE, wowHigh=6000+totalRides*FARE;
+  const outside=$("outside").checked;
+  const options=[
+    {name:"T-money",total:tmoney,note:totalRides+" charged journeys × "+won(FARE)+" adult subway base-fare estimate"+(tcard?" + "+won(tcard)+" card (assumption)":"")},
+    {name:"Climate Card ("+pass.combo+")",total:climate,note:pass.combo+" pass "+won(pass.price)+" + "+won(PHYSICAL)+" physical card"+(outside?" · Pass price only; uncovered trips are extra":" · coverage limits apply")},
+    {name:"WOWPASS",total:wowLow,totalLabel:won(wowLow)+"–"+won(wowHigh),note:"assumed issuance "+won(5500)+"–"+won(6000)+" + "+totalRides+" charged journeys × "+won(FARE)+" · transport only; separate transport wallet"}
+  ];
+  const eligible=outside?options.filter(o=>!o.name.startsWith("Climate")):options;
+  const best=eligible.reduce((a,b)=>b.total<a.total?b:a);
+  $("rows").innerHTML=options.map(o=>{
+    const isBest=o===best;
+    const ineligible=outside&&o.name.startsWith("Climate");
+    const diff=ineligible?"Not eligible as your only card":o.name==="WOWPASS"
+      ? diffText(wowLow-tmoney)+" to "+diffText(wowHigh-tmoney)
+      : diffText(o.total-tmoney);
+    return "<tr"+(isBest?' class="best"':"")+"><td>"+o.name+(isBest?" ✓":"")+"<div class=\"small\">"+o.note+"</div></td><td>"+(o.totalLabel||won(o.total))+"</td><td>"+(o.name==="T-money"?"—":diff)+"</td></tr>";
+  }).join("");
+  let verdict;
+  if(best.name==="T-money"){
+    verdict="Lowest estimated cost for this itinerary: T-money — about "+won(tmoney)+" for "+days+" day"+(days>1?"s":"")+" at "+rides+" charged journeys/day.";
+  }else if(best.name.startsWith("Climate")){
+    verdict="Lowest estimated cost for this itinerary: Climate Card ("+pass.combo+") — about "+won(climate)+(tmoney>climate?", roughly "+won(tmoney-climate)+" less than T-money":"")+".";
+  }else{
+    verdict="Lowest estimated cost for this itinerary: WOWPASS — about "+won(wowLow)+"–"+won(wowHigh)+" for transport only.";
+  }
+  if(outside)verdict+=" Climate Card is not eligible as your only card for the uncovered trips you selected, so no Climate Card saving or recommendation is shown.";
+  $("verdict").textContent=verdict;
+  const be=Math.ceil(pass.price/FARE);
+  const reversal=Math.max(0,Math.ceil((climate-tcard)/FARE));
+  const cardPhrase=tcard===0?"With the card costs shown above — Climate Card "+won(climate)+" including its physical card vs T-money with the card you already have":"Comparing first purchases on both sides — Climate Card "+won(climate)+" including its physical card vs T-money including "+won(tcard)+" for its card";
+  $("detail").textContent=outside
+    ? "For covered trips only: the "+pass.combo+" pass ("+won(pass.price)+") alone needs at least "+be+" whole charged journeys at the "+won(FARE)+" adult subway base fare to break even. Uncovered trips are extra and are not included in the Climate Card amount above, so no overall Climate Card break-even or saving is shown. You entered "+totalRides+" estimated charged journeys in total."
+    : "Break-even: the "+pass.combo+" pass ("+won(pass.price)+") alone needs at least "+be+" whole charged journeys at the "+won(FARE)+" adult subway base fare. "+cardPhrase+" — T-money reaches the Climate Card total at "+reversal+" charged journeys. You entered "+totalRides+" estimated charged journeys in total.";
+  $("result").style.display="block";
+}
+$("calc").addEventListener("click",calculate);
+["days","rides","tcard","outside"].forEach(id=>$(id).addEventListener("change",calculate));
+calculate();
+</script>
+</body>
+</html>

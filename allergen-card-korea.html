@@ -98,13 +98,14 @@ Communication aid only. Not medical advice or a safety guarantee.<br>
 <span class="tag">HIDDEN IN BROTH &amp; SAUCE</span>
 <p class="template-warn" id="template-warn">작성용 / TEMPLATE — NOT READY TO SHOW<br>Print and fill in the allergen before showing this. Do not show the blank template.<br>인쇄한 뒤 알레르기 식품명을 적어 주세요. 빈 상태로는 제시하지 마세요.</p>
 <div class="fillin screen-only">
+<p style="font-size:12px;color:#555;margin:0 0 6px;">Enter the <strong>same allergen</strong> in both fields. / 한국어와 영어 칸에 <strong>같은 식품</strong>을 입력해 주세요.</p>
 <label for="allergen-ko">알레르기 식품명 (한국어)</label>
-<input id="allergen-ko" type="text" placeholder="예: 땅콩" autocomplete="off">
+<input id="allergen-ko" type="text" placeholder="예: 새우, 땅콩" autocomplete="off">
 <label for="allergen-en">Allergen name (English)</label>
-<input id="allergen-en" type="text" placeholder="e.g. peanut" autocomplete="off">
+<input id="allergen-en" type="text" placeholder="e.g. shrimp, peanut" autocomplete="off">
 </div>
-<p class="ko">소스나 육수에 <span id="allergen-ko-out">[알레르기 식품]</span>이 들어 있나요?</p>
-<p class="en">Does the sauce or broth contain <span id="allergen-en-out">[allergen]</span>?</p>
+<p class="ko">알레르기 식품: <span id="allergen-ko-out">＿＿＿＿＿＿</span><br>소스나 육수에 이 식품이 들어 있나요?</p>
+<p class="en">Allergen: <span id="allergen-en-out">__________</span><br>Does the sauce or broth contain this ingredient?</p>
 <p class="disc">Communication aid only. Not medical advice or a safety guarantee. / 의사소통 보조용입니다. 의료 조언이나 안전 보증이 아닙니다.</p>
 </div>
 <div class="card">
@@ -182,8 +183,8 @@ var koOut=document.getElementById('allergen-ko-out'),enOut=document.getElementBy
 var warn=document.getElementById('template-warn');
 function update(){
   var k=ko.value.trim(),e=en.value.trim();
-  koOut.textContent=k||'[알레르기 식품]';
-  enOut.textContent=e||'[allergen]';
+  koOut.textContent=k||'＿＿＿＿＿＿';
+  enOut.textContent=e||'__________';
   warn.style.display=(k&&e)?'none':'block';
 }
 ko.addEventListener('input',update);en.addEventListener('input',update);update();
